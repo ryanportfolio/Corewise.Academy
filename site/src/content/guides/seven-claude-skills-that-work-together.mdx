@@ -1,0 +1,214 @@
+---
+title: Seven Claude skills that work together
+description: 'How seven Claude Code skills reinforce each other, from scripted research and screenshots to file-scoped answers, isolated checks, scheduled syncs, and read-only audits.'
+track: agents
+level: practitioner
+number: 71
+minutes: 9
+tags: ['skills', 'claude code', 'verification', 'automation', 'knowledge bases']
+objectives:
+  - Separate open-ended brainstorming handled by Claude from scripted fact checks inside a skill.
+  - Design research skills that combine external sources, internal history, and annotated screenshots.
+  - Restrict a knowledge-base skill to local files or one named document using $ARGUMENTS.
+  - Run an isolated pre-send verification skill with context set to fork and companion check scripts.
+  - Pair scheduled syncs for dynamic data with periodic read-only audits of sessions, notes, and connections.
+prerequisites:
+  - slug: write-smaller-claude-skills-that-work
+    note: Understand how to write and invoke a focused Claude Code skill.
+  - slug: set-up-claude-code-in-seven-steps
+    note: Have Claude Code working in a project folder.
+sources:
+  - url: https://www.youtube.com/watch?v=qUApfGl0Xgk
+    creator: Austin Marchese
+    video: 7 Claude Skills, But They Get Increasingly More Powerful
+    timestamps: ['0:00', '0:19', '0:52', '1:24', '2:15', '3:00', '4:08', '6:46', '7:26', '8:42', '9:33', '10:28', '10:43', '11:25', '12:57', '13:35', '13:58', '15:09', '15:20', '15:44', '16:10', '16:36']
+  - url: https://code.claude.com/docs/en/skills
+    creator: Anthropic
+    video: Extend Claude with skills
+  - url: https://code.claude.com/docs/en/sub-agents
+    creator: Anthropic
+    video: Create custom subagents
+  - url: https://code.claude.com/docs/en/desktop-scheduled-tasks
+    creator: Anthropic
+    video: Schedule recurring tasks in Claude Code Desktop
+  - url: https://code.claude.com/docs/en/routines
+    creator: Anthropic
+    video: Automate work with scheduled tasks
+  - url: https://code.claude.com/docs/en/plugins/mods/overview
+    creator: Anthropic
+    video: Mods overview
+  - url: https://code.claude.com/docs/en/memory
+    creator: Anthropic
+    video: How Claude remembers your project
+selfCheck:
+  - q: Why run a verification skill with context set to fork instead of asking the same chat to check its own draft?
+    a: The session that wrote the draft keeps its earlier reasoning in context and tends to confirm its own claims. Setting context to fork starts a fresh subagent without the current chat history, so it checks each URL, quote, and number in the named draft against its source independently.
+  - q: You want to test 1,000 candidate domain names for availability. Should you spawn 10 subagents or run one script?
+    a: Run one script against a registrar availability API. Availability has one factual answer, so a script checks the list using no extra model calls, though total runtime depends on the provider's rate limits. Reserve parallel subagents for work where each branch needs model judgment, because every subagent draws from your plan's usage limit.
+  - q: Your daily local scheduled sync was set for 8:00 a.m., and your laptop stayed closed until 2:00 p.m. What happens when you open it?
+    a: Local scheduled tasks only run while Claude Desktop is open and the computer is awake. On wake, Desktop runs one catch-up pass for the most recently missed slot within seven days. A cloud scheduled task cannot write to your local folder, so moving the sync to the cloud also requires a shared destination, such as a Git repository, that your answering skill can read.
+status: published
+lastUpdated: 2026-11-30
+---
+
+import PullQuote from '../../components/PullQuote.astro';
+import Exercise from '../../components/Exercise.astro';
+
+<p class="lede">Single Claude skills break in predictable ways: the model guesses facts a script should check, summarizes web pages you never see, or answers from stale files while grading its own work. Pairing research skills with file-scoped answers, isolated checks, scheduled syncs, and regular audits turns separate shortcuts into a setup you can verify.</p>
+
+In [7 Claude Skills, But They Get Increasingly More Powerful](https://www.youtube.com/watch?v=qUApfGl0Xgk), Austin Marchese walks through seven Claude Code skills ordered from external research to workspace upkeep. The first three skills pull outside facts in; the last four limit answers to your files, check finished drafts, refresh stale data, and propose fixes for the setup.
+
+| Skill | Role | Job | Main design rule |
+| --- | --- | --- | --- |
+| `domain-search` | Research | Find available website domains | Generate with Claude, verify with a script |
+| `research-person` | Research | Prepare a brief before a meeting | Combine external profiles and internal history in one visual brief |
+| `competitor-research` | Research | Compare another company's site with yours | Capture and annotate real screenshots |
+| `kb-answer` | Workspace | Answer from your own files only | Restrict queries down to one named document |
+| `verify-resource` | Workspace | Check links, quotes, and numbers before sending | Run in a fresh subagent with companion scripts |
+| `sync-external-data` | Workspace | Pull changing sources into local files | Separate dynamic data from static notes and schedule the pull |
+| `improve-system` | Workspace | Flag drift and propose fixes across the other six skills | Audit recent sessions, contradictions, and broken syncs |
+
+## <span class="sec-no">01</span>Pair AI ideas with code checks
+
+Use Claude to invent options, and use code to test facts that have one right answer. In [his domain-search skill](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=19s), Marchese asks Claude to brainstorm domain names and runs a script to verify whether each domain is free. Without that script, Claude often reports a taken domain as available, wasting time when you try to buy it.
+
+Check purchase availability through a registrar availability API rather than a DNS lookup or a raw registry lookup (RDAP or WHOIS). A domain can carry DNS records without a live website, or be registered with no DNS entry at all, and an empty RDAP or WHOIS lookup still misses reserved or restricted names. Have the script mark uncertain responses as unknown rather than available.
+
+Store reusable scripts in a `scripts/` folder beside `SKILL.md` (see [Write smaller Claude skills that work](/guides/write-smaller-claude-skills-that-work/) for structuring a skill directory). Claude Code runs supporting scripts when called without loading their source code into your conversation context (see the [skills documentation](https://code.claude.com/docs/en/skills)).
+
+Marchese also [splits large batches across subagents](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=52s) (separate Claude workers running in their own context windows), such as 10 workers checking 1,000 domains. Anthropic's [subagents documentation](https://code.claude.com/docs/en/sub-agents) sets two practical limits:
+
+- Every subagent sends its own requests and counts against your main plan usage limit (see [Stop hitting your token limit](/guides/stop-hitting-your-token-limit/)).
+- A session caps concurrent subagents at 20 by default.
+
+For a pure availability check, one script checking 1,000 domains in a batch makes no extra model calls, though total runtime still depends on your provider's rate limits. Save parallel subagents for work where each branch needs model judgment, such as reading ten competitor sites at once, as described in [Four shapes an AI workflow can take](/guides/four-shapes-an-ai-workflow-can-take/).
+
+## <span class="sec-no">02</span>Put real sources on screen
+
+Ask a plain chat to research a person or a company and you run into two limits: Claude lacks access to logged-in social sites without connected tools, and it hands back a wall of text you have to take on faith. Marchese's next two skills get past this by fetching primary sources through connected tools and putting them on screen so you can inspect them yourself.
+
+**Meeting briefs (`research-person`).** Before a call, [Marchese's person skill](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=84s) combines two halves:
+
+- **External profiles.** Public web pages and social accounts (LinkedIn, X, Instagram) fetched through connected research tools.
+- **Internal history.** Past emails, Slack messages, and call transcripts already in your workspace.
+
+Marchese's skill turns those profiles and internal messages into a single visual summary you can scan in minutes. Include direct links to each profile and message so you can verify every detail instead of trusting a text summary. In Marchese's example, seeing that a sports-media founder rooted for the same basketball team gave him a concrete opening for the call.
+
+**Competitor teardowns (`competitor-research`).** An AI summary saying a company has a strong sales page asks you to trust the model's taste. [Marchese's competitor skill](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=248s) maps a competitor's site, reads its pages, captures screenshots of the offers and calls to action, and annotates them beside your own pages in a small comparison web page with specific changes to try.
+
+You can use this pattern without owning a company: run it on an onboarding flow, pricing table, or help page at work, or on a portfolio or event page of your own. For the same visual-first habit before building software, see [Review a visual plan before you build](/guides/review-a-visual-plan-before-you-build/).
+
+## <span class="sec-no">03</span>Narrow answers to your files
+
+By default, Claude blends the files you hand it with its general training data without marking where one ends and the other begins. Marchese's [`kb-answer` skill](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=406s) tells Claude to answer only from your workspace files, cite the exact file, and report gaps when the files lack the answer.
+
+He organizes his workspace into two folders:
+
+- **`raw/`.** Unedited source material such as PDFs, books, and saved documents.
+- **`wiki/`.** An index and table of contents that tells Claude where to look inside `raw/`.
+
+For a walkthrough of organizing a workspace folder from scratch, see [Set up an AI that knows your business](/guides/set-up-an-ai-that-knows-your-business/).
+
+Marchese takes this a step further by [passing a single source name](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=522s) so the skill queries one book or document alone. Think of three shrinking circles: everything the model knows, then your local files, then one named file. Shrinking the circle confines the answer to that one source and shows where your saved notes stop, which Marchese compares to Warren Buffett's circle of competence.
+
+In Claude Code, [`$ARGUMENTS`](https://code.claude.com/docs/en/skills#pass-arguments-to-skills) is a placeholder you put inside `SKILL.md` where the document name belongs. Typing `/kb-answer handbook` substitutes `handbook` into instructions that tell Claude to search that file alone.
+
+Written instructions still act as guidance, not an enforced lock. Anthropic's [memory documentation](https://code.claude.com/docs/en/memory) notes that Claude reads instructions as context, so require a file path and a supporting passage in every answer and spot-check the cited lines. You can test that behavior against missing facts and conflicting files using the four cases in [Build an AI setup for one work task](/guides/build-an-ai-setup-for-one-work-task/).
+
+## <span class="sec-no">04</span>Check claims in a fresh window
+
+The first four skills produce work. The fifth, [`verify-resource`](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=573s), audits a finished draft before you trust or send it. It catches broken URLs, misquoted lines, and unsupported numbers.
+
+Asking the chat that wrote a draft to double-check it misses mistakes. Marchese compares that to asking a student to grade their own paper, the same split between writing and checking explored in [Split big AI tasks into steps and checks](/guides/split-big-ai-tasks-into-steps-and-checks/).
+
+<PullQuote
+  quote="If it's within the same contextual window, it's going to be less strict and it's going to bias towards approving it."
+  creator="Austin Marchese"
+  video="7 Claude Skills, But They Get Increasingly More Powerful"
+  href="https://www.youtube.com/watch?v=qUApfGl0Xgk&t=643s"
+  timestamp="10:43"
+/>
+
+In Claude Code, enforce a fresh review in frontmatter with [`context: fork`](https://code.claude.com/docs/en/skills#run-skills-in-a-subagent). Despite its name, `context: fork` excludes your current conversation history, starting a new subagent with the skill body and `$ARGUMENTS` as its task (alongside `CLAUDE.md` and other startup context for its agent type). Add `background: false` so your current turn waits for the report and the subagent keeps the full foreground tool set (background forks get fewer built-in tools). Add `disable-model-invocation: true` so the review runs only when you call `/verify-resource`.
+
+Save a starter checker at `.claude/skills/verify-resource/SKILL.md`. Create a companion script at `.claude/skills/verify-resource/scripts/check-links.mjs` that reads the draft path, extracts its URLs, and follows redirects. For each URL, print the final HTTP status or the error if the request fails. Claude Code replaces `${CLAUDE_SKILL_DIR}` with the skill's folder path so the command finds the script from any working directory:
+
+```markdown
+---
+name: verify-resource
+description: Check every URL, quote, and number in a draft against its source in a fresh context.
+context: fork
+background: false
+disable-model-invocation: true
+---
+
+Audit the draft at "$ARGUMENTS". Read the file before making any claims.
+
+1. Run `node "${CLAUDE_SKILL_DIR}/scripts/check-links.mjs" "$ARGUMENTS"` to check every URL in the draft. Mark a confirmed dead link, such as a 404, as FAIL. Mark blocked requests, network errors, and timeouts as UNVERIFIED.
+2. For each attributed quote, fetch or open the cited source and compare the wording. Flag any quote you cannot match word for word.
+3. For each price, date, or statistic, check it against the named source file or page.
+
+Return a table of Claim, Source, Verdict (PASS, FAIL, or UNVERIFIED), and Evidence. Do not edit the draft.
+```
+
+Adapt the checklist by asking [what you inspect by hand before hitting send](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=685s). Marchese's examples are prices against a pricing sheet, dates against a calendar, and client names on an email. Move every check with one right answer into a companion script inside `scripts/` so the fresh subagent spends its attention on quote accuracy and meaning rather than checking URLs or arithmetic by eye. When a failed check should trigger an automatic retry, [Loop the agent until the work passes](/guides/loop-the-agent-until-the-work-passes/) shows how to cap the loop.
+
+## <span class="sec-no">05</span>Sync data that goes stale
+
+Verified answers still fail when their source files fall weeks out of date. Before building a sync skill, Marchese [sorts workspace context into two buckets](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=815s):
+
+**Static context.** Historical notes, books, and standing policies that rarely change.
+
+**Dynamic context.** Emails, call transcripts, Slack messages, monthly reports, and external posts on platforms such as YouTube or LinkedIn that go stale quickly.
+
+Set up `sync-external-data` for the dynamic bucket in [three steps](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=838s):
+
+1. **List every tool where new messages, notes, or reports land and connect each source.** Include daily tools (email, calendar, chat, call transcripts) alongside periodic outputs you might overlook (monthly reports, published posts).
+2. **Write the sync skill.** Pull new items from each connected source into your workspace folder and log how many items arrived or failed.
+3. **Put the skill on a schedule.** Marchese schedules his to run daily at 8:00 a.m. from the Claude Desktop app.
+
+A [local scheduled task](https://code.claude.com/docs/en/desktop-scheduled-tasks) in Claude Desktop reads your local files and MCP (Model Context Protocol) tool configs, and runs only while the Desktop app is open and your computer is awake. Turning on **Keep computer awake** stops idle sleep, though closing a laptop lid still puts the computer to sleep. If your computer sleeps through 8:00 a.m., Desktop runs one catch-up pass on wake for the most recently missed run within seven days and skips older missed slots.
+
+For a local sync that writes files, set the task's permission mode to **Accept edits**. Click **Run now** and choose **Always allow** for the tool calls the task needs on later runs. MCP tools marked `requiresUserInteraction` still prompt every time. Verify the synced files and run log before trusting the schedule, as laid out in [Keep Claude automations working](/guides/keep-claude-automations-working/).
+
+Keep the task local when it writes into your local workspace folder. A [cloud scheduled task](https://code.claude.com/docs/en/routines) runs while your computer is off, but it runs in a fresh cloud copy of your repository and cannot write to local folders. If you move the sync to the cloud, write to a shared destination (such as a Git repository) that `kb-answer` can read.
+
+## <span class="sec-no">06</span>Audit and fix the whole setup
+
+Every connected data source and skill adds upkeep. Links expire, syncs break quietly, and new notes contradict old ones.
+
+<PullQuote
+  quote="The more you build, the more you owe in maintenance."
+  creator="Austin Marchese"
+  video="7 Claude Skills, But They Get Increasingly More Powerful"
+  href="https://www.youtube.com/watch?v=qUApfGl0Xgk&t=944s"
+  timestamp="15:44"
+/>
+
+The seventh skill, [`improve-system`](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=909s), does no new project work. It audits the other six skills and proposes repairs across three areas:
+
+| What it inspects | What it flags | Proposed repair |
+| --- | --- | --- |
+| Recent Claude sessions | Places where you corrected Claude by hand | Add a standing note or tighten a skill |
+| Newly synced context | New facts that contradict older files in `raw/` or `wiki/` | Reconcile the conflict or retire the old note |
+| Scheduled sync runs | Connections that stopped returning new records | Repair the expired token, query, or connector |
+
+Keep `improve-system` read-only until you approve each proposed edit, following the audit pattern in [Keep a growing knowledge base accurate](/guides/keep-a-growing-knowledge-base-accurate/). Letting a maintenance pass overwrite working files on its own can introduce worse errors than the drift it caught. Test any proposed skill edit against both the failed case and a passing one before keeping it (see [Make skills improve after each run](/guides/make-skills-improve-after-each-run/)), and move checks that code can enforce into scripts or linters ([Turn repeated fixes into rules](/guides/turn-repeated-fixes-into-rules/)).
+
+Marchese pairs periodic `improve-system` runs with a [Claude Code mod](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=970s) that suggests fixes live as he works. A **mod** is a JavaScript or TypeScript plugin that attaches to events inside Claude Code to add interface panes or intercept tool calls. A mod runs outside the Bash sandbox with your user account's permissions. It can read files and secrets, run programs, and draw from your plan's usage limit. [Anthropic's mods documentation](https://code.claude.com/docs/en/plugins/mods/overview) describes these permissions.
+
+Run `claude plugin validate ./path-to-mod` to list its hooks and calls before loading any third-party mod, and install mods only from authors you trust. A plain `improve-system` skill gives you the periodic audit without live suggestions or executable plugin code.
+
+## <span class="sec-no">07</span>Start with one connected pair
+
+Marchese's [closing point](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=996s) is that these skills work best when one feeds the next. Add each skill only when the problem it solves shows up in your own work.
+
+Start with one skill that writes something you send or act on every week (such as a meeting brief, competitor teardown, or `kb-answer`) and pair it immediately with `verify-resource`. Add `sync-external-data` once you catch yourself pasting the same emails or call notes twice, and add `improve-system` once your workspace has enough files and connections to drift.
+
+<Exercise>
+1. Pick one recurring document you check by hand before sending (a client brief, a report with citations, or a proposal with pricing). Write down every factual item you check (URLs, prices, dates, client names) and every judgment call.
+2. Create `.claude/skills/verify-resource/SKILL.md` using the `context: fork` frontmatter from section 04. Put one factual check (such as following redirects and recording each link's final HTTP status) into a companion script at `.claude/skills/verify-resource/scripts/check-links.mjs`.
+3. Copy a real draft, plant one broken link and one slightly altered quote, and run `/verify-resource path/to/draft.md` on the copy. Confirm the isolated run catches both errors and cites the checked source.
+4. Create a small `kb-answer` skill pointed at one folder of your reference files, using `$ARGUMENTS` to restrict queries to one named file. Ask one question answered in that file and one question absent from it; verify Claude cites the exact file for the first and reports the gap for the second.
+5. After five working sessions, review the corrections you made by hand and fold one recurring fix into your skill or workspace notes.
+</Exercise>
