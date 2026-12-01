@@ -131,7 +131,7 @@ Asking the chat that wrote a draft to double-check it misses mistakes. Marchese 
 
 In Claude Code, enforce a fresh review in frontmatter with [`context: fork`](https://code.claude.com/docs/en/skills#run-skills-in-a-subagent). Despite its name, `context: fork` excludes your current conversation history, starting a new subagent with the skill body and `$ARGUMENTS` as its task (alongside `CLAUDE.md` and other startup context for its agent type). Add `background: false` so your current turn waits for the report and the subagent keeps the full foreground tool set (background forks get fewer built-in tools). Add `disable-model-invocation: true` so the review runs only when you call `/verify-resource`.
 
-Save a starter checker at `.claude/skills/verify-resource/SKILL.md`, and create (or ask Claude to write) a companion script at `.claude/skills/verify-resource/scripts/check-links.mjs` that reads the passed file path, extracts every URL, follows redirects, and prints each final HTTP status. Claude Code replaces `${CLAUDE_SKILL_DIR}` with the skill's folder path so the command finds the script from any working directory:
+Save a starter checker at `.claude/skills/verify-resource/SKILL.md`. Create a companion script at `.claude/skills/verify-resource/scripts/check-links.mjs` that reads the draft path, extracts its URLs, and follows redirects. For each URL, print the final HTTP status or the error if the request fails. Claude Code replaces `${CLAUDE_SKILL_DIR}` with the skill's folder path so the command finds the script from any working directory:
 
 ```markdown
 ---
@@ -144,7 +144,7 @@ disable-model-invocation: true
 
 Audit the draft at "$ARGUMENTS". Read the file before making any claims.
 
-1. Run `node "${CLAUDE_SKILL_DIR}/scripts/check-links.mjs" "$ARGUMENTS"` to check every URL in the draft and record each final HTTP status. Mark dead links (such as 404 or failed lookups) as FAIL, and mark blocked or inconclusive responses (such as 403 or timeouts) as UNVERIFIED.
+1. Run `node "${CLAUDE_SKILL_DIR}/scripts/check-links.mjs" "$ARGUMENTS"` to check every URL in the draft. Mark a confirmed dead link, such as a 404, as FAIL. Mark blocked requests, network errors, and timeouts as UNVERIFIED.
 2. For each attributed quote, fetch or open the cited source and compare the wording. Flag any quote you cannot match word for word.
 3. For each price, date, or statistic, check it against the named source file or page.
 
@@ -165,11 +165,11 @@ Set up `sync-external-data` for the dynamic bucket in [three steps](https://www.
 
 1. **List every tool where new messages, notes, or reports land and connect each source.** Include daily tools (email, calendar, chat, call transcripts) alongside periodic outputs you might overlook (monthly reports, published posts).
 2. **Write the sync skill.** Pull new items from each connected source into your workspace folder and log how many items arrived or failed.
-3. **Put the skill on a schedule.** Marchese runs his daily at 8:00 a.m. using local scheduled tasks in the Claude Desktop app.
+3. **Put the skill on a schedule.** Marchese schedules his to run daily at 8:00 a.m. from the Claude Desktop app.
 
 A [local scheduled task](https://code.claude.com/docs/en/desktop-scheduled-tasks) in Claude Desktop reads your local files and MCP (Model Context Protocol) tool configs, and runs only while the Desktop app is open and your computer is awake. Turning on **Keep computer awake** stops idle sleep, though closing a laptop lid still puts the computer to sleep. If your computer sleeps through 8:00 a.m., Desktop runs one catch-up pass on wake for the most recently missed run within seven days and skips older missed slots.
 
-Click **Run now** once after creating a local task so you can approve tool prompts ahead of time; MCP tools marked `requiresUserInteraction` still pause every run. Verify the synced files and run log before trusting the schedule, as laid out in [Keep Claude automations working](/guides/keep-claude-automations-working/).
+For a local sync that writes files, set the task's permission mode to **Accept edits**. Click **Run now** and choose **Always allow** for the tool calls the task needs on later runs. MCP tools marked `requiresUserInteraction` still prompt every time. Verify the synced files and run log before trusting the schedule, as laid out in [Keep Claude automations working](/guides/keep-claude-automations-working/).
 
 Keep the task local when it writes into your local workspace folder. A [cloud scheduled task](https://code.claude.com/docs/en/routines) runs while your computer is off, but it runs in a fresh cloud copy of your repository and cannot write to local folders. If you move the sync to the cloud, write to a shared destination (such as a Git repository) that `kb-answer` can read.
 
@@ -195,7 +195,9 @@ The seventh skill, [`improve-system`](https://www.youtube.com/watch?v=qUApfGl0Xg
 
 Keep `improve-system` read-only until you approve each proposed edit, following the audit pattern in [Keep a growing knowledge base accurate](/guides/keep-a-growing-knowledge-base-accurate/). Letting a maintenance pass overwrite working files on its own can introduce worse errors than the drift it caught. Test any proposed skill edit against both the failed case and a passing one before keeping it (see [Make skills improve after each run](/guides/make-skills-improve-after-each-run/)), and move checks that code can enforce into scripts or linters ([Turn repeated fixes into rules](/guides/turn-repeated-fixes-into-rules/)).
 
-Marchese pairs periodic `improve-system` runs with a [Claude Code mod](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=970s) that suggests fixes live as he works. A **mod** is a JavaScript or TypeScript plugin that attaches to events inside Claude Code to add interface panes or intercept tool calls. Anthropic's [mods documentation](https://code.claude.com/docs/en/plugins/mods/overview) warns that a mod runs inside Claude Code with your full machine permissions, outside the Bash sandbox, and can read files and secrets, run programs, and draw from your plan's usage limit. Run `claude plugin validate ./path-to-mod` to list its hooks and calls before loading any third-party mod, and install mods only from authors you trust. A plain `improve-system` skill gives you the periodic audit without live suggestions or executable plugin code.
+Marchese pairs periodic `improve-system` runs with a [Claude Code mod](https://www.youtube.com/watch?v=qUApfGl0Xgk&t=970s) that suggests fixes live as he works. A **mod** is a JavaScript or TypeScript plugin that attaches to events inside Claude Code to add interface panes or intercept tool calls. A mod runs outside the Bash sandbox with your user account's permissions. It can read files and secrets, run programs, and draw from your plan's usage limit. [Anthropic's mods documentation](https://code.claude.com/docs/en/plugins/mods/overview) describes these permissions.
+
+Run `claude plugin validate ./path-to-mod` to list its hooks and calls before loading any third-party mod, and install mods only from authors you trust. A plain `improve-system` skill gives you the periodic audit without live suggestions or executable plugin code.
 
 ## <span class="sec-no">07</span>Start with one connected pair
 
