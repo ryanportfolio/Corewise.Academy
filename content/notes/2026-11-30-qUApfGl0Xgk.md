@@ -72,22 +72,31 @@ All official Anthropic documentation pages below were fetched directly as markdo
 ## Draft decisions
 
 - Two exact pull quotes from the transcript:
-  1. 10:45: `"If it's within the same contextual window, it's going to be less strict and it's going to bias towards approving it."`
+  1. 10:43: `"If it's within the same contextual window, it's going to be less strict and it's going to bias towards approving it."`
   2. 15:44: `"The more you build, the more you owe in maintenance."`
-- Opening summary table maps all seven skills (direction, job, main design rule) before walking through the six design rules in sections 01-06 and the starting pair + exercise in section 07.
-- Original `verify-resource` `SKILL.md` block in section 04 illustrates `context: fork`, `background: false`, `disable-model-invocation: true`, `$ARGUMENTS`, and calling a companion script. No guide prose comments on its origin or on screen-only prompts.
-- Technical terms explained on first use: subagent, RDAP/WHOIS, `$ARGUMENTS`, `context: fork`, mod, MCP connectors.
+- Opening summary table maps all seven skills (role, job, main design rule) before walking through the six design rules in sections 01-06 and the starting pair + exercise in section 07.
+- Original `verify-resource` `SKILL.md` block in section 04 illustrates `context: fork`, `background: false`, `disable-model-invocation: true`, `$ARGUMENTS`, `${CLAUDE_SKILL_DIR}`, and calling a companion script. No guide prose comments on its origin or on screen-only prompts.
+- Technical terms explained on first use: subagent, registrar availability API / RDAP / WHOIS / DNS, `$ARGUMENTS`, `context: fork`, `${CLAUDE_SKILL_DIR}`, mod, MCP (Model Context Protocol).
 
 ## Editorial review and validation
 
 - **Coverage check:** Every included topic from the coverage table appears in the draft; `three levels of workers` (No. 33) stays excluded as tangential; Whop sponsor, `buildpartner.ai` plugs, coaching link, subscribe/giveaway block, and end-screen promo stay excluded from guide prose.
-- **Clarity pass (`clarity-pass`):** Fresh read-only `research` subagent (`e9bc5213-4564-43c3-8c77-1c8ab15cb9e3`) with no inherited conversation, given only the draft path, intended audience, `.claude/reference/voice.md`, `.agents/skills/clarity-pass/references/phrasing.md`, and the brief saved at `.tmp/editorial-review/seven-claude-skills-that-work-together/brief.md`.
-  - Round 1 on SHA-256 `26323dd6`: `REVISE` (10 Requirements, 4 Suggestions). All 10 Requirements and 4 Suggestions accepted (inline varied cross-links replacing six repeated `covers ...;` chains, aligned description/lede/Section 07, accurate attribution of subagent limits vs script comparison, Section 02 heading and transcript-bounded `research-person` wording, `$ARGUMENTS` placeholder explanation, Section 04 `background: false` / `disable-model-invocation` / `check-links.mjs` setup, Section 05-07 phrasing fixes).
-  - Round 2 verification on SHA-256 `f63fae20` by the same reviewer: `PASS`, 0 unresolved Requirements, no regressions.
-  - Weakest passages cited by the reviewer (lines 134, 95, 103) were inspected by the author and deliberately retained: line 134 keeps the `background: false` tool behavior accurate without a tool matrix; line 95 stays honest to transcript-only evidence; line 103 serves as a pivot signpost 44 lines after the intro. Full record at `.tmp/editorial-review/seven-claude-skills-that-work-together/review.md`.
-- **Content checks (dependency-free, no `npm ci` / `npm run build` run):**
-  - `site/: npm run lint:copy`: exit 0 (`no-em-dash: clean`, `heading-length: clean`, `layout-check` reported 17 advisories on older guides and 0 on this draft).
-  - `node scripts/readme-plate.mjs` and `node scripts/readme-plate.mjs --check`: clean (63 published stars; review-status guide excluded as expected; restored LF/CRLF-only timestamp noise on `.github/assets/plate-{light,dark}.svg`).
-  - `git diff --check`: exit 0.
-  - Frontmatter & link audit: title 38 chars (<= 41), all 7 section headings 25-30 chars (<= 32), 5 valid tags, 3 selfCheck Q&As, 2 prerequisites resolved, all 12 internal guide links resolved with exact titles, both pull quotes verified verbatim against `.tmp/qUApfGl0Xgk.txt`.
-  - Draft final SHA-256 (`f63fae20`) unchanged after reviewer PASS. No local Astro build was run.
+- **Initial clarity pass (`clarity-pass`):** Fresh read-only `research` subagent (`e9bc5213-4564-43c3-8c77-1c8ab15cb9e3`), fresh context, given only the draft, intended audience, `.claude/reference/voice.md`, `.agents/skills/clarity-pass/references/phrasing.md`, and `.tmp/editorial-review/seven-claude-skills-that-work-together/brief.md`.
+  - Round 1 (`26323dd6`): `REVISE` (10 Requirements, 4 Suggestions). All accepted.
+  - Round 2 (`f63fae20`): `PASS`, 0 unresolved Requirements, no regressions.
+- **Sol cross-vendor review of PR #321:** Delegated to Codex `gpt-6.2-sol` at `high` reasoning effort (branch diff `80482e61..61ac6071`) via `.agents/skills/external-review/SKILL.md`. Seven findings; all seven verified against primary sources and resolved:
+
+| Finding | Verification | Fix applied |
+| --- | --- | --- |
+| `scripts/check-links.mjs` path missed skill directory; exercise omitted draft path | `skills` docs confirm `${CLAUDE_SKILL_DIR}` resolves bundled scripts in `SKILL.md` | Switched command to `node "${CLAUDE_SKILL_DIR}/scripts/check-links.mjs" "$ARGUMENTS"` and updated Exercise step 3 to `/verify-resource path/to/draft.md` |
+| Cloud scheduled task cannot write to local workspace folder | `desktop-scheduled-tasks` docs confirm cloud tasks run in a fresh clone with no local file access | Clarified local-vs-cloud destination rule in Section 05 and Self-Check Q3 |
+| Domain DNS/RDAP/WHOIS check can report false availability; batch speed depends on rate limits | DNS records can exist without a site (or be absent on registered domains); RDAP/WHOIS miss reserved/restricted names | Recommended registrar availability API, explicit unknown handling, and rate-limit caveat in Section 01 and Self-Check Q2 |
+| Non-200 link check lacked redirect and blocked (`403`) handling | Redirects can resolve cleanly; `403`/timeouts are inconclusive | Updated `verify-resource` and Exercise step 2 to follow redirects, mark dead links `FAIL`, and mark `403`/timeouts `UNVERIFIED` |
+| `$ARGUMENTS` wording and `context: fork` "only" overstatement | `skills` docs confirm forked subagents still load `CLAUDE.md` and startup context for their agent type | Tightened Section 03, Section 04, and Self-Check Q1 |
+| First pull quote opens at `10:43`, not `10:45` | Verified line 349 of `.tmp/qUApfGl0Xgk.txt`: `[10:43] ... If it's` | Updated PullQuote (`t=643s`, `10:43`), frontmatter timestamps, and notes |
+| "direct links" in `research-person` and "local" web page in `competitor-research` went beyond captions | Verified lines 65-75 and 148-159 of transcript | Framed direct links as a setup instruction and changed "small local web page" to "small comparison web page" |
+
+- **Post-Sol clarity pass (`clarity-pass`):** Fresh read-only `research` subagent (`75a2212d-35a1-4298-9705-69fbe1c4f5a1`), fresh context, same inputs.
+  - Round 1 (`70e0bcb4`): `REVISE` (8 Requirements, 3 Suggestions). Fixed reversed `selfCheck` A1, table `Role` (`Research`/`Workspace`) and read-only `improve-system` job, removed redundant Section 03 transition, fixed double-quoting collision in Exercise step 3 (`/verify-resource path/to/draft.md`), added `check-links.mjs` script contract, bridged Claude Desktop and cloud repository copy in Section 05, dropped "wide trust boundary" jargon and fixed mod distinction in Section 06, tightened doc-attribution phrasing and Section 07 opener.
+  - Round 2 (`7aff19bf`): `PASS`, 0 unresolved Requirements, no regressions. Weakest retained passages (lines 95, 204, 196) inspected by author and deliberately kept.
+- **Publication:** Flipped `status: review` to `status: published` on November 30, 2026 per editor instruction ("merge after sol review and deploy"), regenerated `.github/assets/plate-{light,dark}.svg` and `README.md` (64 published guides), and reran all content checks (`npm run lint:copy`, `node scripts/readme-plate.mjs --check`, `git diff --check`). No local Astro build was run (CI `validate` builds the site).
