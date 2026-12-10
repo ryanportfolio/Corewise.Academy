@@ -68,7 +68,11 @@ Make two reads of the full draft:
    names; whether someone addressing this audience would say it that way; and
    whether a plainer version or deletion would keep the meaning. Flag abstract
    instructions the reader must translate, awkward verb/noun combinations,
-   metacommentary that merely praises or restates advice, and empty recaps. Do not
+   metacommentary that merely praises or restates advice, and empty recaps. Check
+   read-aloud ease, not just word choice: flag heavy front-loaded subjects that
+   delay the verb, stacked noun or hyphen modifiers, parenthetical pile-ups inside
+   long sentences, abstract nouns standing in for plain verbs, and phrases echoed
+   in the next sentence. Do not
    let sound facts, good structure, or a recoverable meaning excuse weak phrasing.
    Check whether generic advice gives a usable choice or criterion; simpler
    synonyms alone do not repair an instruction that leaves the reader to supply

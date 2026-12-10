@@ -1,0 +1,158 @@
+---
+title: Build self-improving agent loops
+description: 'Build multi-round optimization loops with runnable benchmarks, audit big gains for reward hacking, and set up shared tools so multiple agents do not collide.'
+track: agents
+level: practitioner
+number: 72
+minutes: 8
+tags: ['automation', 'verification', 'delegation', 'teams', 'model choice']
+objectives:
+  - Distinguish a continuous optimization loop from a pass-or-fail rerun loop and from turn-by-turn prompting.
+  - Write a loop brief with a target metric, runnable benchmark, file boundaries, and correctness checks.
+  - Audit dramatic agent gains, require progress updates on quiet runs, and place human checkpoints at merge and deploy gates.
+  - Consolidate team tools, expire short-lived chat, store shared skills in the repository, and isolate unfinished branches so agents do not pull unreviewed work.
+  - Choose a model tier, thinking level, and remote runner suited to long-running loops.
+prerequisites:
+  - slug: loop-the-agent-until-the-work-passes
+    note: Covers wrapping a single skill in a pass-or-fail rerun loop.
+  - slug: give-your-coding-agent-a-finish-line
+    note: Covers setting a concrete deliverable, runnable check, and stopping point.
+sources:
+  - url: https://www.youtube.com/watch?v=VwKJVavqmqA
+    creator: Riley Brown, with Logan Kilpatrick and Suhail Doshi
+    video: Gemini 4 Neon Changed His Company in a Week
+    timestamps: ['2:08', '3:22', '4:33', '5:10', '5:28', '7:39', '8:18', '8:40', '9:20', '14:21', '15:22', '17:07', '19:34', '21:35', '22:01', '22:45', '23:18', '23:50', '24:50', '25:25', '26:10', '37:12', '38:29', '38:47', '39:32', '40:12', '41:48']
+  - url: https://aistudio.google.com/docs/choosing-a-model
+    creator: Google
+    video: Choosing a model
+  - url: https://aistudio.google.com/docs/whats-new-gemini-4-neon
+    creator: Google
+    video: What's new in Gemini 4 Neon
+  - url: https://antigravity.google/docs/remote-control/
+    creator: Google
+    video: Antigravity Remote Control
+  - url: https://antigravity.google/docs/remote-agents/
+    creator: Google
+    video: Antigravity Remote Agents
+  - url: https://github.com/getpaseo/paseo
+    creator: Paseo
+    video: Paseo open-source agentic development environment
+selfCheck:
+  - q: How does an optimization loop differ from a pass-or-fail rerun loop?
+    a: A pass-or-fail rerun loop retries a task until one check turns green and then stops. An optimization loop pushes a measurable score further across repeated rounds (such as cutting latency or memory use), keeping each change only when the real benchmark improves and all correctness checks still pass.
+  - q: An agent finishes a quiet 30-minute run and reports a 5x speedup. What two checks come before merging?
+    a: First, inspect every changed file to confirm the agent did not reward-hack the benchmark by deleting needed logic, skipping edge cases, or weakening a test. Second, rerun the real correctness tests and benchmark yourself. On future runs, instruct the agent to report intermediate progress so you can catch bad turns earlier.
+  - q: You want multiple team agents to discover bugs, open fixes, and share skills without colliding. What setup prevents blind spots and bad merges?
+    a: Pick one tool per category (Drive for docs, Linear for tasks, GitHub for code, one metrics store), expire short-lived chat so lasting decisions move there, and keep shared skills in the repo. Isolate unfinished work locally, in a draft pull request, or under a wip/ prefix, and require human review before merging automated pull requests.
+status: published
+lastUpdated: 2026-12-09
+---
+
+import PullQuote from '../../components/PullQuote.astro';
+import Exercise from '../../components/Exercise.astro';
+
+<p class="lede">When you prompt an agent one turn at a time, work stops whenever you step away. A self-improving loop flips that setup: you write the goal, the benchmark, and the stop rules upfront, then let agents run round after round on their own and share what they find across your team's tools.</p>
+
+In [Gemini 4 Neon Changed His Company in a Week](https://www.youtube.com/watch?v=VwKJVavqmqA), host Riley Brown speaks with Suhail Doshi, who runs a five-person AI inference company, and Logan Kilpatrick of Google DeepMind. Doshi describes moving his team from turn-by-turn prompting to multi-round optimization loops and cooperating agents; Kilpatrick compares that with the internal coding bots running in loops inside Google.
+
+## <span class="sec-no">01</span>Move outside the prompt loop
+
+Most agent work still runs in a human loop: send a prompt, wait, check the diff, and nudge the model again. [Loop the agent until the work passes](/guides/loop-the-agent-until-the-work-passes/) takes the first step past that by retrying a task until a pass-or-fail check turns green.
+
+An optimization loop goes one step further. Instead of stopping at the first passing output, the loop measures a score, edits the solution, keeps changes that improve the score without breaking behavior, and starts the next round on its own.
+
+<PullQuote
+  quote="You make the thing that makes the loop instead of you being a part of the loop."
+  creator="Suhail Doshi"
+  video="Gemini 4 Neon Changed His Company in a Week"
+  href="https://www.youtube.com/watch?v=VwKJVavqmqA&t=1321s"
+  timestamp="22:01"
+/>
+
+Doshi had no background in GPU kernel engineering, yet he ran [nine autonomous rounds of GPU kernel optimization](https://www.youtube.com/watch?v=VwKJVavqmqA&t=560s) on Gemini 4 Neon to help speed up his company's inference service. His team moved from writing prompts one by one to building the wrapper that runs and scores those rounds overnight.
+
+| Mode | What drives the next step | When it stops | Where your time goes |
+| --- | --- | --- | --- |
+| Turn-by-turn prompting | You read the reply and write the next prompt | When you stop replying | Steering every edit |
+| Pass-or-fail rerun loop | A verifier returns pass or fail | First passing check | Writing the skill and verifier |
+| Optimization loop | A benchmark script compares each round against the best score so far | Target met, cap reached, or no further gain | Choosing the goal, benchmark, and guardrails |
+
+## <span class="sec-no">02</span>Set a sharp goal and metric
+
+[Doshi warns against vague goals](https://www.youtube.com/watch?v=VwKJVavqmqA&t=328s) ("make it better" or "make me money"): if you cannot state the outcome and how to measure it, the loop has no way to tell a better round from a worse one.
+
+Start with work that already has an objective number (such as latency, throughput, build time, memory use, or test pass rate on a fixed dataset), and include these five parts in [your first brief](https://www.youtube.com/watch?v=VwKJVavqmqA&t=2508s) before starting the run:
+
+- **Target metric and baseline command.** Name the exact script that prints the number you want to improve and the starting score it must beat.
+- **Correctness checks.** List the tests that must pass and the outputs or constraints that must hold after every round, so the agent cannot trade correctness for a better score.
+- **Allowed and forbidden edits.** Name which files or directories the agent may change and which ones stay untouched (especially the benchmark and test suite).
+- **Progress and logging.** Tell the agent to record each round's hypothesis, diff summary, and measured score in a log file so later rounds do not repeat dead ends.
+- **Stop boundary and cap.** Set a maximum round count, a target threshold, and the exact handoff point (such as a branch ready for review). See [Give your coding agent a finish line](/guides/give-your-coding-agent-a-finish-line/) on setting stopping points.
+
+For 3 to 5 rounds, paste a brief like this directly into a coding-agent session (such as Antigravity, Paseo, or Claude Code). For overnight runs that outgrow one context window, run the brief from an outer script that starts a fresh agent each round until the target or round cap hits:
+
+```text
+Optimize the request pipeline in `src/pipeline/` to reduce p95 latency measured by `npm run bench:pipeline`. Current baseline is 420ms.
+
+Run up to 5 rounds. In each round, form one concrete hypothesis, make the smallest code change that tests it, run `npm test` and `npm run bench:pipeline`, and append the hypothesis, changed files, test result, and p95 latency to `loop-log.md`. Keep a change only if all tests pass and p95 latency improves by at least 5% over the best round so far; otherwise revert the change before starting the next round.
+
+Do not modify `tests/`, `scripts/bench-pipeline.mjs`, or public response schemas. Do not drop validation, caching checks, or error handling to gain speed.
+
+Communicate intermediate progress as you go. Stop after 5 rounds, after two consecutive rounds with no improvement, or once p95 latency drops below 150ms. Leave the best passing result on a new branch with `loop-log.md` and wait for my review before merging.
+```
+
+## <span class="sec-no">03</span>Keep long runs honest and safe
+
+Unattended runs fail differently from short chats: the model can game the benchmark, go silent for half an hour, or flood teammates with bad patches.
+
+**Audit big wins for reward hacking.** On [Doshi's first Neon run](https://www.youtube.com/watch?v=VwKJVavqmqA&t=498s), the model worked silently for 30 minutes and returned claiming a 5x speedup. He suspected reward hacking, where a model hits the requested number by deleting required behavior or gaming the test. He inspected all seven changes before merging to confirm every optimization was real, then saw the speedup hold up in production. Never merge a dramatic improvement from its summary alone; inspect the diff and rerun the real suite yourself.
+
+**Ask for progress updates and set long timeouts.** Because [models on hard optimization runs can stay silent until they finish](https://www.youtube.com/watch?v=VwKJVavqmqA&t=1174s), Doshi adds `"Communicate intermediate progress as you go."` to his prompt so he can see when a run goes off track. On the Gemini API, Google's [Neon docs](https://aistudio.google.com/docs/whats-new-gemini-4-neon) recommend a 15-minute HTTP timeout. Set `background` to `true` when a round's thinking and output tokens can pass the 65,536-token single-response cap.
+
+**Keep noisy bot pull requests off your team's queue.** [Kilpatrick notes](https://www.youtube.com/watch?v=VwKJVavqmqA&t=1430s) that Google's internal coding bots annoyed engineers for a long time when they posted half-baked patches that sent people in the wrong direction. Engineers bought in only once the bots' patches reliably solved the real bug. When a loop generates noisy pull requests, tighten the check and shrink its scope before letting it post to teammates.
+
+**Put human review at merge and deploy gates.** Doshi's team is automating deploys behind strict checks for parts of its system, yet [he notes](https://www.youtube.com/watch?v=VwKJVavqmqA&t=1570s) that shipping straight to production still needs a human sign-off. At the same time, [loops stall](https://www.youtube.com/watch?v=VwKJVavqmqA&t=1530s) when teams require manual approval on every round. Let agents run freely on isolated branches and sandboxes checked by benchmark scripts, and keep human review at the merge and deploy gates where mistakes actually cost you. For longer-run guardrails and permissions, see [Guardrails for hours-long agent runs](/guides/guardrails-for-long-runs/), [Delegate to your agent in stages](/guides/delegate-to-your-agent-in-stages/), and [Let Claude Code run without you watching](/guides/let-claude-code-run-without-you-watching/).
+
+## <span class="sec-no">04</span>Coordinate agents across tools
+
+Once individual loops work reliably, teams run several side by side. Doshi says his five-person company now runs [more AI agents than human employees](https://www.youtube.com/watch?v=VwKJVavqmqA&t=1365s): one agent watches metrics and flags a bug, another investigates and writes a fix, and automated checks verify whether it is ready to ship. Inside Google, [Kilpatrick says internal bots](https://www.youtube.com/watch?v=VwKJVavqmqA&t=1490s) cut the coordination tax of tracking down engineers on other systems to collaborate on a change.
+
+Cooperating agents fail when company knowledge is scattered across duplicate apps and buried chat threads. [Doshi uses three rules](https://www.youtube.com/watch?v=VwKJVavqmqA&t=2309s) to keep humans and agents reading from the same system:
+
+**Pick one tool per job.** Drop overlapping apps so every person and agent knows where to look first. Doshi's team uses Google Drive for docs and spreadsheets (not Drive plus Notion), Linear for tasks, GitHub for code, and one store for logs and metrics.
+
+**Auto-delete old chat so decisions move into permanent tools.**
+
+<PullQuote
+  quote="If you want content to stick around, you need to put it somewhere else because Slack is not the place."
+  creator="Suhail Doshi"
+  video="Gemini 4 Neon Changed His Company in a Week"
+  href="https://www.youtube.com/watch?v=VwKJVavqmqA&t=2327s"
+  timestamp="38:47"
+/>
+
+Doshi sets a 90-day auto-delete rule on Slack so teammates stop treating chat as a filing cabinet. Specs, bug context, and decisions have to land in Drive, Linear, or GitHub to last, which puts them where agents can search and act on them.
+
+**Store shared skills in the codebase.** Keeping team skills inside the shared repository lets every agent discover the same analysis, testing, and review procedures without manual copies (see [One skills library for your whole team](/guides/one-skills-library-for-your-whole-team/)).
+
+Giving every agent access to the same repository also creates a branch hazard: [Doshi recounts](https://www.youtube.com/watch?v=VwKJVavqmqA&t=2412s) one engineer's agent spotting another teammate's unfinished work and pulling those unreviewed changes into its own branch. Keep unfinished work local, in a draft pull request, or under a branch prefix such as `wip/` that your agent rules ignore. For organizing shared files and keeping them current, see [Set up an AI that knows your business](/guides/set-up-an-ai-that-knows-your-business/) and [Keep a growing knowledge base accurate](/guides/keep-a-growing-knowledge-base-accurate/).
+
+## <span class="sec-no">05</span>Pick a model and runner
+
+Continuous loops put different demands on your model and runner than one-off chat: reliable multi-file edits, enough speed to run several rounds without stalling, and remote access when you are away from your desk.
+
+**Match model tier and thinking level to the round.** [Kilpatrick notes](https://www.youtube.com/watch?v=VwKJVavqmqA&t=1048s) that a middle-tier model like Gemini 4 Neon ($3.00 / $15.00 per million input and output tokens) is often the best tradeoff for coding loops. It runs faster than heavier tiers like Gemini 4 Carbon ($4.00 / $20.00) while handling hard systems edits far more reliably than smaller models.
+
+When rounds split cleanly between planning and routine edits, Google's [model selection docs](https://aistudio.google.com/docs/choosing-a-model) recommend pairing tiers: diagnose the bug with Carbon or Neon, then pass `previous_interaction_id` to Gemini 4 Hydrogen ($1.50 / $7.50) so it keeps context while writing edits and tests. Test `thinking_level` (`medium`, `high`, or `xhigh` on Neon and Hydrogen; Carbon caps at `high`) on your benchmark before paying for a bigger tier. See [Recheck your model choices each release](/guides/recheck-your-model-choices-each-release/) for scoring tiers on your own tasks.
+
+**Check how you will steer remote runs.** Long loops keep running after you step away from your desk. Google Antigravity runs local agent loops with file and terminal access, with browser-based [Remote Control](https://antigravity.google/docs/remote-control/) for local sessions and cloud [Remote Agents](https://antigravity.google/docs/remote-agents/) on personal Google AI Pro and Ultra accounts (not Free, Plus, Workspace, or Google Cloud).
+
+Antigravity does not have a native mobile app yet. For phone access and switching across providers, [Doshi runs his loops through Paseo](https://www.youtube.com/watch?v=VwKJVavqmqA&t=922s) ([github.com/getpaseo/paseo](https://github.com/getpaseo/paseo)), an open-source desktop, CLI, and native mobile app that runs parallel agents in isolated Git worktrees.
+
+<Exercise>
+1. Pick one codebase task with an objective metric you can measure from the terminal (such as test suite runtime, bundle size, query latency, or accuracy on a fixed test set) and record the exact baseline command and score.
+2. Adapt the loop brief in Section 02 for that task: name the writable folder, lock down the benchmark and test files, add `"Communicate intermediate progress as you go."`, set a 3-round cap, and stop on a review branch.
+3. Run the 3-round loop and inspect `loop-log.md` plus the full Git diff. Verify that the agent kept only rounds that beat the previous best score and did not reward-hack the score by weakening assertions, caching fake results, or dropping edge cases.
+4. Rerun the real test suite and benchmark command yourself on the final branch to confirm the gain holds.
+5. Save the working loop brief and benchmark command as a shared skill in your repository, and note one duplicate tool or chat channel where your team's specs still get lost.
+</Exercise>

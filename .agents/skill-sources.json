@@ -12,7 +12,7 @@
     "bro": "82f5c17fe58b8a708c79b40e0ecb8328338dd1e1ab89e08761d286432492d3be",
     "cache-loop": "dd1e3b13c7ef54d564d93616dd55f682914739fd5abb5124e11d608552477338",
     "caveman": "c42008f534cf8b16a87f76100bd6b3d8d66c10b7fe6d4f648421bcf902eba934",
-    "clarity-pass": "0e676c4c0e5ec852ac43cdf6e4b91b90a0534aeadc57d5ce66cfc597b05b237d",
+    "clarity-pass": "aa421bc4169d29aceaf3f6e3c4778d9a93a84bf2c60114097e49ac061ba4e353",
     "claude-review": "52eab29a5b2d25fcd88db36643a7d8e65a8f28c10ca3d28a78c4eaf16084211f",
     "climb-loop": "15ef62b15d6eaf8cf569479abb26dc07d8c48bde524e496c848a73eb9fee0f19",
     "codex-review": "755ba6b40a6617e4abeed0a329f38c823027b1b823d907a6173a94ae19c6138a",
@@ -28,7 +28,7 @@
     "forge-repo-ui-skill": "1c09c33204189b10e76b67d5064487eb83d8924a3face620d0e584995658f20c",
     "handoff-audit": "d1d186505ff45607361dcfd50eb3eecbc37031a7007eed7f3821f3161cc1d2ae",
     "impartial-review": "f49009a75907dfe66242cd5109929a14b68f488385f8ca765766f6137067722e",
-    "ingest": "63bbe511e0888431fd5044478385a54c32991654c4174bae436232d8b7711329",
+    "ingest": "96636a9b5ceb198f5146728a4a279bbed4338313b16d5fa4d8567a0a15ad7bbe",
     "init-project": "058b8f3da654424e807a8dcf2a77f73ed2fbb4fbe1cfaeeceef7ca734a8d10b2",
     "lab": "a34bb43a42593be153ed617beb0eab5e377a636dbf6c6c9af66b11097ba549b9",
     "long-horizon": "a68e395051ef2a3fffbde5c3b52e72844b71c74660a3d15d8d8b4748fba5b78e",
@@ -53,7 +53,7 @@
     "wow-animation": "a63f4f5f9d5d5b7ac7da9f4bc12401962035c67ca8fb8f876c51d2e58ff31cf8",
     "wow-loop": "d13b436761673178537dbc219ba2f7c90097cecb2c5e042becce34fc5aac950b",
     "wrapup": "f5a4ea3a04e5796f9978782a9c0efd907b24e57f0c88f6f5eaae381233958e76",
-    "writing": "d5b95df9390899ccf8dbe58bd68e9b0cca98b7a7f4e92510aafdd4fc82e702cc",
+    "writing": "d03b19bf9d80a6feb920d3b86510d2f4f9ba396c59cc66eaa1c6bd75ad3a374c",
     "writing-plans": "bc819763c9529c8218ee3502ac4c16d2dd5d1f28d9bc9dc54207405d8cbfa7db"
   }
 }

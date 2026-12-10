@@ -100,14 +100,22 @@ outline within the editor's request instead of treating the current headings as 
 
 Uncertainty alone is not a reason to omit a useful insight. First consider an attributed
 observation, a narrower claim, or an explicit caveat. A creator's reported comparison can
-support a bounded lesson without proving a universal rule. Exclude claims that remain
-unsupported or misleading after qualification, repetitive material, and irrelevant topics;
-keep the existing exclusions for sponsors and promotion.
+support a bounded lesson without proving a universal rule. When a speaker frames a
+concrete workflow in grand terms, strip the hype label and keep the verifiable practice.
+Exclude claims that remain unsupported or misleading after qualification, repetitive
+material, and irrelevant topics; keep the existing exclusions for sponsors and promotion.
+
+When the user supplies a bare URL for a long, multi-topic video (such as a podcast or
+interview with three or more distinct candidate angles) and no focus note, list the
+candidate angles after reading the transcript and ask the editor which takeaway to center
+the guide on before drafting.
 
 Write an original lesson across sources, rather than retelling the video. Verify current
-product behavior against official documentation and weave those sources into the lesson.
-Credit each source and distinguish the video's claims from our recommendations. Exclude
-sponsor segments and promotional claims unless they are themselves the subject of analysis.
+product behavior against official documentation and weave those sources into the lesson,
+keeping official docs in service of the chosen thesis rather than letting API specs,
+pricing tables, or feature matrices take over a workflow guide. Credit each source and
+distinguish the video's claims from our recommendations. Exclude sponsor segments and
+promotional claims unless they are themselves the subject of analysis.
 
 ## 4. Write the guide and source log
 
