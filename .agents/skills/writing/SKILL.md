@@ -77,7 +77,7 @@ Words naming a real thing in the repo ("harness") are terms, not tells.
 - **Titles are plain and specific.** Say what the reader gets, unopened.
 - **Keep a voice.** Have a view. Vary sentence and paragraph shape; identical shapes in a row read as generated. First person where genuine. Sterile clean prose is still a tell.
 - **Tell the making as it happened.** How something was built is a fact; verify it like one.
-- **Shorter and denser wins.**
+- **Read-aloud ease beats dense compression.** Shorter is better only when the sentence still reads cleanly in one breath. Unpack heavy front-loaded subjects that delay the verb, stacked hyphen or noun modifiers ("criteria-gated automated deploys" -> "automated deploys gated by strict checks"), abstract nouns standing in for people acting ("shifted its engineering time" -> "moved from"), parenthetical pile-ups, and phrases echoed in the next sentence.
 
 ## Editing someone else's draft
 

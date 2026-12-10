@@ -135,6 +135,14 @@ From the transcript, extract (in your own words, not the video's phrasing):
 
 ## Step 3: Read the curriculum, then decide placement
 
+When the user supplies a bare URL for a long, multi-topic video (such as a podcast or
+interview with three or more distinct candidate angles) and no focus note, list the
+candidate angles after reading the transcript and ask the editor which takeaway to center
+the guide on before drafting. Strip grand hype labels without discarding concrete,
+verifiable workflow practices, and keep official product documentation in service of the
+chosen thesis rather than letting API specs, pricing tables, or feature matrices take over
+a workflow guide.
+
 Read `site/src/data/tracks.ts` (the five fixed tracks and three levels) and the
 existing guides in `site/src/content/guides/`. Then decide:
 
@@ -150,7 +158,7 @@ the `courseSlug` and `courseOrder`. Assign the next catalogue `number`.
 Write to `site/src/content/guides/<slug>.mdx`. Match the guide anatomy exactly, in
 this order, using the existing sample guide as the structural reference:
 
-1. **Objective box** — "Upon leaving this room, you can…" with measurable
+1. **Objective box** — "After this guide, you can" with measurable
    Bloom's-taxonomy verbs (Estimate, Restructure, Diagnose, Compare, Build…), never
    "understand" or "learn about". Frontmatter `objectives`.
 2. **Prerequisites** — links to prior guides (`prerequisites` frontmatter).
