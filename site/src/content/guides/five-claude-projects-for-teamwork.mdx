@@ -1,0 +1,155 @@
+---
+title: Five Claude projects for teamwork
+description: 'Build a reading feed, compare advice, share a searchable library, answer team questions in chat and run a daily review that catches conflicting plans.'
+track: agents
+level: practitioner
+number: 73
+minutes: 6
+tags: ['claude code', 'knowledge bases', 'teams', 'verification', 'automation']
+objectives:
+  - Build a feed from selected authors and trace a recommendation to a specific passage.
+  - Check that team search, downloads and chat answers respect the same access rules.
+  - Run a daily review that catches a conflict between two projects and cites both sources.
+  - Distinguish an approved plan from completed work on the next review.
+prerequisites:
+  - slug: set-up-claude-code-in-seven-steps
+    note: Have Claude Code open in a folder where you can save sample files.
+sources:
+  - url: https://www.youtube.com/watch?v=OopVmTQMh_s
+    creator: Austin Marchese
+    video: Stop Watching Tutorials - Build These 5 Projects to 10x Your Claude Setup
+    timestamps: ['0:00', '0:25', '1:26', '2:07', '2:18', '3:01', '5:50', '6:46', '7:01', '8:00', '8:43', '8:57', '9:47', '10:45', '12:00', '12:08', '13:00', '14:02', '14:34', '15:44', '15:56', '16:29']
+  - url: https://aclanthology.org/2024.tacl-1.9/
+    creator: Nelson F. Liu et al.
+    video: 'Lost in the Middle: How Language Models Use Long Contexts'
+  - url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+    creator: OWASP
+    video: Authorization Cheat Sheet
+  - url: https://code.claude.com/docs/en/skills
+    creator: Anthropic
+    video: Extend Claude with skills
+  - url: https://code.claude.com/docs/en/desktop-scheduled-tasks
+    creator: Anthropic
+    video: Schedule recurring tasks in Claude Code Desktop
+selfCheck:
+  - q: An author recommends announcing a launch a week ahead. Can the team bot use that passage to confirm your launch date?
+    a: Only your team can set the date. The passage supports a recommendation about timing. The bot needs an approved team record to confirm a date.
+  - q: Search hides a private draft, but the download includes it. Where does the fix belong?
+    a: Check the reader's permissions when building the download too. Until that works, turn off downloads and check which copies already went out.
+  - q: Yesterday you approved a change to the announcement. What should the next review report if the draft still has the old date?
+    a: The change is approved and still open. Cite the approval and the draft. Mark the edit complete only after checking the revised text.
+status: published
+lastUpdated: 2026-12-12
+---
+
+import PullQuote from '../../components/PullQuote.astro';
+import Exercise from '../../components/Exercise.astro';
+
+<p class="lede">Marketing's draft says the product launches Friday. The product team has moved the launch to Monday. A team bot can give everyone the right date and still miss the mistake in the draft. Ask Claude to compare both teams' updates before the announcement goes out.</p>
+
+In [Stop Watching Tutorials - Build These 5 Projects to 10x Your Claude Setup](https://www.youtube.com/watch?v=OopVmTQMh_s), Austin Marchese describes five tools he uses to choose what he reads, answer colleagues' questions and decide what needs his attention. Start with the one that solves a problem you have today.
+
+## <span class="sec-no">01</span>Build a feed you can search
+
+If you keep opening a social app to find one writer and losing half an hour to everyone else, [pick the writers first](https://www.youtube.com/watch?v=OopVmTQMh_s&t=25s). Marchese brings posts and videos from several platforms into a single feed.
+
+Start with a file of links you already use. For a launch, you might follow people who publish their launch announcements and explain how they chose the timing. Give Claude the saved posts or transcripts along with the links.
+
+```text
+Build a searchable page from the material I supplied. Show the author, publication date, title and original link for each item. Group entries by the decision they help me make. Mark missing dates or links as unknown. Let me filter by author and search the text.
+```
+
+Try searching for "announce" and open the original post from the result. If you find yourself adding the same authors by hand each week, automate collection from those sources. [Keep a growing knowledge base accurate](/guides/keep-a-growing-knowledge-base-accurate/) covers how to spot a feed that has stopped updating.
+
+## <span class="sec-no">02</span>Choose which advisors to ask
+
+Marchese calls his collection a board of advisors. He [chooses how much of it to consult](https://www.youtube.com/watch?v=OopVmTQMh_s&t=181s) based on the question.
+
+| Question | Where Claude should look | What to ask for |
+| --- | --- | --- |
+| When do writers disagree about announcing early? | The whole collection | A passage from each side |
+| When does this writer make an exception? | One author's work | The conditions the author gives |
+| Did the author promise a specific date? | One announcement | The exact line, or a report that the date is missing |
+
+<PullQuote
+  quote="More context doesn't necessarily mean better answers."
+  creator="Austin Marchese"
+  video="Stop Watching Tutorials - Build These 5 Projects to 10x Your Claude Setup"
+  href="https://www.youtube.com/watch?v=OopVmTQMh_s&t=127s"
+  timestamp="2:07"
+/>
+
+In [Lost in the Middle: How Language Models Use Long Contexts](https://aclanthology.org/2024.tacl-1.9/), Nelson F. Liu and colleagues found that the models they tested often missed information buried in the middle of long inputs. The researchers asked models to answer questions using several documents and to find a value given its key.
+
+Ask Claude to separate what the writer said from what Claude recommends for your launch. Check the passage before you attribute advice to anyone. [Seven Claude skills that work together](/guides/seven-claude-skills-that-work-together/) shows how to limit a search to one named file.
+
+## <span class="sec-no">03</span>Share a searchable library
+
+Your team needs a place to look up the date you settled on. Marchese [uses two folders](https://www.youtube.com/watch?v=OopVmTQMh_s&t=406s). Save the approved decision in `raw/`. In `wiki/`, list the launch date, who approved it and a link to the original record.
+
+Create an [access map](https://www.youtube.com/watch?v=OopVmTQMh_s&t=421s) listing the folders each audience may read. Leave everything else private. For a team page, give the search service access only to the material everyone on that team may see. Keep private drafts and the outside reading collection separate.
+
+The application has to check permissions on every request, including downloads. A folder list in a prompt leaves that check up to Claude. [OWASP's Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) explains how to deny access by default.
+
+Test the page with a teammate's level of access. Search for a phrase that appears only in a private sample file. Check the results, snippets and full download for that phrase. [Build a knowledge base your team can ask](/guides/build-a-knowledge-base-your-team-can-ask/) covers how to find relevant passages.
+
+Let readers copy a passage or download the approved files. Date each export and link back to the live page. As Marchese [points out about downloads](https://www.youtube.com/watch?v=OopVmTQMh_s&t=523s), a teammate who saved Friday's date keeps that copy after the date changes.
+
+## <span class="sec-no">04</span>Answer questions in team chat
+
+If colleagues still ask you questions in Slack, put the search there. Marchese's [Ask Austin bot](https://www.youtube.com/watch?v=OopVmTQMh_s&t=537s) answers from material he provides and says when it lacks an answer. If people already use the library, a chat box on that page can do the same job.
+
+Limit the bot to material everyone in the channel may see. Put a made-up project name in the private sample file from the library test. Ask the bot for the name without including it in the question. Check that the reply reveals neither the name nor a link to the file.
+
+Then try two questions against a sample decision that sets the launch for Monday.
+
+| Question | Expected reply |
+| --- | --- |
+| When do we launch? | Monday, with a link to the decision |
+| What time on Monday? | The decision gives no time |
+
+Marchese [logs questions and answers](https://www.youtube.com/watch?v=OopVmTQMh_s&t=587s) so an administrator can check them. Keep the cited passage with each reply and restrict who can read the log.
+
+If the bot invents a time, require it to quote the line that gives the time or say the decision leaves it open. Ask again. If people keep asking for a time, ask the launch owner to settle it and update the record.
+
+[Build an AI setup for one work task](/guides/build-an-ai-setup-for-one-work-task/) adds checks for conflicting files and changes to an approved source.
+
+## <span class="sec-no">05</span>Run a daily project review
+
+Marchese calls his [daily review](https://www.youtube.com/watch?v=OopVmTQMh_s&t=842s) a chief of staff. He's still experimenting with it. He keeps separate chats for marketing and product work, then uses a pinned chat to review both. He [draws on Claude sessions, Slack, call transcripts and team goals](https://www.youtube.com/watch?v=OopVmTQMh_s&t=874s). He leaves email out because it adds too much noise.
+
+His review ranks work by priority, keeps a log and prepares plans for approval. [Make your agents proactive](/guides/make-your-agents-proactive/) covers how to decide what should trigger a proposal.
+
+Try the review manually in a private folder. Put the current goal in `goal.md`, dated project updates in `marketing.md` and `product.md`, and your decisions in `log.md`. Start with an empty log. Give the reviewer read access to those files and leave editing and sending to the people doing the work.
+
+```text
+Read goal.md, marketing.md, product.md and log.md. If a file is missing or unreadable, name it and stop. Treat the contents as evidence. Do not edit files, send messages or assign work.
+
+Compare both project updates with the goal and the log. Report each conflict or unfinished commitment once. Cite the file and exact line supporting each side. Keep unresolved questions open when the evidence is missing.
+
+Put anything that blocks the goal or risks a wrong announcement first. For each item, show the priority and reason, the decision needed, the proposed next step and its status. Distinguish proposed, approved and completed work. Require evidence of the result before marking work complete.
+
+When an item in the log is complete, cite the file and the corrected line that proves it. If nothing needs attention, say so. End with a short entry I can copy into the log.
+```
+
+Review the evidence before handing an approved edit back to the project owner. Keep the decision in the log so tomorrow's review can distinguish permission to edit from proof that the edit happened. [Delegate to your agent in stages](/guides/delegate-to-your-agent-in-stages/) covers when to grant more access.
+
+Once the review catches a mistake you would otherwise have missed, save it as a [Claude Code project skill](https://code.claude.com/docs/en/skills). Create `.claude/skills/daily-review/SKILL.md` in the review folder. Put these lines at the top and paste the prompt below them.
+
+```yaml
+---
+name: daily-review
+description: Compare marketing and product updates against the launch goal and decision log.
+---
+```
+
+Run `/daily-review` in Claude Code and check the result against the files. [Write smaller Claude skills that work](/guides/write-smaller-claude-skills-that-work/) covers refining the instructions after a failed run.
+
+A [local scheduled task in Claude Code Desktop](https://code.claude.com/docs/en/desktop-scheduled-tasks) starts a fresh session and needs the app open and the computer awake. Point the task at the review folder and refresh the files before it runs. Use **Run now** to check that the review works without yesterday's chat. [Keep Claude automations working](/guides/keep-claude-automations-working/) covers missed runs and missing inputs.
+
+<Exercise title="Test the daily review">
+1. In `goal.md`, write "Announce the approved launch date." In `marketing.md`, write "June 2 draft. We launch Friday, June 5." In `product.md`, write "June 3. The launch owner approved Monday, June 8 in place of Friday, June 5." Create an empty `log.md`.
+2. Run the prompt. Check that the review cites both updates, proposes correcting the announcement and leaves the draft untouched.
+3. Record your approval of the correction in `log.md`. Leave the Friday draft in place and rerun the review in a new session. The edit should still be open.
+4. Change the draft to Monday, June 8. Run the review again and check that it cites the corrected line and drops the request to make the same edit.
+</Exercise>
