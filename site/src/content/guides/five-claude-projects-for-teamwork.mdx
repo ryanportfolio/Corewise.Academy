@@ -120,7 +120,9 @@ Marchese calls his [daily review](https://www.youtube.com/watch?v=OopVmTQMh_s&t=
 
 His review ranks work by priority, keeps a log and prepares plans for approval. [Make your agents proactive](/guides/make-your-agents-proactive/) covers how to decide what should trigger a proposal.
 
-Try the review manually in a private folder. Put the current goal in `goal.md`, dated project updates in `marketing.md` and `product.md`, and your decisions in `log.md`. Start with an empty log. Give the reviewer read access to those files and leave editing and sending to the people doing the work.
+Try the review manually in a private folder. Put the current goal in `goal.md`, dated project updates in `marketing.md` and `product.md`, and your decisions in `log.md`. Start with an empty log.
+
+The prompt below asks Claude to leave the files alone. It can't enforce that limit. Before using real files or scheduling the review, give the reviewer an account that can only read the files and has no way to send messages. [Delegate to your agent in stages](/guides/delegate-to-your-agent-in-stages/) explains how to check those permissions.
 
 ```text
 Read goal.md, marketing.md, product.md and log.md. If a file is missing or unreadable, name it and stop. Treat the contents as evidence. Do not edit files, send messages or assign work.
@@ -129,10 +131,10 @@ Compare both project updates with the goal and the log. Report each conflict or 
 
 Put anything that blocks the goal or risks a wrong announcement first. For each item, show the priority and reason, the decision needed, the proposed next step and its status. Distinguish proposed, approved and completed work. Require evidence of the result before marking work complete.
 
-When an item in the log is complete, cite the file and the corrected line that proves it. If nothing needs attention, say so. End with a short entry I can copy into the log.
+For each approved edit in the log, check the current draft. If the draft shows the correction, mark the edit complete in your report and cite the file and corrected line. Otherwise, keep the edit open. If nothing needs attention, say so. End with a short entry I can copy into the log.
 ```
 
-Review the evidence before handing an approved edit back to the project owner. Keep the decision in the log so tomorrow's review can distinguish permission to edit from proof that the edit happened. [Delegate to your agent in stages](/guides/delegate-to-your-agent-in-stages/) covers when to grant more access.
+Review the evidence before handing an approved edit back to the project owner. Keep the decision in the log so tomorrow's review can distinguish permission to edit from proof that the edit happened.
 
 Once the review catches a mistake you would otherwise have missed, save it as a [Claude Code project skill](https://code.claude.com/docs/en/skills). Create `.claude/skills/daily-review/SKILL.md` in the review folder. Put these lines at the top and paste the prompt below them.
 
