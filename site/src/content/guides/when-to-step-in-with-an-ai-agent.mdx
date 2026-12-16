@@ -1,10 +1,10 @@
 ---
 title: When to step in with an AI agent
-description: Learn when to ask an AI agent for options, when to let it finish and how to check that it took your correction.
+description: Learn when to ask an AI agent for options, when to let it finish and how to check that it followed your instructions.
 track: agents
 level: broad
 number: 74
-minutes: 3
+minutes: 2
 tags: ['delegation', 'verification']
 objectives:
   - Decide when to ask for options before the agent makes a plan.
@@ -17,73 +17,64 @@ sources:
   - url: https://www.youtube.com/watch?v=7H-_TUMqiQA
     creator: Greg Isenberg with Dan Shipper
     video: ChatGPT's Skydive Just Changed How I'll Use My Computer
-    timestamps: ['14:23', '15:09']
+    timestamps: ['14:23']
   - url: https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex
     creator: OpenAI
     video: ChatGPT Work and Codex
 selfCheck:
-  - q: You already know you want a quiet morning near the hotel. Do you need to see two plans first?
+  - q: You know you want a quiet morning near the hotel. Do you need two options first?
     a: No. Tell the agent what you want and let it plan the morning.
-  - q: You asked for a free morning after breakfast. The agent moved breakfast to ten but still has you at the market by ten thirty. Did it follow your instructions?
-    a: No. Ask it to make the market optional and check that the new plan leaves you free to linger.
-  - q: You asked for a rainy-day alternative to Saturday's walk. The agent suggests a tour at ten and changes Sunday's plans. What went wrong?
-    a: The tour gives you a deadline on a morning you wanted to keep open. Sunday's plans should have stayed the same.
+  - q: You asked to keep the morning free after breakfast. The agent moved a museum visit from nine to eleven. Did it fix the problem?
+    a: No. Ask it to move the visit to the afternoon. Check that nothing is scheduled between breakfast and noon.
+  - q: You asked the agent to replace only Saturday's walk. It also moved Sunday's lunch. What should you do?
+    a: Ask it to restore the original lunch plans. Check the rest of Sunday for other changes.
 status: published
 lastUpdated: 2026-12-16
 ---
 
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">Ask an AI agent to plan a weekend in Paris and you might get the Louvre, the Eiffel Tower and a cruise on the Seine. And that's just Saturday.</p>
+<p class="lede">If you know what you want, tell the AI agent and let it finish. If you're unsure, ask it for two options and have it wait for your choice.</p>
 
-Reading the itinerary, you realize what you'd really like is a long breakfast at a café, a wander through a street market and nothing planned until noon.
+## <span class="sec-no">01</span>Ask for options if unsure
 
-You didn't know that until you saw the plan. How much of it did you need to see?
-
-## <span class="sec-no">01</span>When to ask for options
-
-If you already know what you want, tell the agent and let it plan the weekend. If you're unsure, ask for two ways to spend Saturday morning and have the agent wait for your choice.
+If you're torn between museums and cafés, compare two ideas for Saturday morning before planning a whole weekend in Paris.
 
 ```text
-Give me two very different ways to spend Saturday morning in Paris. A sentence each is enough. Wait for me to pick one before you plan the rest of the weekend.
+Suggest two ways to spend Saturday morning in Paris, one at a museum and one at a café. Give me one sentence for each and wait for me to choose.
 ```
 
-If one option starts with a timed museum ticket and the other with coffee by the canal, you may already have your answer. Tell the agent what appealed to you: "I like the second one because there's no rush. Keep that pace for the whole weekend."
+Tell the agent why you picked one so it can apply that preference to the rest of the plan.
 
-In [ChatGPT's Skydive Just Changed How I'll Use My Computer](https://www.youtube.com/watch?v=7H-_TUMqiQA&t=909s), Dan Shipper compares working with an agent to driving with assistance. When the highway splits, he uses the turn signal to tell the car which way to go.
-
-Here, the choice is how much to fit into a day. You don't need to pick every stop.
+```text
+I like the café because there's no fixed start time. Plan the weekend with both mornings free after breakfast.
+```
 
 ## <span class="sec-no">02</span>Check the corrected plan
 
-**Agent:** Start with coffee at nine. At nine thirty, head to the market. By ten fifteen…
+If the agent schedules a museum visit at ten, ask it to move the visit to the afternoon. Check that it left the morning open. Moving the visit to eleven still gives you a deadline.
 
-**You:** Hang on. I want to stay for a second cup if I feel like it. Leave the whole morning open after breakfast.
+In ChatGPT Voice, you can [interrupt a reply](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex) as soon as you hear a mistake. If your agent only takes instructions between replies, ask for one day at a time so you can correct it before it plans the next day.
 
-**Agent:** Have coffee by the canal. If you feel like a walk afterwards, there's a market nearby. No need to be anywhere at a set time.
+ChatGPT Voice has the same permissions as when you type. Interrupting a reply won't cancel a booking. If the agent can make reservations, check what it booked. To limit its permissions, see [Delegate to your agent in stages](/guides/delegate-to-your-agent-in-stages/).
 
-The market is still on the list, but now you can skip it.
+## <span class="sec-no">03</span>Test one change at a time
 
-In ChatGPT Voice, you can interrupt mid-sentence, as OpenAI explains in [ChatGPT Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex). If your agent only takes instructions between replies, ask for one morning at a time.
-
-ChatGPT Voice has the same permissions as when you type. Interrupting a reply won't cancel a booking. If the agent can make reservations, check what it actually booked. See [Delegate to your agent in stages](/guides/delegate-to-your-agent-in-stages/) for ways to limit what it can do.
-
-## <span class="sec-no">03</span>Test a change of plans
-
-Shipper suggests [exploring what an agent can do](https://www.youtube.com/watch?v=7H-_TUMqiQA&t=863s) before deciding where to use it. Can the agent replace Saturday's walk while keeping the morning open and the rest of the weekend unchanged?
+Ask the agent to change just one part of a plan. Dan Shipper suggests [exploring what an agent can do](https://www.youtube.com/watch?v=7H-_TUMqiQA&t=863s) before deciding where to use it.
 
 ```text
-It's pouring on Saturday. Suggest an indoor alternative to the walk along the canal after coffee. Keep the rest of the weekend as it is.
+It might rain on Saturday. Replace the afternoon walk with an indoor activity. Leave everything else as it is.
 ```
 
-A second cup of coffee and a browse in a nearby bookshop would still leave you free to linger. A bus tour that leaves at ten puts you back on the clock. If the agent changed Sunday too, ask it to restore Sunday's plan. Next time, you might ask it for rainy-day ideas and edit the itinerary yourself.
+Check that the new activity is indoors, fits the time you set aside for the walk and leaves the rest of the plan unchanged. If the agent changed Sunday too, ask it to restore Sunday's plan and check for other changes.
 
 ## <span class="sec-no">04</span>Plan a free afternoon
 
 <Exercise>
 
-Use a chat where the agent can't make bookings or change your calendar. Name a town you know and ask the agent for two ways to spend a free afternoon there, one sentence each. Pick one and tell it what you liked before it fills in the details.
+Use a chat that can't make bookings or change your calendar.
 
-Look back at what you told the agent you liked. Does the detailed plan still give you that?
+1. Ask for two ways to spend a free afternoon in a town you know. Pick one, say why and ask for a plan.
+2. Ask the agent to replace one activity. Check that it kept what you liked and left the rest of the plan alone.
 
 </Exercise>
