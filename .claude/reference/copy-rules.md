@@ -186,6 +186,16 @@ carries the argument while a table, a list, or a visual carries the part that tr
 is a table, a list, or a picture. When a guide is mostly unbroken paragraphs, that is
 the signal to restructure, not to add ornaments.
 
+### Keep the exercise in proportion to the guide (editor ruling, 2026-12-16)
+
+In a short guide, give the reader one small task they can try right away and
+one way to tell whether it helped. Prefer a familiar task and a few short steps.
+If a four-minute read ends with several trials, a scoring sheet and a decision
+table, cut it back. Keep any precautions the reader needs to try it safely.
+
+During review, ask: could a reader start after one read and know what to look
+for without referring back to the instructions? If not, simplify the exercise.
+
 ### The layout pass is required, not optional (editor ruling, 2026-07-24)
 
 From the AI OS ingest: the first draft was rejected as "too much like a wall of
