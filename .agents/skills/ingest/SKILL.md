@@ -168,6 +168,11 @@ negation pivots, repeated abstractions, unclear pronouns, and consistent names. 
 dashes or substitute separator tricks. Keep paragraphs short; put named sets in tables,
 lists, or bold-led blocks rather than burying them in prose.
 
+Before review, apply “Get to the point” in `.claude/reference/copy-rules.md`.
+Compare the opening with Guide 74, read the headings on their own and check
+that the examples and self-checks still fit. Give readers one small task,
+usually in one or two steps. Keep all safety precautions.
+
 Run `clarity-pass` on the finished draft as a required independent editorial review.
 Actually dispatch a fresh reviewer with no inherited conversation, following that
 skill's input limits. Review natural phrasing, sentence usefulness, and whole-piece

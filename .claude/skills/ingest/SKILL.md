@@ -258,6 +258,11 @@ Go through the draft in this order:
 
 If a passage cannot be made clear for a first-time reader, cut it. Clarity beats coverage.
 
+Before review, apply “Get to the point” in `.claude/reference/copy-rules.md`.
+Compare the opening with Guide 74, read the headings on their own and check
+that the examples and self-checks still fit. Give readers one small task,
+usually in one or two steps. Keep all safety precautions.
+
 Run `clarity-pass` on the finished draft as a required independent editorial review.
 Actually dispatch a fresh reviewer with no inherited conversation, following that
 skill's input limits. Review natural phrasing, sentence usefulness, and whole-piece
