@@ -154,6 +154,19 @@ Clear, to the point, plain words. Fewer words beat more words everywhere on the 
   function words, never instead of them. "Upon leaving this room, you can" loses
   to "After this guide, you can".
 
+## Choose examples readers recognize (editor ruling, 2026-12-16)
+
+For a general audience, start with an everyday decision. Be specific about
+what someone wants, not who the reader supposedly is. Choosing between a
+packed day of sightseeing and a slow morning at a café needs little setup.
+Telling readers they host a podcast for support managers asks them to learn
+the job before they can follow the lesson. Use specialist examples when the
+guide is for those specialists.
+
+When writing and reviewing, check the opening, prompts, exercise and self-checks.
+Can readers follow the choice without imagining themselves in an unfamiliar
+role? If not, change the example throughout.
+
 ## Break information into the form that fits (editor ruling, 2026-07-19)
 
 A wall of text is a presentation failure, not only a length one. Readers skim a
@@ -185,19 +198,6 @@ plain sentence. And the house voice stays the plain declarative essay, so prose
 carries the argument while a table, a list, or a visual carries the part that truly
 is a table, a list, or a picture. When a guide is mostly unbroken paragraphs, that is
 the signal to restructure, not to add ornaments.
-
-### Choose examples readers recognize (editor ruling, 2026-12-16)
-
-For a general audience, start with an everyday decision. Be specific about
-what someone wants, not who the reader supposedly is. Choosing between a
-packed day of sightseeing and a slow morning at a café needs little setup.
-Telling readers they host a podcast for support managers asks them to learn
-the job before they can follow the lesson. Use specialist examples when the
-guide is for those specialists.
-
-When writing and reviewing, check the opening, prompts, exercise and self-checks.
-Can readers follow the choice without imagining themselves in an unfamiliar
-role? If not, change the example throughout.
 
 ### Keep the exercise in proportion to the guide (editor ruling, 2026-12-16)
 
@@ -252,7 +252,7 @@ it: `site/scripts/layout-check.mjs` runs in `npm run build` and `npm run lint:co
 reports the paragraphs worth a second look, and **always exits 0**. It never blocks
 a build. Treat its output as a list of candidates for this pass, not a list of
 errors: a short contrast in prose is often right, and over-structuring is its own
-defect (see the two limits at the end of the previous section).
+defect (see the two limits under “Break information into the form that fits”).
 
 ## Provenance and artifacts (editor rulings, 2026-07-18)
 

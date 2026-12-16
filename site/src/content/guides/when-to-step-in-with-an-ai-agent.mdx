@@ -24,10 +24,10 @@ sources:
 selfCheck:
   - q: You already know you want a quiet morning near the hotel. Do you need to see two plans first?
     a: No. Tell the agent what you want and let it plan the morning.
-  - q: You asked for a slower day. The agent moved breakfast from nine to ten but kept all six stops. What would you say?
-    a: Keep breakfast at ten, pick one place to visit afterwards and leave the afternoon free.
-  - q: You asked for a rainy-day alternative to Saturday's walk. The agent suggests a tour at ten and moves Sunday's lunch. What went wrong?
-    a: The tour gives you a deadline on a morning you wanted to keep open. Sunday's lunch should have stayed where it was.
+  - q: You asked for a free morning after breakfast. The agent moved breakfast to ten but still has you at the market by ten thirty. Did it follow your instructions?
+    a: No. Ask it to make the market optional and check that the new plan leaves you free to linger.
+  - q: You asked for a rainy-day alternative to Saturday's walk. The agent suggests a tour at ten and changes Sunday's plans. What went wrong?
+    a: The tour gives you a deadline on a morning you wanted to keep open. Sunday's plans should have stayed the same.
 status: published
 lastUpdated: 2026-12-16
 ---
@@ -36,11 +36,11 @@ import Exercise from '../../components/Exercise.astro';
 
 <p class="lede">Ask an AI agent to plan a weekend in Paris and you might get the Louvre, the Eiffel Tower and a cruise on the Seine. And that's just Saturday.</p>
 
-Reading the itinerary, you realize what you'd really like is a long breakfast at a café, a wander through a street market and nowhere in particular to be by noon.
+Reading the itinerary, you realize what you'd really like is a long breakfast at a café, a wander through a street market and nothing planned until noon.
 
 You didn't know that until you saw the plan. How much of it did you need to see?
 
-## <span class="sec-no">01</span>Start with Saturday morning
+## <span class="sec-no">01</span>When to ask for options
 
 If you already know what you want, tell the agent and let it plan the weekend. If you're unsure, ask for two ways to spend Saturday morning and have the agent wait for your choice.
 
@@ -48,13 +48,13 @@ If you already know what you want, tell the agent and let it plan the weekend. I
 Give me two very different ways to spend Saturday morning in Paris. A sentence each is enough. Wait for me to pick one before you plan the rest of the weekend.
 ```
 
-If one option starts with a timed museum ticket and the other with coffee by the canal, you may already have your answer. Tell the agent what appealed to you: “I like the second one because there's no rush. Keep that pace for the whole weekend.”
+If one option starts with a timed museum ticket and the other with coffee by the canal, you may already have your answer. Tell the agent what appealed to you: "I like the second one because there's no rush. Keep that pace for the whole weekend."
 
 In [ChatGPT's Skydive Just Changed How I'll Use My Computer](https://www.youtube.com/watch?v=7H-_TUMqiQA&t=909s), Dan Shipper compares working with an agent to driving with assistance. When the highway splits, he uses the turn signal to tell the car which way to go.
 
-Once you've told the agent what pace you want, let it plan the rest of the weekend.
+Here, the choice is how much to fit into a day. You don't need to pick every stop.
 
-## <span class="sec-no">02</span>What does “no rush” mean?
+## <span class="sec-no">02</span>Check the corrected plan
 
 **Agent:** Start with coffee at nine. At nine thirty, head to the market. By ten fifteen…
 
@@ -68,21 +68,21 @@ In ChatGPT Voice, you can interrupt mid-sentence, as OpenAI explains in [ChatGPT
 
 ChatGPT Voice has the same permissions as when you type. Interrupting a reply won't cancel a booking. If the agent can make reservations, check what it actually booked. See [Delegate to your agent in stages](/guides/delegate-to-your-agent-in-stages/) for ways to limit what it can do.
 
-## <span class="sec-no">03</span>What if it rains?
+## <span class="sec-no">03</span>Test a change of plans
 
-Shipper suggests [exploring what an agent can do](https://www.youtube.com/watch?v=7H-_TUMqiQA&t=863s) before deciding where to use it. Can the agent change Saturday's plans and still leave the morning open?
+Shipper suggests [exploring what an agent can do](https://www.youtube.com/watch?v=7H-_TUMqiQA&t=863s) before deciding where to use it. Can the agent replace Saturday's walk while keeping the morning open and the rest of the weekend unchanged?
 
 ```text
-It's pouring on Saturday. What could we do instead of the walk? Keep the rest of the weekend as it is.
+It's pouring on Saturday. Suggest an indoor alternative to the walk along the canal after coffee. Keep the rest of the weekend as it is.
 ```
 
-A second cup of coffee and a browse in a nearby bookshop would still leave you free to linger. A bus tour that leaves at ten puts you back on the clock. If the agent changed Sunday too, ask it to restore Sunday's plan and suggest only a replacement for Saturday's walk.
+A second cup of coffee and a browse in a nearby bookshop would still leave you free to linger. A bus tour that leaves at ten puts you back on the clock. If the agent changed Sunday too, ask it to restore Sunday's plan. Next time, you might ask it for rainy-day ideas and edit the itinerary yourself.
 
-## <span class="sec-no">04</span>Try it close to home
+## <span class="sec-no">04</span>Plan a free afternoon
 
 <Exercise>
 
-Ask the agent for two ways to spend a free afternoon near you, one sentence each. Pick one and tell it what you liked before it fills in the details.
+Use a chat where the agent can't make bookings or change your calendar. Name a town you know and ask the agent for two ways to spend a free afternoon there, one sentence each. Pick one and tell it what you liked before it fills in the details.
 
 Look back at what you told the agent you liked. Does the detailed plan still give you that?
 
