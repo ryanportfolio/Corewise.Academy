@@ -17,7 +17,7 @@ sources:
   - url: https://www.youtube.com/watch?v=7H-_TUMqiQA
     creator: Greg Isenberg with Dan Shipper
     video: ChatGPT's Skydive Just Changed How I'll Use My Computer
-    timestamps: ['1:25', '2:13', '2:40', '4:26', '5:03', '6:14', '11:05', '13:39', '14:23', '15:09']
+    timestamps: ['2:13', '2:40', '6:14', '14:23', '15:09']
   - url: https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex
     creator: OpenAI
     video: ChatGPT Work and Codex
@@ -25,9 +25,9 @@ selfCheck:
   - q: You know which post to use and exactly what you want to ask. When should you review the questions?
     a: Let the agent draft the questions, then check them against the post before the interview.
   - q: You interrupted the agent to change the topic. How can you tell whether the change took effect?
-    a: Does the next question cover the new topic? If you asked for revisions to earlier questions, read those too.
-  - q: Both drafts needed the same correction about who the audience is. What would you try next?
-    a: Name the audience in the opening request and try a fresh example without intervening.
+    a: Read the next question to see whether it covers the new topic. If you asked for revisions to earlier questions, read those too.
+  - q: Both drafts needed the same correction about how much your audience knows. What would you try next?
+    a: Describe what the audience already knows in the opening request and try a fresh example without intervening.
 status: review
 lastUpdated: 2026-12-16
 ---
@@ -44,8 +44,8 @@ Before trying either task, use sample text in a private workspace where the agen
 
 For an interview, the first choice might be which story to pursue. Suppose a guest wrote these two posts:
 
-- **Pricing:** “We doubled the price in May. Three customers left.”
-- **Support:** “We put the founder back on the support desk. By Friday we'd changed the signup form.”
+- **Pricing:** "We doubled the price in May. Three customers left."
+- **Support:** "We put the founder back on the support desk. By Friday we'd changed the signup form."
 
 The pricing post might catch your eye. If your listeners run support teams, they'd probably rather hear what the founder learned on the support desk. You can make that choice as soon as you see the two posts, before the agent drafts three questions about pricing.
 
@@ -57,17 +57,21 @@ Shipper [compares steering an agent to driving with assistance](https://www.yout
 Use the support post. Keep the focus on what changed in the signup form. Show me the first question before writing the other two.
 ```
 
-“What prompted you to change the signup form?” gives the guest room to explain. “How much did the new form improve signups?” assumes an improvement the post never mentions. Try saying, “We don't know whether signups improved. Ask what prompted the change.” Read the next question to see whether the agent followed your correction. If you asked it to revise earlier questions too, check those separately.
+"What prompted you to change the signup form?" gives the guest room to explain. "How much did the new form improve signups?" assumes an improvement the post never mentions. Try saying, "We don't know whether signups improved. Ask what prompted the change." Read the next question to see whether the agent followed your correction. If you asked it to revise earlier questions too, check those separately.
 
-[Shipper uses voice when his hands are busy](https://www.youtube.com/watch?v=7H-_TUMqiQA&t=374s). OpenAI's [ChatGPT Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex) explains how to interrupt a voice conversation and ask a follow-up. OpenAI says the same tools and permissions apply in ChatGPT Voice as when you type. Interrupting the conversation won't undo a message the agent already sent.
+[Shipper uses voice when his hands are busy](https://www.youtube.com/watch?v=7H-_TUMqiQA&t=374s). OpenAI's [ChatGPT Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex) explains how to interrupt a voice conversation and ask a follow-up. OpenAI says the same tools and permissions apply in ChatGPT Voice as when you type.
+
+After an interruption, check what the agent already changed before asking it to continue.
 
 If your agent only takes instructions between replies, ask it to pick a post first. Once you agree on a post, ask for a single question. Review it before requesting the other two.
 
 ## <span class="sec-no">03</span>When to interrupt a rehearsal
 
-[Try reversing the interview](https://www.youtube.com/watch?v=7H-_TUMqiQA&t=863s). Give the agent the guest's two posts and ask it to interview you as the founder. Answer one question with “I don't know.” Does the agent ask what you did observe, or does it supply a result you never gave it?
+Shipper suggests [finding out what an agent can and can't do](https://www.youtube.com/watch?v=7H-_TUMqiQA&t=863s) before deciding where to use it. Try two jobs with the same posts. Can the agent draft questions? Can it also follow up when a guest can't answer?
 
-If the agent invents a result, interrupt it. Say, “Leave that outcome open. Ask what I saw on the support desk.” Does the next question ask what you saw, or does it still assume a result?
+To test the second job, reverse the interview. Give the agent the guest's two posts and ask it to interview you as the founder. Answer one question with "I don't know." Does the agent ask what you did observe, or does it supply a result you never gave it?
+
+If the agent invents a result, interrupt it. Say, "Leave that outcome open. Ask what I saw on the support desk." Does the next question ask what you saw, or does it still assume a result?
 
 Try another rehearsal with different posts. If the agent handles uncertainty on its own, let the interview continue. If you keep having to correct invented facts, try using it just to pick topics.
 
@@ -75,7 +79,7 @@ Try another rehearsal with different posts. If the agent handles uncertainty on 
 
 <Exercise>
 
-1. Copy the two posts into a fresh chat. Ask the agent to pick one and draft three interview questions. Let it finish. Mark any claim the guest never made and any question you'd cut for a support audience.
+1. Copy the two posts into a fresh chat. Ask the agent to pick one post for an audience of support team leaders and draft three interview questions. Let it finish. Mark any claim the guest never made and any question you'd cut for a support audience.
 2. Start a fresh chat with the same agent, posts and request. This time ask the agent to pause after picking a post and again after drafting one question. At each pause, note what you would change, if anything. If you'd change something, tell the agent what to change and why. After reviewing the first question, ask for the other two. Check whether the agent followed your corrections.
 3. Apply the same checks to both drafts. Count the questions you'd keep and note how much time you spent watching, correcting and reviewing each attempt.
 4. Repeat with another pair of posts. If a correction keeps coming up, put it in the opening request and see whether you can skip the pause.
@@ -85,7 +89,7 @@ Try another rehearsal with different posts. If the agent handles uncertainty on 
 | What you found | What to try next time |
 | --- | --- |
 | Both drafts work equally well | Let the agent finish and review the draft once. |
-| You chose a different story only after seeing the options | Ask the agent to pause after it finds the posts. |
+| You chose a different story only after seeing the options | Ask the agent to pause after it picks a post. |
 | The post fit your audience but the first question assumed an outcome | Pause after the first question and correct the assumption. |
 | You kept more questions but spent longer supervising | Time the rewrites each draft needs. Keep the pause if it saves more rewriting time than it adds in supervision. |
 | You had to rewrite every question | Ask for the posts alone and write the questions yourself. |
