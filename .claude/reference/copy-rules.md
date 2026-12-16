@@ -79,7 +79,7 @@ Clear, to the point, plain words. Fewer words beat more words everywhere on the 
   evidence. No throat-clearing before the claim, no reframing after it.
 - **Lead with the point.** A lede or paragraph earns its wind-up only after the
   point has landed. If the payoff sentence could open the paragraph, move it there
-  and cut what it replaced.
+  and cut what it replaced. For guides, see “Get to the point” below.
 - **No ten-dollar words.** If the editor has to look it up ("andragogy"), it does
   not ship. Everyday phrase first; a term of art only when it is the reader's own
   vocabulary, glossed at first use.
@@ -165,9 +165,9 @@ or act safely. Keep details that change what they should do or check.
 
 ## Choose examples readers recognize (editor ruling, 2026-12-16)
 
-For a general audience, illustrate the advice with an everyday decision. Be specific about
-what someone wants, not who the reader supposedly is. Choosing between a
-packed day of sightseeing and a slow morning at a café needs little setup.
+For a general audience, illustrate the advice with an everyday decision. Be
+specific about what someone wants, not who the reader supposedly is. Choosing
+between a packed day of sightseeing and a slow morning at a café needs little setup.
 Telling readers they host a podcast for support managers asks them to learn
 the job before they can follow the lesson. Use specialist examples when the
 guide is for those specialists.
