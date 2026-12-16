@@ -88,9 +88,8 @@ Rerun the whole set after a prompt, tool, or model change. Compare with the prev
 Use the score to flag regressions, then inspect which cases failed. Use the same examples to <a href="/guides/recheck-your-model-choices-each-release/">recheck your model choice</a>. See <a href="/guides/automate-the-bottleneck/">Automate the step that slows you down</a> for checking whether a worker’s reported result held up.
 
 <Exercise>
-1. Collect 20 real inputs and human-approved answers for one agent.
-2. Write the review criteria. Script the exact checks and give the judgment calls to a separate model with the approved answers.
-3. Score the current agent. Make one change and rerun the same set. Inspect newly failing cases before keeping the change. If the difference is small or inconsistent, repeat the comparison.
+1. Pick one past request with an approved answer. Write down one fact the agent must get right.
+2. Run the request on a copy with private details removed. Compare that fact with the approved answer and save the case for your next test.
 </Exercise>
 
 ## Further reading

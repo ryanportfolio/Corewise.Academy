@@ -9,7 +9,7 @@ tags: ['cost control', 'claude code']
 objectives:
   - 'Audit a Claude setup with /usage and /context, and distinguish usage from the amount of context loaded.'
   - 'Trim the preloaded context tax: unused MCP servers, bloated skill descriptions, and an oversized CLAUDE.md.'
-  -   Test a smaller model on a recurring task, then set that model in the skill if it passes.
+  - Test a smaller model on a recurring task, then set that model in the skill if it passes.
   - 'Compare the riskier options (compressed inputs, image-encoded context, tool swaps, local models) by trade-off rather than headline savings.'
 prerequisites:
   - slug: thinking-on-a-budget
@@ -23,9 +23,9 @@ selfCheck:
   - q: Your subscription limit is not a fixed number of tokens. What is it, and why does that change how you fix it?
     a: 'Usage depends on the tokens Claude processes and the model it uses. Trim what Claude reads and writes, or test a cheaper model on repeatable work.'
   - q: A fresh chat shows tens of thousands of tokens used before you type a word. Where does that come from, and how do you shrink it?
-    a: 'Check `/context` for startup instructions, skill descriptions, and tool definitions. Remove what the project does not need. Startup context size does not tell you what is charged again: cached input can cost less to process.'
-  - q: What is the minimum viable model rule, and where do you encode it so it applies without you thinking about it?
-    a: 'Test a smaller model on the same task and check its output. If it passes, set `model: haiku` in the skill frontmatter for Haiku. Use `context: fork` if it can run separately with all needed inputs supplied.'
+    a: 'Check /context for startup instructions, skill descriptions, and tool definitions. Remove what the project does not need. Startup context size does not tell you what is charged again: cached input can cost less to process.'
+  - q: How do you choose a cheaper model for a skill and make it the default?
+    a: 'Test a smaller model on the same task and check its output. If it passes, set model: haiku in the skill frontmatter for Haiku. Use context: fork if it can run separately with all needed inputs supplied.'
 status: published
 lastUpdated: 2026-12-15
 ---
@@ -51,7 +51,7 @@ import { CAVEMAN_SKILL } from '../../data/cavemanSkill';
 
 ## <span class="sec-no">01</span>Audit before you optimize
 
-Run `/usage` in Claude Code to see what is using your allowance. Marchese looks for long sessions (he flags those above 150,000 tokens of context) and work that uses many subagents.
+Run `/usage` in Claude Code to see what is using your allowance. Look for long sessions and tasks that use many subagents.
 
 Run `/context` in the middle of a session to see how full it is, then again in a fresh
 chat to see what loads before your first message. If the fresh chat already contains

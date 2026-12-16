@@ -8,9 +8,9 @@ minutes: 3
 tags: ['writing prompts']
 objectives:
   - 'Diagnose when Claude calls a tool unnecessarily and say when it should use the tool.'
-  - Migrate manual thinking budgets and final-turn assistant prefill to supported settings.
+  - Recognize when a model change calls for a different thinking budget or a replacement for assistant prefill.
   - 'Compare adaptive thinking to manual extended thinking, and set thinking depth with the effort parameter instead of a token budget.'
-  - Install standing instructions for parallel calls, delegation, scope, confirmation, and reading code.
+  - Decide which actions need your approval before Claude can proceed.
 prerequisites:
   - slug: brief-the-model
     note: 'Assumes you know the fundamentals (clarity, XML tags, examples, roles) before tuning them for the newest models.'
@@ -44,8 +44,6 @@ If the model keeps searching after it has enough information to answer, cut blan
 “Can you suggest some changes?” asks for suggestions. If you want edits, ask for them directly or set a `<default_to_action>` instruction. See <a href="/guides/one-prompting-playbook/">Prompt advice from Anthropic and OpenAI</a> for more examples.
 
 ## <span class="sec-no">02</span>The thinking settings changed
-
-
 
 Manual extended thinking with a `budget_tokens` cap is deprecated on Opus 4.6 and Sonnet 4.6, and
 it returns a 400 error on Opus 4.7 and later, Sonnet 5, Fable 5, and Mythos 5. The replacement is

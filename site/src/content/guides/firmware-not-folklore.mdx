@@ -67,7 +67,7 @@ The template includes skills you can load on demand. <a href="/guides/expertise-
 
 Claude Code and Codex have separate instruction files. A sync script generates files that point Codex to the shared skills. Claude Code’s session hooks and auto-commit rules stay with Claude Code so Codex does not inherit commands written for another runtime.
 
-## <span class="sec-no">03</span>Set up a project and sync changes
+## <span class="sec-no">03</span>Set up and sync a project
 
 Create a repository from the template. Open Claude Code in the new repository and run `/init-project`. The initializer detects project settings and asks about anything important it cannot determine, such as how you verify changes or where you deploy. Ask it to draft the changes first if you want to review them before it edits the files. The current template does not remove skills or commit changes by default.
 
@@ -76,7 +76,6 @@ A new project starts with a copy of the template. A hook checks for updates ever
 <Exercise>
 1. Create a project from the <a href="https://github.com/ryanportfolio/AI-Firmware">AI Firmware</a> template and run `/init-project` from Claude Code in the new repository. Ask to see the proposed configuration before it edits the files.
 2. Save one lesson in the kernel, a skill, or reference memory. Write why it belongs there.
-3. If the lesson applies to other projects, use `/sync-starter` to propose it upstream. Pull the change into a second project only after it is accepted.
 </Exercise>
 
 <FirmwareCta />

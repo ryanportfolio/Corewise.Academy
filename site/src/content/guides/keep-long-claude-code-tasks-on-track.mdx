@@ -43,7 +43,7 @@ lastUpdated: 2026-12-15
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">Keep the current plan in `TASKS.md`. When you correct a running task, say what changes and what still applies. Before accepting the result, check what ran, what could break, and what still needs your approval.</p>
+<p class="lede">Keep the current plan in <code>TASKS.md</code>. When you correct a running task, say what changes and what still applies. Before accepting the result, check what ran, what could break, and what still needs your approval.</p>
 
 Claude Code educator Duncan Rogoff demonstrates these habits in [How Anthropic Engineers Actually Use Claude Opus 5.5](https://www.youtube.com/watch?v=WKVcnfE_9Kw). His walkthrough draws on Addy Osmani's [Anthropic playbook](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/). For the initial request, start with [Give your coding agent a finish line](/guides/give-your-coding-agent-a-finish-line/).
 
@@ -128,8 +128,6 @@ Theo [starts with high or xhigh](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=8
 
 Compare settings on your own task using the same completion check. Record quality, time and token use. [Recheck your model choices each release](/guides/recheck-your-model-choices-each-release/) covers that comparison.
 
-
-
 ## <span class="sec-no">06</span>Ask what could break
 
 Read any requests for a decision first. Check the evidence before approving a change.
@@ -150,3 +148,7 @@ A second model can provide another review. Theo [finds value in switching model 
 1. Give the agent a small local task and ask it to keep `TASKS.md` current. Add one requirement while it works.
 2. Check that the file reflects the change. Compare the final report with the actual check output for that requirement.
 </Exercise>
+
+## Further reading
+
+- [Save Tokens · Reduce token use during long runs](https://savetokens.tips/guide)

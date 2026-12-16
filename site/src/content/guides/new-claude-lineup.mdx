@@ -9,7 +9,7 @@ tags: ['model choice', 'model behavior']
 objectives:
   - 'Name the four Claude models in the July 2026 lineup, their shared context and output limits, and which one is gated behind Project Glasswing.'
   - Diagnose a 400 error on migration by checking for a non-default sampling parameter or an unsupported thinking setting.
-  - Estimate the token-count and cost impact of the Opus-4.7 tokenizer before moving a task to a July 2026 model.
+  - Explain why the same input can cost more after a model change.
   - 'Handle the refusal stop_reason and its safety categories, and plan around the retirement dates for Sonnet 4, Opus 4, and Opus 4.1.'
 prerequisites: []
 sources: []
@@ -17,7 +17,7 @@ selfCheck:
   - q: Which settings can cause a 400 error on Sonnet 5, and what else could increase the cost of the same prompt?
     a: 'Manual extended thinking (thinking type "enabled" with budget_tokens) and non-default temperature, top_p, or top_k settings can return 400. The Opus 4.7 tokenizer can count more tokens for the same text, increasing input costs without causing either error.'
   - q: A request to Claude Fable 5 comes back with stop_reason "refusal" and no output. What does that cost you, and what does stop_details.category tell you?
-    a: 'It costs nothing. Since June 2, 2026 the API does not bill refusals that generated no output. The category names why a safety classifier declined: cyber, bio, or the newer reasoning_extraction, which covers attempts to extract the model’s private reasoning or reverse-engineer it. The field needs no beta header.'
+    a: 'It costs nothing. Since June 2, 2026 the API does not bill refusals that generated no output. The category names why a safety classifier declined: cyber, bio, or reasoning_extraction. The field needs no beta header.'
   - q: What deadlines and access limits does this July snapshot flag?
     a: 'Opus 4.1 is scheduled to retire August 5, 2026. Sonnet 5 introductory pricing ends August 31, 2026. Only Project Glasswing participants can use Mythos 5. Opus 4.8 fast mode is a research preview.'
 status: published
@@ -58,7 +58,7 @@ To isolate the effect of the tokenizer, multiply the change in input tokens per 
 Fable 5 runs safety classifiers before and during generation. A declined request returns
 `stop_reason: refusal`. Since June 2, 2026, refusals that produce no output are not billed.
 
-`stop_details.category` identifies the classifier: `cyber`, `bio`, or `reasoning_extraction`. The last category covers attempts to extract private reasoning or reverse-engineer the model. No beta header is required. If a skill asks for the model’s private chain of thought, ask for a concise explanation of how to check the result instead. See <a href="/guides/guardrails-for-long-runs/">Guardrails for hours-long agent runs</a>.
+`stop_details.category` identifies the classifier: `cyber`, `bio`, or `reasoning_extraction`. No beta header is required. If a skill asks for the model’s private chain of thought, ask for a concise explanation of how to check the result instead. See <a href="/guides/guardrails-for-long-runs/">Guardrails for hours-long agent runs</a>.
 
 An opt-in `fallbacks` beta can re-run a refused request on another model at that model’s rates, but not on the Message Batches API.
 

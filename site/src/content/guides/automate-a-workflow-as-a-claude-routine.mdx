@@ -7,7 +7,7 @@ number: 26
 minutes: 2
 tags: ['automation']
 objectives:
-  - Describe a Claude routine as a saved instruction that runs unattended on a schedule, an incoming web request, or an API call, and say where it runs.
+  - Describe a Claude routine as a saved instruction that runs unattended on a schedule, an incoming web request, or an API call.
   - Identify what starts the run, what it does, where it gets access, and where it delivers the result.
   - Rewrite an interactive prompt into routine instructions that hold up unattended, with the necessary context, steps, and a completion check.
   - Decide when to build a task as a routine instead of wiring it in a no-code tool, weighing running cost against build time.
@@ -22,7 +22,7 @@ sources:
 selfCheck:
   - q: A routine runs the same kind of instruction you might type into a live Claude session. What is the main difference, and why does it change how you write the instruction?
     a: 'A routine runs unattended. Give it the context, steps, and completion check you would otherwise supply during the run.'
-  - q: 'In the event, logic, output shape, which part does a routine change, and to what?'
+  - q: 'Which part of a no-code workflow does a routine replace, and what must you still set up?'
     a: 'The routine replaces hand-wired steps with instructions. You still need to configure the trigger, grant access to the accounts it needs, and set the destination for the result.'
   - q: The video warns against moving every existing no-code workflow into a routine. Why?
     a: 'Saraev reports that describing his proposal routine took a couple of minutes, compared with two to three hours to wire it by hand. For a high-volume workflow that already runs reliably, model calls can raise ongoing costs without improving the result.'
@@ -47,7 +47,7 @@ Nick Saraev's inbox routine runs at 5:10 a.m. It reads unread mail, checks earli
 
 Start a routine on a schedule, with a webhook (a request from another service), or with a direct call from your code. A sales-call transcript, for example, can trigger a routine to draft the follow-up.
 
-## <span class="sec-no">02</span>Replace hand-wired steps with instructions
+## <span class="sec-no">02</span>Describe the steps in words
 
 In no-code builders such as n8n and make.com, you wire each step, connect accounts, and match fields yourself.
 
@@ -86,9 +86,8 @@ Keep stable, high-volume workflows in purpose-built tools when they already work
 Try a routine on new work that would take hours to wire but fits in a paragraph of instructions. Later changes can be edits to that paragraph rather than rewiring the workflow.
 
 <Exercise>
-1. Pick a task you already give Claude. Write the context, steps, and one check for completion.
-2. Choose a trigger: name the schedule or the service or application that will send the request.
-3. Pick one likely failure, such as an inaccessible inbox. Specify what Claude should report, then check a test run before turning on the trigger.
+1. Pick one routine task. Write down what should start it and how Claude can tell it finished.
+2. Add one instruction for a likely failure. For example, if Claude can’t open your inbox, have it report the access problem instead of saying there’s no new mail.
 </Exercise>
 
 ## Further reading

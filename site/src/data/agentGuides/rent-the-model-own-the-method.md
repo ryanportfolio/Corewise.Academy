@@ -4,7 +4,7 @@ Consult when deciding which model runs a task, when you want to keep an expensiv
 
 ## Put the judgment in the plan, not the workers
 
-Quality lives at the plan-and-verify layer. A strong planner over cheap workers matched a strong planner over strong workers in Nate's runs, for roughly one third the cost, because executing a well-specified step needs far less intelligence than designing it.
+Try a stronger model for planning and review, then give a smaller model one well-defined step. Compare quality and total cost, including retries, before switching.
 
 - The expensive model scopes, anticipates failure modes, and reviews each report, redesigning the next step from what came back.
 - Cheap models execute the well-specified steps and report.
@@ -12,7 +12,7 @@ Quality lives at the plan-and-verify layer. A strong planner over cheap workers 
 
 ## Extract the discipline into a skill file
 
-When a top model hands you a deliverable you love but cannot explain, do not just save the deliverable. Reopen the session and interrogate it: what did you consider, how did you verify, why does this work. Have it condense the answers into an installable skill file any model can run. Costs about 10 to 15 minutes at the end of a session; the discipline outlives the model.
+After a good result, ask the agent to record the inputs, steps and checks in a reusable skill. Try it on a different task before relying on it.
 
 Gate the skill through five stages:
 

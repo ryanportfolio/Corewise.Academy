@@ -9,7 +9,7 @@ tags: ['skills', 'agent safety']
 objectives:
   - Evaluate an open-source skills repository by the process it captures rather than the feature list it advertises.
   - 'After inspection, try a third-party skill collection in order on a small local task.'
-  - 'Scan a skill for malicious patterns (prompt injection, data theft, privilege escalation) before it touches your agent.'
+  - 'Check what a skill can read, change or send before installing it.'
 prerequisites:
   - slug: automate-the-bottleneck
     note: Assumes you know what a skill is and have built at least one of your own.
@@ -53,7 +53,7 @@ A skill can instruct an agent to read files, send data, or run commands using ac
   timestamp="12:01"
 />
 
-Use NVIDIA’s [Skill Scanner](https://github.com/NVIDIA/skill-scanner) on the downloaded files before adding them to your agent. Follow the scanner’s directory-scan instructions and read the findings. A clean scan is not proof that the skill is safe.
+Read the downloaded files before installing the skill. If your team has an approved scanner, use it as a second check. A clean scan does not mean the skill is safe.
 
 For a separate review, give a fresh agent session only the skill text. Disable its tools and deny access to your files and accounts. <a href="/guides/guardrails-for-long-runs/">Guardrails for hours-long agent runs</a> explains why a fresh reviewer helps. Ask:
 
@@ -85,9 +85,8 @@ After inspection, try the sequence on a small local task. For its shipping stage
 | Try the sequence | What did each stage check? |
 
 <Exercise>
-1. Pick one skill from a practitioner you trust. Read its files and name the process it encodes before you install it.
-2. Scan the downloaded files before installation. For a separate review, give a session without tools or file access the three questions in section 02.
-3. Once any findings are resolved, run the steps on one small local task without publishing. Note which step you wanted to skip and what it caught before deciding what to keep.
+1. Read the instructions for one skill before you install it. List the files and services it expects to use.
+2. Compare that list with the task you want done. If you can’t explain why it needs a permission, hold off on installing it.
 </Exercise>
 
 ## Further reading

@@ -54,7 +54,7 @@ agent has no business modifying. Reserve `read_write` for the sessions that actu
 Every write to a `read_write` mount is attributed to its session in the version history, so you can
 always see who wrote what.
 
-## <span class="sec-no">03</span>Know the caps before you hit them
+## <span class="sec-no">03</span>Check the storage limits
 
 List mounts in `resources[]` when you create the session. You cannot add or drop stores mid-session, even below the eight-store limit.
 

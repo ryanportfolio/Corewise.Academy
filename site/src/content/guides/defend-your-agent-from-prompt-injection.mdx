@@ -81,14 +81,11 @@ Allow one month for each stage:
    Wire tool-call logs into monitoring, and make model security a standing item in
    change review.
 
-Before release, verify that the tools reject actions outside their permissions and that consequential actions cannot complete without approval.
+For example, check the permissions on an email summarizer before release. It should be able to read the selected messages but have no permission to send replies.
 
 <Exercise>
-1. Pick one agent you run and write its two lists: everything it reads (pages, files,
-   inboxes, records) and everything its tools can do. Ten minutes, no code.
-2. Cut every tool scope you can to read-only, and put a confirmation step in front of
-   anything that sends, pays, or deletes.
-3. Run an approved defensive test case. Review the log to see what the agent requested, whether approval was required, and whether any action completed.
+1. Pick one task, such as summarizing email. List what the agent needs to read and what its tools let it do.
+2. Check whether it can do more than the task requires. For a summary, give it read-only access.
 </Exercise>
 
 ## Further reading

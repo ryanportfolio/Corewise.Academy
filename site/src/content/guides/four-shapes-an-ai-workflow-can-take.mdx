@@ -10,7 +10,7 @@ objectives:
   - 'Name the shape a workflow is running (chain, fan-out, branch, or loop) from a list of its steps.'
   - 'Run the wait test: list all the results each step needs before it can start.'
   - 'Restructure a chain so each step starts as soon as all its inputs are ready.'
-  - 'Guard each shape against its failure mode: cheap-to-retry tasks for a fan-out, about five routes for a branch, an iteration cap for a loop.'
+  - 'Guard each shape against its failure mode: cheap-to-retry tasks for a fan-out, shared outputs and rules for a branch, an iteration cap for a loop.'
 prerequisites:
   - slug: split-big-ai-tasks-into-steps-and-checks
     note: 'Introduces mapping a task into jobs and arrows; this guide names the shapes those maps take.'
@@ -91,10 +91,8 @@ href="/guides/stop-hitting-your-token-limit/">Make your Claude Code allowance la
 covers what that burn looks like from the billing side.
 
 <Exercise>
-1. Pick a workflow or skill you run often and write it as a numbered list of steps,
-   one per line.
-2. For each step, list the results it needs before it can start.
-3. Start each step once all its inputs are ready. If requests follow different routes, compare their outputs, tools and approval rules before deciding whether to split them. For any step you repeat until it passes a check, set a maximum number of attempts.
+1. Write down the steps in one recurring task. Beside each step, list what it needs from earlier steps.
+2. Circle two steps that could start together. Check that neither needs the other’s result or edits the same file.
 </Exercise>
 
 ## Further reading

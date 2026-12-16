@@ -4,7 +4,7 @@ description: "Find the step that limits how much work you finish. Try a fix by h
 track: agents
 level: broad
 number: 8
-minutes: 4
+minutes: 3
 tags: ['automation', 'verification', 'claude code']
 objectives:
   - Find the step that limits a recurring workflow and test a manual improvement.
@@ -64,7 +64,7 @@ Anthropic runs this shape on real work: one internal system hands Claude the ent
 experiment loop on a schedule, with the analyzed results returning to the team as the receipt.
 
 
-## <span class="sec-no">03</span>Find the first wrong turn in the run record
+## <span class="sec-no">03</span>Find the first wrong turn
 
 The receipt summarizes the result. The trace records what the agent actually did. At an engineering workshop, Anthropic's applied-AI team recommended looking at the trace:
 
@@ -94,9 +94,8 @@ Anthropic engineers gave the same model the same goal twice: build a retro game.
 Agree on testable completion criteria before the run: the game had twenty-seven. Give a separate evaluator access to run the product, and require the receipt to show evidence such as screenshots rather than merely claiming success.
 
 <Exercise>
-1. Pick a slow workflow. Ask why it is slow, and use each answer to form the next question. Test a manual change at the step where work queues.
-2. Sketch the trigger, worker, access, and receipt before you build. Make the receipt a claim you can count and check.
-3. Run the smallest useful worker once and read the trace. If the skill caused a mistake, correct it and rerun the same input.
+1. Pick a task that often runs late. Find the step where work piles up.
+2. Try one change by hand. Count how many items finish the whole process in the same amount of time.
 </Exercise>
 
 ## Further reading
