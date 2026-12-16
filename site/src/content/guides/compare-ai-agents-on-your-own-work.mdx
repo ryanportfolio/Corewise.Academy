@@ -4,7 +4,7 @@ description: 'Compare agents on one repeatable task, check the tools each can us
 track: agents
 level: practitioner
 number: 53
-minutes: 5
+minutes: 4
 tags: ['model choice', 'skills', 'verification', 'instruction files']
 objectives:
   - Separate a missing tool from a model error when an agent fails a task.
@@ -38,28 +38,28 @@ selfCheck:
   - q: What does a comparison between two agents with different models tell you?
     a: It compares the complete setups for that task. It cannot isolate how much of the difference came from the model, tools, or instructions.
 status: published
-lastUpdated: 2026-09-12
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">Choose an AI agent by running a job you can check. Record what it produced, what you had to fix, and which tools it could use. Nate Herk's conversation with Mark Kashef makes a useful distinction: the model reasons about the task, while the software around it determines how that reasoning can become work.</p>
+<p class="lede">Compare AI agents on a job you can check. Record what each produced, what you had to fix, and which tools it could use. If one falls short, check whether it lacked a capability before blaming its model.</p>
 
 ## <span class="sec-no">01</span>Check what the agent can do
 
-That surrounding software is the **harness**: tools, context management, and the environment where actions run. Anthropic's [Claude Code documentation](https://code.claude.com/docs/en/how-claude-code-works) describes a loop of gathering context, taking action, and checking results. Tool results give the model evidence for its next step.
+Before replacing the model, check the **harness**: the tools, context management, and environment where actions run. Anthropic's [Claude Code documentation](https://code.claude.com/docs/en/how-claude-code-works) describes a loop of gathering context, taking action, and checking results. Tool results give the model evidence for its next step.
 
 In the video's example at 7:54, Kashef asks a local model to create a landing page and start it on his computer. Writing HTML and starting a server require different capabilities. The example concerns that session's setup; it does not establish a limit for every local model application.
 
-Before replacing a model after a failure, locate the failure:
+Use the failure to decide what to inspect:
 
 | What happened | What to check |
 | --- | --- |
 | It described an action but never attempted it | Is the needed tool available in this session? |
 | A tool returned access denied | Does the task require access the session lacks? |
 | It read the wrong instructions | Which project and personal instruction files loaded? |
-| It used the right inputs and tools but produced a wrong result | Repeat the task and compare model performance |
+| It used the right inputs and tools but produced a wrong result | Repeat the task with the same inputs and checks. Does the error recur? |
 
 ## <span class="sec-no">02</span>Compare complete runs
 
@@ -74,11 +74,11 @@ Keep a row for each run:
 | First setup | Record results | Record elapsed time | Record or mark unavailable | Describe corrections |
 | Second setup | Record results | Record elapsed time | Record or mark unavailable | Describe corrections |
 
-Repeat before choosing; one successful run gives little evidence about consistency. For a larger set of tasks with expected results, use [Score your agent on known good answers](/guides/score-your-agent-on-known-good-answers/). Revisit the comparison after releases, as in [Recheck your model choices each release](/guides/recheck-your-model-choices-each-release/).
+Compare how often each setup passes. If both pass consistently, choose based on time, cost (if shown), and manual fixes. For a larger set of tasks with expected results, use [Score your agent on known good answers](/guides/score-your-agent-on-known-good-answers/). Revisit the comparison after releases, as in [Recheck your model choices each release](/guides/recheck-your-model-choices-each-release/).
 
 ## <span class="sec-no">03</span>Test skills when you move them
 
-Kashef describes adapting skills across agents at 17:26. The [Agent Skills specification](https://agentskills.io/specification) gives compatible tools a shared file format: a `SKILL.md` with a name, description, and instructions, plus optional scripts and reference files. A shared format still leaves execution requirements to check.
+Kashef describes adapting skills across agents at 17:26. The [Agent Skills specification](https://agentskills.io/specification) gives compatible tools a shared file format: a `SKILL.md` with a name, description, and instructions, plus optional scripts and reference files.
 
 Keep the task instructions and reference material together. Record anything that depends on the app or machine:
 
@@ -87,15 +87,15 @@ Keep the task instructions and reference material together. Record anything that
 - Which script runtimes, packages, and relative file paths must exist.
 - Which permissions the task needs and how the result will be checked.
 
-The specification supports a `compatibility` field for environment requirements. Use a small example with a known result to verify the move. A readable file alone does not prove that the new agent can run the procedure. [One skills library for your whole team](/guides/one-skills-library-for-your-whole-team/) covers maintaining the shared files once they work.
+The specification supports a `compatibility` field for environment requirements. Use a small example with a known result to verify the move. [One skills library for your whole team](/guides/one-skills-library-for-your-whole-team/) covers maintaining the shared files once they work.
 
 ## <span class="sec-no">04</span>Keep changes local first
 
-At 31:14, Kashef describes keeping instructions specific to a project until broader use earns them a place in his personal defaults. That makes a failure easier to investigate: a new instruction in the consulting project has fewer places to affect.
+Try an instruction in one project before making it a personal default. Kashef describes that approach at 31:14. If an instruction causes a failure, you have fewer places to inspect.
 
 Claude Code supports this distinction through [project and user instruction files](https://code.claude.com/docs/en/memory). Its documentation also distinguishes written guidance from enforced controls. Preserve permission limits when experimenting with shorter instructions.
 
-Kashef reviews different parts of his setup at different intervals. For your own setup, record when an instruction last helped and retest it when the model or workflow changes.
+When the model or workflow changes, rerun the same task with and without the instruction. Keep permissions and completion checks the same.
 
 <PullQuote
   quote="you want to make sure that your skill is actually adding value"
@@ -105,20 +105,15 @@ Kashef reviews different parts of his setup at different intervals. For your own
   timestamp="24:54"
 />
 
-Compare a procedure with and without its extra instructions while keeping the same access limits and completion checks. [Trim the instructions your model outgrew](/guides/trim-the-instructions-your-model-outgrew/) covers that review. Archive a removed procedure with its test results so you can restore it if a later run needs it.
+[Trim the instructions your model outgrew](/guides/trim-the-instructions-your-model-outgrew/) covers that review. Archive a removed procedure with its test results so you can restore it if a later run needs it.
 
 ## <span class="sec-no">05</span>How we use Harness Firmware
 
-Our [Harness Firmware](https://github.com/ryanportfolio/Harness-Firmware) template puts this approach into repository files. It stores reusable skills, project lessons, and verification rules alongside the work. This is our implementation, separate from the tools discussed in Nate's video.
+Try the same sample task in your current setup and in a project using [Harness Firmware](https://github.com/ryanportfolio/Harness-Firmware). Compare the corrections you need to make.
 
-Claude Code and Codex get their own instruction files and skill entry points. Shared project knowledge stays in committed reference files, while each agent's workflow accounts for its available tools and permissions. Moving the files still requires the checks above.
-
-A confirmed lesson stays in its project first. After review, a reusable improvement can move back to the template for future projects. [Every new repo starts with your lessons](/guides/firmware-not-folklore/) explains the structure; the [current repository](https://github.com/ryanportfolio/Harness-Firmware) has setup instructions. Use the same sample task to compare your existing setup with a project using Harness Firmware, and record whether it reduces the corrections you need to make.
+This is our template, not one of the tools in Nate’s video. Claude Code and Codex have separate instruction files and skill entry points. Both use the same committed project reference files. [Every new repo starts with your lessons](/guides/firmware-not-folklore/) explains the structure; the [repository](https://github.com/ryanportfolio/Harness-Firmware) has setup instructions.
 
 <Exercise>
-1. Choose a repeatable task using sample data. Write the completion checks before running either agent.
-2. Give two agents separate copies of the same inputs and the same request. Record their models, settings, tools, and instructions.
-3. Run each setup more than once. Check the outputs and record time, visible cost, and manual fixes in the table above.
-4. Move one relevant skill to the other setup. Check its requirements, rerun the task, and record which steps worked or failed.
-5. Choose the setup that meets your completion checks with an acceptable cost and amount of correction. Save the inputs and results for the next comparison.
+1. Give both agents the same task on separate copies of sample data. Note their models, settings and tools.
+2. Check both results against the same requirements. If both pass, compare time, cost and fixes. Repeat before choosing.
 </Exercise>

@@ -1,28 +1,28 @@
 ---
-title: Power start sessions with /enhance-prompt
-description: 'An enhance-prompt skill turns a rough request into the full prompt the model will actually run, and shows it to you first. Reading that rewrite catches misunderstandings before any work starts.'
+title: Check your prompt with /enhance-prompt
+description: 'Use /enhance-prompt to rewrite a rough request. Review and edit the rewrite before sending it to a fresh session.'
 track: prompting
 level: practitioner
 number: 25
-minutes: 6
+minutes: 2
 tags: ['writing prompts', 'planning']
 objectives:
-  - 'Run a prompt-enhancement pass on a rough request and read the rewrite back as an alignment check before any work starts.'
-  - 'Identify the additions that make a prompt work for a cold reader: exact file paths, current versus desired state, explicit action verbs, and scope guards.'
-  - 'Use TODO placeholders to keep a rewrite honest, resolving each one instead of letting the model fill the gap with a guess.'
+  - 'Review and edit a rewritten request before sending it to a fresh session.'
+  - 'Check the file paths, current and desired behavior, requested action, and scope in a rewrite.'
+  - 'Resolve TODO placeholders rather than letting the next session guess.'
 prerequisites:
   - slug: sharpen-the-prompt-or-brainstorm-first
     note: 'Assumes you know when a task needs a sharper prompt at all, versus a brainstorm to settle the goal first.'
 sources: []
 selfCheck:
   - q: 'Why read the enhanced prompt before running it, instead of running it straight away?'
-    a: 'The rewrite is the model''s understanding of your request, laid out where you can check it. If it aimed at the wrong goal, you find out in thirty seconds of reading rather than after a session of edits you did not want. Confirming "yes, that is what I meant" costs almost nothing; unwinding work built on a misread costs the afternoon.'
+    a: 'The rewrite shows what the skill understood. If it asks for a report and you wanted edits, correct it before sending it.'
   - q: 'What does a TODO placeholder in the rewrite tell you?'
-    a: 'It marks a fact the model needed but could not verify, so it refused to invent one. Each placeholder is a question that would otherwise have been answered by a silent guess mid-run. Resolve every one before sending; the ones you cannot answer are the ambiguities that were headed for a wrong guess.'
+    a: 'It marks information the skill could not verify. Find the answer and replace the placeholder before sending the prompt.'
   - q: 'The rewrite added file paths, an action verb, and a scope guard you never typed. Why do those matter to a fresh session?'
-    a: 'A fresh session has no conversation memory, so everything you hold in your head has to be in the prompt. Exact paths keep the work out of lookalike files, an explicit verb decides whether you get edits or advice, and a scope guard stops a rewrite of code you never mentioned. The skill gathers these because the receiver cannot.'
+    a: 'A fresh session may lack the earlier conversation. A path identifies the file, a verb distinguishes advice from edits, and a scope limit says what not to change.'
 status: published
-lastUpdated: 2026-07-22
+lastUpdated: 2026-12-15
 ---
 
 import Exercise from '../../components/Exercise.astro';
@@ -32,79 +32,44 @@ import { ENHANCE_PROMPT_SKILL } from '../../data/enhancePromptSkill';
 
 <Chalk>read the rewrite before you run it</Chalk>
 
-<p class="lede">
-You type "fix the login redirect" and the model starts working on its best guess of what you
-meant. If the guess is wrong, you find out the slow way: minutes later, in edits you did not
-want. An enhance-prompt skill adds one step between the rough request and the work. The model
-rewrites your request into the full prompt it thinks you meant, and shows it to you before
-anything runs. That pause buys two things: a misunderstanding surfaces while it is still cheap,
-and the model hands itself better instructions than the ones you typed.
-</p>
+<p class="lede">Use /enhance-prompt when you know the goal but need help wording the request. Check the rewrite before you send it to the agent.</p>
 
-## <span class="sec-no">01</span>Read the rewrite back
+## <span class="sec-no">01</span>Check the rewrite
 
-The rewrite is the model's understanding of your request, laid out where you can check it.
-"Review the auth module" might come back as "Audit client/src/auth/ and list findings by
-severity; do not edit files." If you wanted edits, you have caught the misread in thirty
-seconds of reading instead of a discarded session.
+"Review the auth module" might come back as "Audit client/src/auth/ and list findings by severity; do not edit files." If you want edits, change the rewrite before sending it.
 
-The skill refuses to invent what it cannot verify. A fact you never gave and it cannot check
-(which environments the bug appears in, whether a copy change needs sign-off) comes back as a
-placeholder: `<TODO: confirm>`. Each placeholder is a question that would otherwise have been
-answered by a silent guess. Answer them all before you send.
+If the skill cannot verify which environments are affected, it should insert `<TODO: confirm>`. Resolve each TODO before sending the prompt.
 
-The habit is one question, asked of yourself after reading: is this what I had in mind? When
-the answer is no, you correct a paragraph of text, and the correction costs nothing. This
-assumes the goal itself is settled; when it is not, prompt polish is the wrong move, and
-<a href="/guides/sharpen-the-prompt-or-brainstorm-first/">Sharpen the prompt or brainstorm
-first</a> covers that fork.
+If you have not settled the goal, see <a href="/guides/sharpen-the-prompt-or-brainstorm-first/">Sharpen the prompt or brainstorm first</a>.
 
-## <span class="sec-no">02</span>The model briefs itself
+## <span class="sec-no">02</span>What a fresh session needs
 
-The second payoff is that the rewrite carries context you would not have typed. A fresh
-session has no conversation memory, so everything you hold in your head has to be in the
-prompt, and the skill goes and gets it:
+The next session may lack the earlier conversation. Check what the rewrite gives it:
 
-| The rewrite adds | The guess it replaces |
+| Include | Why it helps |
 | --- | --- |
-| Exact file paths and line numbers | Work landing in a lookalike file |
-| Current versus desired behavior, both spelled out | A fix aimed at the one symptom you mentioned |
-| An explicit action verb: "change", or "propose, do not edit" | Edits when you wanted advice, or advice when you wanted edits |
-| Scope guards like "do not refactor unrelated files" | A drive-by rewrite of code you never mentioned |
-| A phase split for risky work: audit first, edits after your approval | A change that is expensive to undo, made in one pass |
-| An escape hatch: stop and ask on a blocker | A guessed answer to a question you never saw |
+| Exact file paths and line numbers | Identify the relevant code. |
+| Current and desired behavior | Explain what should change. |
+| An action such as "change" or "propose, do not edit" | Distinguish advice from edits. |
+| Scope limits such as "do not refactor unrelated files" | Say what must stay unchanged. |
+| An audit and approval before edits | Use when changes are expensive to undo. |
+| A point at which to stop and ask | Prevent guesses when required information is missing. |
 
-The craft rules behind those additions are the ones <a href="/guides/brief-the-model/">Brief
-the model like a brilliant new hire</a> teaches you to apply by hand: explicit verbs, a stated
-output shape, the reason behind any non-obvious constraint. The skill also writes in a calm
-imperative voice with no capital-letter emphasis, for the reasons
-<a href="/guides/stop-shouting-at-the-model/">Stop shouting at the model</a> covers. The
-difference is that here the model applies the checklist to itself, every time, without you
-holding it.
+<a href="/guides/brief-the-model/">Brief the model like a brilliant new hire</a> explains how to specify the action, the output, and why unusual constraints matter. <a href="/guides/stop-shouting-at-the-model/">Update Claude prompts and API settings</a> explains why the skill uses direct instructions without capitalization for emphasis.
 
 ## <span class="sec-no">03</span>Install the skill
 
-The file below is the skill we run behind this site. Our working copy is compressed to save
-tokens; this version is expanded to plain prose for reading, with em dashes swapped for house
-punctuation and the substance unchanged. Save it as a skill and invoke it with
-`/enhance-prompt`, or paste the whole file above a rough request in any chat model as a
-one-off. Either way the deliverable is the prompt, never the work: the skill's own rules
-forbid executing what it wrote, so the read-back gate stays in place. Installing it is
-adopting our judgment about what a prompt needs, the trade
-<a href="/guides/expertise-you-can-install/">Expertise you can install</a> examines.
+The copy we run behind this site is compressed to save tokens. The version below expands it into plain prose without changing its instructions. Save it and invoke `/enhance-prompt`, or paste it above a rough request in a chat for one use.
+
+The skill instructs the model to return only the rewritten prompt. Review and edit it before starting the task. See <a href="/guides/expertise-you-can-install/">Expertise you can install</a> for how to assess skill instructions before adopting them.
 
 <SkillCopy skill={ENHANCE_PROMPT_SKILL} name="/enhance-prompt" savePath=".claude/skills/enhance-prompt/SKILL.md" />
 
-It earns the most on the first message of a session, where a wrong direction is compounded by
-every turn that follows.
+
 
 <Exercise>
-1. Run your next real request through the skill, installed or pasted as a one-off. Before
-   sending the result anywhere, answer in writing: is the goal it states the goal you had?
-2. Count the additions you never typed: paths, verbs, guards, phases. Each one is a guess the
-   model would otherwise have made mid-run.
-3. Resolve every `<TODO>` placeholder before sending. Note the ones you could not answer;
-   those were the ambiguities headed for a wrong guess.
+1. Run your next request through the skill. Check the goal, file paths, action, and limits in the rewrite.
+2. Resolve every `<TODO>` before you send it. If you can't, get the missing information first.
 </Exercise>
 
 ## Further reading

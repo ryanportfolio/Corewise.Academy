@@ -1,49 +1,36 @@
 ---
 title: The new Claude lineup and what it breaks
-description: 'Claude''s July 2026 lineup is four models: Fable 5, Glasswing-gated Mythos 5, Sonnet 5 at intro pricing, and Opus 4.8, plus the three migration changes that bite.'
+description: "Check model IDs, settings and token counts before switching Claude models. This comparison covers the July 2026 releases."
 track: foundations
 level: broad
 number: 13
-minutes: 5
+minutes: 3
 tags: ['model choice', 'model behavior']
 objectives:
-  - 'Name the four current Claude models, their shared context and output limits, and which one is gated behind Project Glasswing.'
-  - Diagnose a 400 error on migration by tracing it to always-on thinking, a non-default sampling parameter, or a no longer supported manual thinking budget.
-  - Estimate the token-count and cost impact of the Opus-4.7 tokenizer before moving a task to a current model.
+  - 'Name the four Claude models in the July 2026 lineup, their shared context and output limits, and which one is gated behind Project Glasswing.'
+  - Diagnose a 400 error on migration by checking for a non-default sampling parameter or an unsupported thinking setting.
+  - Estimate the token-count and cost impact of the Opus-4.7 tokenizer before moving a task to a July 2026 model.
   - 'Handle the refusal stop_reason and its safety categories, and plan around the retirement dates for Sonnet 4, Opus 4, and Opus 4.1.'
 prerequisites: []
 sources: []
 selfCheck:
-  - q: You move a working prompt to Claude Sonnet 5 and it starts returning 400 errors. What three changes should you check first?
-    a: 'Adaptive thinking is on by default and manual extended thinking (thinking type "enabled" with budget_tokens) now returns 400; non-default temperature, top_p, or top_k values return 400; and the model uses the new Opus-4.7 tokenizer, so any hard token budget you set against the old count may now overflow. The first two throw errors directly; the third is a silent cost and length shift.'
+  - q: Which settings can cause a 400 error on Sonnet 5, and what else could increase the cost of the same prompt?
+    a: 'Manual extended thinking (thinking type "enabled" with budget_tokens) and non-default temperature, top_p, or top_k settings can return 400. The Opus 4.7 tokenizer can count more tokens for the same text, increasing input costs without causing either error.'
   - q: A request to Claude Fable 5 comes back with stop_reason "refusal" and no output. What does that cost you, and what does stop_details.category tell you?
-    a: 'It costs nothing. Since June 2, 2026 the API does not bill refusals that generated no output. The category names why a safety classifier declined: cyber, bio, or the newer reasoning_extraction, which fires on requests aimed at reverse-engineering or duplicating the model, and needs no beta header to appear.'
-  - q: Why does the release-notes fact sheet warn you to treat parts of the lineup as still changing?
-    a: 'Because several dates are already fixed and several features are previews. Opus 4.1 retires August 5, 2026 and Sonnet 5 intro pricing ends August 31, 2026, so anything built against them has a deadline. Mythos 5 is Glasswing-only, and fast mode on Opus 4.8 is a research preview, so neither is something to depend on in production.'
+    a: 'It costs nothing. Since June 2, 2026 the API does not bill refusals that generated no output. The category names why a safety classifier declined: cyber, bio, or the newer reasoning_extraction, which covers attempts to extract the model’s private reasoning or reverse-engineer it. The field needs no beta header.'
+  - q: What deadlines and access limits does this July snapshot flag?
+    a: 'Opus 4.1 is scheduled to retire August 5, 2026. Sonnet 5 introductory pricing ends August 31, 2026. Only Project Glasswing participants can use Mythos 5. Opus 4.8 fast mode is a research preview.'
 status: published
-lastUpdated: 2026-07-17
+lastUpdated: 2026-12-15
 ---
 
 import Exercise from '../../components/Exercise.astro';
-import Chalk from '../../components/Chalk.astro';
 
-<Chalk>this quarter's Claude lineup already replaced last quarter's</Chalk>
-
-<p class="lede">
-Moving a working prompt onto a current Claude model can hand you a 400 error, a 30% bigger
-token bill, or a retirement deadline you did not know about. This guide is a snapshot from one date
-(mid-July 2026, per the <a href="https://platform.claude.com/docs/en/release-notes/overview">official
-release notes</a>) of what changed and what bites.
-</p>
+<p class="lede">Before moving to a model in the July 2026 lineup, check your model ID, remove unsupported settings, and count tokens on a representative prompt. This mid-July 2026 snapshot follows the <a href="https://platform.claude.com/docs/en/release-notes/overview">official release notes</a>.</p>
 
 ## <span class="sec-no">01</span>The lineup, and what they share
 
-Four models matter right now. **Claude Fable 5** (`claude-fable-5`) is the most capable widely
-released model, launched June 9, 2026 alongside **Claude Mythos 5** (`claude-mythos-5`), which
-is restricted to Project Glasswing participants and not something you can build on. **Claude
-Sonnet 5** (`claude-sonnet-5`) launched June 30 at introductory pricing of $2/$10 per MTok (dollars
-per million input tokens, then output tokens), rising to $3/$15 after August 31, 2026. **Claude Opus 4.8** (`claude-opus-4-8`) launched May 28
-and stays widely available.
+Fable 5 and the Glasswing-only Mythos 5 launched June 9, 2026. Sonnet 5 launched June 30. MTok pricing below lists dollars per million input tokens first and per million output tokens second.
 
 | Model | ID | Status |
 | --- | --- | --- |
@@ -52,59 +39,38 @@ and stays widely available.
 | Claude Sonnet 5 | `claude-sonnet-5` | $2/$10 per MTok intro pricing until August 31, 2026, then $3/$15 |
 | Claude Opus 4.8 | `claude-opus-4-8` | Widely available, launched May 28, 2026 |
 
-The shared spec is the easy part to remember: all four default to a 1M token context window and
-128k max output tokens. Exact pricing for Fable 5, Mythos 5, and Opus 4.8 is not published on the
-release-notes page, so treat any number you have for them as unconfirmed until you check the
-model reference.
+All four default to a 1M-token context window and 128k maximum output tokens. Check the model reference for Fable 5, Mythos 5, and Opus 4.8 pricing; the release notes do not list it.
 
-## <span class="sec-no">02</span>Three changes that return errors
+## <span class="sec-no">02</span>API errors and token counts
 
-The migration pain is concentrated in three behavior shifts, and two of them fail loudly. First,
-thinking is always on and adaptive. On Fable 5 and Mythos 5 there is no other mode. Manual
-extended thinking (`thinking` type `enabled` with `budget_tokens`) returns a 400 error, and so
-does `thinking` type `disabled`. If your code sets a thinking
-budget, it stops working. Use the `effort` parameter or `max_tokens` instead.
+Fable 5 and Mythos 5 only support adaptive thinking. Both manual extended thinking (`thinking` type `enabled` with `budget_tokens`) and `thinking` type `disabled` return a 400 error. Sonnet 5 also rejects manual extended thinking. Use `effort` to control how much reasoning the model does. Use `max_tokens` to cap the total output, including thinking tokens. Neither setting turns thinking off.
 
-Second, non-default sampling is gone. Passing a non-default `temperature`, `top_p`, or `top_k`
-returns a 400 error on Sonnet 5 and Opus 4.8. Any prompt that pinned
-temperature to zero for determinism needs that line removed.
+On Sonnet 5 and Opus 4.8, remove non-default `temperature`, `top_p`, and `top_k` settings, including `temperature: 0`. They return a 400 error.
 
-Third, and quietest, the tokenizer. Fable 5, Mythos 5, and Sonnet 5 use the tokenizer introduced
-with Opus 4.7, which produces roughly 30% more tokens for the same text than older models.
+Fable 5, Mythos 5, and Sonnet 5 use the Opus 4.7 tokenizer, which produces roughly 30% more tokens for the same text than older models.
 
-> “Nothing errors. Your prompts just cost about a third more and hit output limits sooner than the old count predicted.” Re-measure before you migrate: the token counting API accepts `claude-fable-5` to count
-under the new scheme. And once the bigger bill lands,
-<a href="/guides/thinking-on-a-budget/">Thinking on a budget</a> is the guide to cutting
-reasoning-token spend without cutting depth.
+The three models share a tokenizer, so you can use `claude-fable-5` with the token counting API for all three. Count the same representative prompt for the old and new models.
+
+To isolate the effect of the tokenizer, multiply the change in input tokens per request by your monthly request count. Divide by one million and multiply by the target model’s input price per million tokens. If the input prices differ, calculate each model’s cost using its own count and price, then compare. For ways to control reasoning-token spend, see <a href="/guides/thinking-on-a-budget/">Thinking on a budget</a>.
 
 ## <span class="sec-no">03</span>Refusals and deadlines
 
-Fable 5 runs safety classifiers before and during generation. A declined request comes back with
-`stop_reason` `refusal`, and since June 2, 2026 a refusal that generated no output is not billed.
-The `stop_details.category` field tells you which classifier fired: the familiar `cyber` and
-`bio`, plus a newer `reasoning_extraction`, which blocks requests aimed at reverse-engineering or
-duplicating the model's output. It needs no beta header. If you audit skills, watch for
-show-your-thinking language that could trip it, a hazard
-<a href="/guides/guardrails-for-long-runs/">Guardrails for hours-long agent runs</a> covers in depth. An opt-in `fallbacks` beta can re-run a refused
-request on another model at that model's rates, though not on the Message Batches API.
+Fable 5 runs safety classifiers before and during generation. A declined request returns
+`stop_reason: refusal`. Since June 2, 2026, refusals that produce no output are not billed.
 
-Then the deadlines. **Claude Sonnet 4 and Claude Opus 4 were retired June 15, 2026** and now
+`stop_details.category` identifies the classifier: `cyber`, `bio`, or `reasoning_extraction`. The last category covers attempts to extract private reasoning or reverse-engineer the model. No beta header is required. If a skill asks for the model’s private chain of thought, ask for a concise explanation of how to check the result instead. See <a href="/guides/guardrails-for-long-runs/">Guardrails for hours-long agent runs</a>.
+
+An opt-in `fallbacks` beta can re-run a refused request on another model at that model’s rates, but not on the Message Batches API.
+
+**Claude Sonnet 4 and Claude Opus 4 were retired June 15, 2026** and now
 return errors. **Claude Opus 4.1 is being phased out, with retirement scheduled for August 5, 2026.**
 > “Any code still pointing at a retired model ID stops working on its retirement date.”
 
-And Sonnet 5's cheap intro pricing ends
-August 31, so cost math done today expires in a few weeks. Treat previews the same way: Mythos 5
-is invitation-only, and fast mode on Opus 4.8 is a research preview. Neither belongs in a plan you
-need to rely on.
+Recalculate Sonnet 5 costs after introductory pricing ends on August 31. Only Project Glasswing participants can use Mythos 5. Opus 4.8 fast mode is a research preview.
 
 <Exercise>
-1. Grep your codebase for hard-coded model IDs. Flag any `claude-sonnet-4`, `claude-opus-4`, or
-   `claude-opus-4-1` string. The first two already error; the third is retired August 5.
-2. Find every place you set `temperature`, `top_p`, `top_k`, or a `budget_tokens` thinking
-   budget. On a current model each is now a 400 error. Delete or replace with `effort`.
-3. Run a representative prompt through the token counting API under `claude-fable-5` and compare
-   against your old count. Multiply the difference across your monthly volume before you commit to
-   the move.
+1. Find one model ID in your code and check its retirement date.
+2. Pick a replacement and check whether it supports the settings in that request.
 </Exercise>
 
 ## Further reading

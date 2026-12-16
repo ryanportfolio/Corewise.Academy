@@ -12,23 +12,23 @@ export const TRACK_NOTES: Record<string, TrackNotes> = {
   foundations: {
     tagline: 'how AI models work',
     notes: [
-      'Foundations is where the Academy starts because every other layer leans on it. Before prompting tricks or agent setups, you need a working picture of what a large language model can and cannot do, how the current lineup differs, and why the model you learned last quarter may not be the model shipping now.',
-      'The foundations here are deliberately practical: release notes read closely, vendor guides compared side by side, and the migration changes that actually bite. A typical guide in this layer runs 5 minutes, so the whole shelf fits inside a coffee break.',
+      'Compare models on a task you already know how to check. Use the same inputs and record what each answer costs.',
+      'Before switching, check the release notes for changes to pricing, settings and tool support.',
     ],
     quotes: [
       {
-        text: 'This quarter’s Claude lineup already replaced last quarter’s.',
+        text: 'Before moving to a model in the July 2026 lineup, check your model ID, remove unsupported settings, and count tokens on a representative prompt.',
         guideTitle: 'The new Claude lineup and what it breaks',
         href: '/guides/new-claude-lineup/',
       },
       {
         text: 'Two vendors, one instruction: say less.',
-        guideTitle: 'Claude and OpenAI, one prompting playbook',
+        guideTitle: 'Prompt advice from Anthropic and OpenAI',
         href: '/guides/one-prompting-playbook/',
       },
       {
-        text: 'Discipline makes the astronomer; the telescope only helps.',
-        guideTitle: "Capture the model's discipline",
+        text: 'Save the method you want to reuse.',
+        guideTitle: 'Save a model’s working method as a skill',
         href: '/guides/rent-the-model-own-the-method/',
       },
     ],
@@ -43,22 +43,22 @@ export const TRACK_NOTES: Record<string, TrackNotes> = {
   prompting: {
     tagline: 'briefing the model',
     notes: [
-      'Prompting is the craft of briefing a model, and context is the material you brief it with. This layer treats the two as one discipline: what you say, what you attach, and how you arrange both so the model attends to what matters instead of guessing.',
-      'The prompting guides run from the fundamentals that hold across every current model to the context budgets that decide what an agent session costs. Reading the whole layer takes 26 minutes; the habits it replaces waste far more than that every week.',
+      'Tell the model what a good answer should include. Give it the source material it needs and an example of the result you want.',
+      'If a long conversation gets expensive, check how much the model rereads on each turn.',
     ],
     quotes: [
       {
-        text: 'A colleague who is confused, Claude will be too.',
+        text: 'Include the details a new colleague would need.',
         guideTitle: 'Brief the model like a brilliant new hire',
         href: '/guides/brief-the-model/',
       },
       {
-        text: 'You are steering a model that already listens.',
-        guideTitle: 'Stop shouting at the model',
+        text: 'Say when to use a tool.',
+        guideTitle: 'Update Claude prompts and API settings',
         href: '/guides/stop-shouting-at-the-model/',
       },
       {
-        text: 'Reasoning tokens are billed twice.',
+        text: 'Keep the warnings and cut the running commentary.',
         guideTitle: 'Thinking on a budget',
         href: '/guides/thinking-on-a-budget/',
       },
@@ -74,22 +74,22 @@ export const TRACK_NOTES: Record<string, TrackNotes> = {
   agents: {
     tagline: 'reliable autonomy',
     notes: [
-      'Agents are models that act: they call tools, read files, and carry multi-step work without a human on every turn. Automation only pays when that autonomy is reliable, so this layer covers the working rules that keep agents honest over hours-long runs.',
-      'The agents shelf is currently the deepest in the Academy: 60 minutes of reading across seven guides, from finding the bottleneck worth automating to giving an agent a memory that survives the session. Run records, verification, and handover discipline run through every one of them.',
+      'Automate a step you can check. Give the agent access only to the files and tools it needs.',
+      'For longer jobs, decide where the agent should save progress and when it must stop for your approval.',
     ],
     quotes: [
       {
-        text: 'The line moves at the pace of the slowest hiker: find yours before you build anything.',
+        text: 'Find the step that limits the result before you automate it.',
         guideTitle: 'Automate the step that slows you down',
         href: '/guides/automate-the-bottleneck/',
       },
       {
-        text: 'Installing a skill means installing someone’s judgment.',
+        text: 'Check what a skill can do before you install it.',
         guideTitle: 'Expertise you can install',
         href: '/guides/expertise-you-can-install/',
       },
       {
-        text: 'A session ends and the agent forgets everything, unless you give it somewhere to write.',
+        text: 'Save only what the next session needs.',
         guideTitle: 'Give your agent a memory',
         href: '/guides/give-your-agent-a-memory/',
       },
@@ -105,22 +105,22 @@ export const TRACK_NOTES: Record<string, TrackNotes> = {
   building: {
     tagline: 'shipping AI features',
     notes: [
-      'Building with AI means shipping features other people rely on, which is a different job from getting a demo to work once. This layer covers the parts that survive contact with users: API discipline, retrieval, evals, and design decisions that a page can actually defend.',
-      'The building shelf opens with design because that is where most AI-assisted work visibly fails. One guide, 9 minutes, and a method that generalizes; API, retrieval, and eval guides join the shelf as they clear editorial review, since 100% of the catalogue passes through a human editor first.',
+      'Test a small version of the feature with real examples before adding more options.',
+      'If you’re building a dashboard, for instance, check its totals against a few records you’ve counted by hand.',
     ],
     quotes: [
       {
-        text: 'Slop is what a page looks like when nothing decided it.',
+        text: 'Choose a design idea that guides real layout decisions.',
         guideTitle: 'The design concept does the work',
         href: '/guides/the-design-concept-does-the-work/',
       },
       {
-        text: 'One repo learns; the next should not start dumb.',
+        text: 'Save repeatable fixes in your project template.',
         guideTitle: 'Every new repo starts with your lessons',
         href: '/guides/firmware-not-folklore/',
       },
       {
-        text: 'Installing a skill means installing someone’s judgment.',
+        text: 'Check what a skill can do before you install it.',
         guideTitle: 'Expertise you can install',
         href: '/guides/expertise-you-can-install/',
       },
@@ -136,23 +136,23 @@ export const TRACK_NOTES: Record<string, TrackNotes> = {
   practice: {
     tagline: 'daily habits and judgment',
     notes: [
-      'Practice is the layer for what you do every day: the habits, verification rituals, and taste that decide whether working with AI makes you steadily better or slowly worse. Knowing when not to use the model is part of the same practice as knowing how.',
-      'The practice shelf is being written now, so its levels sit empty while drafts clear review. The standard it will hold to is already set: guides of 5 to 11 minutes, objectives you can check, and 100% of claims sourced or marked as the editor’s own field notes.',
+      'Pick a task you already do and try it with AI. Keep a copy of the original so you can compare the results.',
+      'Count the time you spend reviewing and fixing the work when you decide whether to use AI again.',
     ],
     quotes: [
       {
-        text: 'Reasoning tokens are billed twice.',
+        text: 'Keep the warnings and cut the running commentary.',
         guideTitle: 'Thinking on a budget',
         href: '/guides/thinking-on-a-budget/',
       },
       {
-        text: 'A model that runs for hours needs a support structure.',
+        text: 'Check the report against the results.',
         guideTitle: 'Guardrails for hours-long agent runs',
         href: '/guides/guardrails-for-long-runs/',
       },
       {
-        text: 'Discipline makes the astronomer; the telescope only helps.',
-        guideTitle: "Capture the model's discipline",
+        text: 'Save the method you want to reuse.',
+        guideTitle: 'Save a model’s working method as a skill',
         href: '/guides/rent-the-model-own-the-method/',
       },
     ],

@@ -4,7 +4,7 @@ description: 'Choose a task, give AI a specific tutoring job, and check what you
 track: practice
 level: broad
 number: 52
-minutes: 8
+minutes: 9
 tags: ['career', 'knowledge bases', 'verification']
 objectives:
   - Define a learning goal with an observable result and a stopping condition.
@@ -45,19 +45,15 @@ selfCheck:
   - q: What should you check when an AI tutor cites a source?
     a: 'Open the passage and check that it supports the claim and applies to your situation. A citation makes the answer easier to inspect; it does not prove the answer is correct.'
   - q: The same error appears in several attempts. How should that change your practice?
-    a: 'Give the tutor the attempts and checked corrections. Ask it to propose a shared misunderstanding, point to evidence, and test the explanation with a new question. Practice that missing concept, make a checked review card, and repeat a changed task without help after a gap.'
+    a: 'Give the tutor the attempts and checked corrections. Ask it to point to evidence for a misunderstanding that could explain the errors. Test that explanation with a new question. Make a card from the correction you verified. Later, try a different version of the task without help.'
 status: published
-lastUpdated: 2026-10-03
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">
-Set a learning goal you can check: a task you can do and explain. AI can supply
-examples, question your reasoning, and find gaps in an attempt. You still need to
-make the decisions that show you understand the work.
-</p>
+<p class="lede">Pick one work task you want to do and explain without help. Use AI to supply examples, question your reasoning, and diagnose mistakes. Then try an unfamiliar version on your own and check the result.</p>
 
 Austin Marchese's <a href="https://www.youtube.com/watch?v=7DJk83sc5xg">The Art of
 Becoming Self-Educated with Claude</a> starts with the task you need to do.
@@ -68,9 +64,8 @@ unaided attempts.
 
 ## <span class="sec-no">01</span>Choose a task you can check
 
-Curiosity is enough reason to learn something. For a work skill, name the task
-that learning should make possible. Marchese starts with the problem holding up
-his business; <a href="/guides/automate-the-bottleneck/">Automate the step that slows you down</a>
+Marchese starts with the problem
+holding up his business. <a href="/guides/automate-the-bottleneck/">Automate the step that slows you down</a>
 covers finding that problem before choosing a tool.
 
 Use these questions to keep the study tied to the task:
@@ -79,7 +74,7 @@ Use these questions to keep the study tied to the task:
 | --- | --- |
 | Why learn this? | The problem you need to solve |
 | How much must I understand? | A task you can perform and explain |
-| Who has done this before? | A source with relevant experience and evidence |
+| Who has done this before? | Current documentation and a worked example from someone who has done the task |
 | How will I practice? | A small attempt with a checkable result |
 | How does it fit here? | The team's current process and constraints |
 | What should I learn next? | The specific gap the attempt exposed |
@@ -89,15 +84,14 @@ sales total from an export, checking the total, and explaining how duplicate row
 affect it. That gives you a stopping condition and a way to choose useful lessons.
 
 Have AI ask about your goal before it writes a curriculum. Then test what you
-already know with a small task. Use the result to put needed basics first in your
-plan, with something to attempt after each concept. Saraev's
+already know with a small task. Use the steps you got wrong to choose what to study first. Attempt something after each concept. Saraev's
 <a href="https://www.youtube.com/watch?v=FSXHk4hMrY8&t=476s">interviewer and mapmaker
 examples</a> use that sequence to turn a broad subject into a plan.
 
 ```text
 I want to learn [skill] so I can [task] by [deadline]. Ask one question at a time about my goal, current knowledge, available study time, and the conditions in which I must perform. Wait for each answer.
 
-Then give me a small task to assess my starting point. After I attempt it, propose a plan that puts needed basics first. For each part, name a source to check, a task to attempt, and a result that would show I can move on. Base my starting level on the attempt and flag uncertain judgments.
+Then give me a small task to assess my starting point. After I attempt it, propose a plan that starts with the concepts I needed for the steps I got wrong. For each part, name a source to check, a task to attempt, and a result that would show I can move on. Base my starting level on the attempt and flag uncertain judgments.
 ```
 
 ## <span class="sec-no">02</span>Give the tutor useful sources
@@ -105,8 +99,7 @@ Then give me a small task to assess my starting point. After I attempt it, propo
 Supply your goal, what you already understand, and an example of the work. Ask
 for a plain explanation, then one applied to your task. The briefing method in
 <a href="/guides/brief-the-model/">Brief the model like a brilliant new hire</a>
-applies to tutoring too. Include the needed context in the session rather than
-assuming the tool already knows your background.
+applies to tutoring too.
 
 Choose sources you can inspect: current documentation and a practitioner's worked
 example. Ask where the example's conditions differ from yours. Adding documents
@@ -115,14 +108,13 @@ gives the model reference material; it does not train a new expert model.
 Marchese uses NotebookLM for this source collection. Google's current
 <a href="https://support.google.com/gemininotebook/answer/16179559?hl=en">help page,
 titled Use chat in Gemini Notebook</a>, documents source selection and citations
-that open the cited passage. Ask for answers from your selected sources and
-inspect the citations before adopting a recommendation.
+that open the cited passage.
 
 Open the passage supporting a key claim and check both its meaning and its fit
 to your task. For a larger collection, <a href="/guides/build-a-knowledge-base-your-team-can-ask/">Build a knowledge base your team can ask</a>
 covers retrieving relevant material.
 
-Ask AI to find human explanations that match a demonstrated gap. Say what you can
+Say what you can
 already do and where your attempt failed, then ask which resource addresses that
 missing step and why. Saraev recommends this
 <a href="https://www.youtube.com/watch?v=FSXHk4hMrY8&t=1460s">search for explanations
@@ -136,8 +128,8 @@ roles; these instructions keep each role tied to something you must do.
 
 | Role | Use it when | Ask AI to do |
 | --- | --- | --- |
-| Interviewer | Your goal is vague | Ask about the task, deadline, and performance conditions |
-| Mapmaker | You need a learning plan | Put needed basics first, with a task after each concept |
+| Interviewer | Your goal is vague | Ask what the task is, where you’ll do it, and how much time you’ll have |
+| Mapmaker | You need a learning plan | Start with the steps you couldn’t complete in your first attempt, with a task after each concept |
 | Explainer | One step blocks you | Explain that step or give a hint, then let you retry |
 | Socratic questioner | Your reasoning is uncertain | Ask why a decision works and what would change it |
 | Examiner | You need to check your level | Ask one question at a time, increasing difficulty |
@@ -155,8 +147,7 @@ follow it with a changed example to check whether you can apply the idea elsewhe
 
 Recall practice can also strengthen memory. In
 <a href="https://pubmed.ncbi.nlm.nih.gov/16507066/">Roediger and Karpicke's study of
-prose passages</a>, prior recall tests improved delayed retention compared with
-restudying. That finding supports testing yourself after a gap. It does not
+prose passages</a>, people who tested themselves remembered more later than people who reread the passages. That finding supports testing yourself after a gap. It does not
 establish how fast an AI tutor will teach a work skill.
 
 <PullQuote
@@ -185,15 +176,13 @@ After we address the gap, have me restart without hints. Then give me a changed 
 
 Check the result against the task's success condition as well as the tutor's
 feedback. In the spreadsheet example, calculate a small sample's total both with
-your formula and by hand, then compare them. Treat the model's grade as feedback to
-check. If the tutor disputes your answer, ask it to identify the step and the source
-supporting its correction. Praise does not verify the total.
+your formula and by hand, then compare them. If the tutor disputes your answer, ask it to identify the step and the source
+supporting its correction.
 
 ## <span class="sec-no">04</span>Find the misunderstanding
 
 Keep your attempts and checked corrections. When the same error returns, ask AI
-to look for a shared misunderstanding across that evidence. A proposed cause is a
-guess to test with another task. Saraev's
+what misunderstanding could explain the repeated errors. Test that guess with another task. Saraev's
 <a href="https://www.youtube.com/watch?v=FSXHk4hMrY8&t=1127s">diagnostician role</a>
 uses this approach to redirect study toward a missing concept.
 
@@ -232,8 +221,7 @@ recall method and scheduling reviews farther apart as recall becomes easier.
 Use a review app or a calendar to bring you back after a gap. A chat's proposed
 schedule still needs to be saved somewhere that will remind you.
 
-Check performance with another changed task as well as cards. Remembering what a
-formula means and using it correctly on an unfamiliar export are separate checks.
+After reviewing the cards, try the formula on an unfamiliar export.
 
 ## <span class="sec-no">06</span>Practice under real conditions
 
@@ -243,8 +231,7 @@ the round. Use your own timer when response time matters. For a full interview
 routine, see <a href="/guides/rehearse-the-interview-with-an-ai-coach/">Rehearse the
 interview with an AI coach</a>.
 
-For practical work, have AI generate realistic inputs while you produce the
-output. In the spreadsheet task, ask AI to present a synthetic export with
+In the spreadsheet task, ask AI to present a synthetic export with
 duplicate rows and wait until you have calculated the total before showing its
 answer key. Check your total and its key against a hand calculation. Increase difficulty by changing the
 data or constraints after you can explain the result.
@@ -253,8 +240,7 @@ Saraev also suggests
 <a href="https://www.youtube.com/watch?v=FSXHk4hMrY8&t=1579s">building practice
 apps</a>. If repeated setup is getting in the way, ask a coding agent for a small
 app that presents a task, waits for your attempt, and records errors. Check its
-tasks and answer key against your sources before trusting its scores. A
-simulation gives you practice; real work is the next check.
+tasks and answer key against your sources before trusting its scores.
 
 ## <span class="sec-no">07</span>Check the team's current process
 
@@ -262,17 +248,11 @@ Before applying the lesson to a shared process, write down its current steps and
 ask the person who does the work to correct them. Marchese recommends a flowchart.
 Mark any step you have assumed so the chart cannot quietly turn a guess into a fact.
 
-Compare the proposed change with that checked process. Name who depends on the
-result and what must stay compatible. If the problem itself is unclear,
+Ask the person who prepares the report what any spreadsheet change must preserve for its users. Compare the proposed change with the current process against those requirements. If the problem itself is unclear,
 <a href="/guides/take-a-problem-apart-before-ai-solves-it/">Take a problem apart before AI solves it</a>
 covers separating facts from assumptions.
 
 <Exercise>
-1. Choose one work task. Write its success check and the decisions you need to explain.
-2. Gather a relevant source and a worked example. Use the interview-and-plan prompt to assess your starting point and choose the first task.
-3. Make an attempt, including your intermediate steps. Choose a tutoring role from the table and check its feedback against the source.
-4. After a question, hint, or explanation, restart without help. Then attempt a changed example and check the output yourself.
-5. Save errors and checked corrections. If an error repeats, use the diagnosis prompt and test its proposed cause with a new question.
-6. Make checked review cards. Save a later review in your calendar or review app, then attempt both the cards and another changed task without hints when that review is due.
-7. If you plan to change a shared process, check its current steps with the person who does the work. Record any remaining learning gap as your next study topic.
+1. Try a task you’re learning. Ask AI to explain one mistake and check its explanation against a trusted source.
+2. Try a different example without help. See whether you can spot and fix the same kind of mistake.
 </Exercise>

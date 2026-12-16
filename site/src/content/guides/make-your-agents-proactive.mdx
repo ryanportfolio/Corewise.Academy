@@ -1,10 +1,10 @@
 ---
 title: Make your agents proactive
-description: 'Allie K. Miller runs 34 AI agents, and her day is reviewing what they propose, deciding, and handling escalations. What an agent needs before it can start work you never assigned (written goals, fresh context, tools, triggers), the four-stage ramp from one agent to a workforce, and the watchdog jobs worth assigning first.'
+description: "Give an agent a goal, recent notes and limits on what it can do. Review its proposed next step before letting it act."
 track: agents
 level: broad
 number: 43
-minutes: 6
+minutes: 5
 tags: ['delegation', 'teams', 'automation']
 objectives:
   - 'List the four things an agent needs before it can start work you never assigned: written goals, current context, connected tools with permission to use them, and a sense of what should trigger action.'
@@ -19,36 +19,26 @@ sources:
     timestamps: ['2:26', '4:49', '5:08', '5:52', '7:46', '8:09', '10:48', '11:32', '12:34', '14:02', '14:16', '15:13', '16:42', '18:20', '19:45', '20:31', '21:17', '22:25', '23:36', '25:44']
 selfCheck:
   - q: 'Miller says her job used to be delegating. What does she do all day instead?'
-    a: 'She decides. The agents hold the goals and context, propose work, and execute inside their permissions; she reviews what comes back, handles escalations, and makes the final calls. One boundary did not move: risky actions still pass through her (she reads every outgoing email before it sends). The range of work expanded; the level of risk she tolerates did not.'
+    a: 'The agents propose work and act within their permissions. Miller decides which proposals to approve and handles escalations. She still reads every outgoing email before it sends.'
   - q: 'Her favorite prompt is three words, "do smart things". Why does it work for her workforce and fail on a fresh setup?'
     a: 'The prompt is not doing the work; the context is. Her agents hold written goals reviewed every quarter, a daily-dictated note on what changed, and connections to email, calendar, and meeting transcripts. Given all that, a vague prompt asks the model to reason across it. A fresh setup with no goals and no context has nothing to reason over, so the same words return guesses.'
   - q: 'What does a watchdog agent give you that a dashboard does not?'
-    a: 'A dashboard shows numbers and waits for you to read them. A watchdog reads its one stream itself (chat, calendar, meeting transcripts), flags what looks off (two people doing the same work, a scheduling conflict, the same disagreement in three meetings), and comes to you with a suggested action. You hear about the anomaly, and only the anomaly.'
+    a: 'A watchdog checks the stream for one condition, such as overlapping meetings, and brings you a suggestion when it finds one.'
 status: published
-lastUpdated: 2026-08-12
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 import Chalk from '../../components/Chalk.astro';
 
-<Chalk>agents propose the work once the goals and context are written down</Chalk>
+<Chalk>give the agent your goal and recent notes, then ask what it would do next</Chalk>
 
-<p class="lede">
-Allie K. Miller ran an organization of about a hundred people at AWS. Today she runs 34
-AI agents: a chief of staff named Simon, six directors under him, specialists under
-those. In a conversation with Greg Isenberg she describes the job that fleet leaves her
-with. She writes down goals and context, gives the agents room to propose work, and
-decides on what they bring back.
-</p>
+<p class="lede">Give one agent a goal, recent updates and a clear limit on what it can do. Start as Allie K. Miller suggests: ask it to propose work and wait for approval.</p>
 
-## <span class="sec-no">01</span>The job becomes deciding
+## <span class="sec-no">01</span>Which decisions stay with you
 
-Miller's first correction is to the phrase everyone uses, "managing agents". She does
-not stand over her agents assigning tasks the way a direct manager would. She sits
-several levels up, the way a senior executive does: set up the structure, let the team
-work out execution inside it, and come in for escalations, the problems an agent passes
-up because the call is hers to make.
+Set the goals and limits, let agents work out how to proceed, and make the decisions they escalate. Miller treats that as executive work, not direct task assignment.
 
 <PullQuote
   quote="I am not managing them. I am enabling them"
@@ -58,26 +48,16 @@ up because the call is hers to make.
   timestamp="14:02"
 />
 
-One boundary stayed exactly where it was: risk. Her agents gained breadth, and they did
-not gain the right to act unsupervised on anything costly. She still reads every
-outgoing email. Her phrase for it is that the tier of risk stayed the same while the
-width expanded, and it is the same discipline as <a
-href="/guides/delegate-to-your-agent-in-stages/">Delegate to your agent in stages</a>:
-reach is earned, and the risky actions keep passing through you.
+Expand what the agents cover without raising the risk they can take on their own. Miller still reads every outgoing email. <a href="/guides/delegate-to-your-agent-in-stages/">Delegate to your agent in stages</a> covers how to give agents more work while keeping approval for risky actions.
 
-What the extra breadth buys is proactivity. Isenberg ranks employees by whether they
-finish tasks, exceed them, or invent the next ones; Miller cites a five-level pyramid of
-proactivity she borrowed from Alex Lieberman, where someone at the top level arrives
-saying: this is solved, here is the plan if it goes wrong, here is the next step. That
-is the level she is pushing her agents toward, and the rest of this guide is what it
-takes to get there.
+Miller borrows Alex Lieberman's five-level scale of proactivity. At the top, an agent would report what it solved, explain what to do if it goes wrong, and propose the next step.
 
 ## <span class="sec-no">02</span>What a proactive agent needs
 
 For an agent (or a person) to start useful work you never assigned, Miller names four
 requirements:
 
-- **A goal to aim at.** Her business and personal goals are written files, and every
+- **A written goal.** Her business and personal goals are written files, and every
   quarter she runs a goals review with the workforce so the files stay current. When
   an agent picks its own task, the task points at a goal.
 - **Context on what is actually happening.** Most of what she knows never lands in
@@ -87,10 +67,7 @@ requirements:
 - **A sense of what should trigger action.** An agent that knows the goal but not when
   to act on it stays idle.
 
-Context is the requirement that failed first. Early on, an agent reported that a guest
-had confirmed an interview; he had agreed in principle, but the dates were still being
-settled over text messages the agents could not see. Wrong context produced a wrong
-fact, stated confidently.
+An agent once reported that a guest had confirmed an interview. The guest had agreed in principle, but dates were still being negotiated in texts the agent could not see.
 
 Her fix is a daily habit. An agent prompts her at the end of each day to dictate what
 only she knows: what changed, what a client actually needs, what she is starting to
@@ -105,9 +82,7 @@ With the four requirements in place, proactive work takes two shapes:
   her voice, unprompted. <a
   href="/guides/automate-a-workflow-as-a-claude-routine/">Automate a workflow as a
   Claude routine</a> is how to build this shape.
-- **Open proposals.** No event and no defined workflow. Several times a day she asks
-  the workforce to look across the goals, the context, and the tools, and decide for
-  itself what is worth doing.
+- **Open proposals.** Several times a day Miller asks the workforce to review her goals and recent information and propose what to do next. Unlike the recording workflow, she supplies the prompt and leaves the choice of task open.
 
 <PullQuote
   quote="the best prompt, three words, and it's just do smart things"
@@ -117,33 +92,21 @@ With the four requirements in place, proactive work takes two shapes:
   timestamp="5:52"
 />
 
-The three words work because everything else is written down; on a fresh setup with no
-goals file and no context they would return guesses. She notes the current top models
-handle a request this open well, and a year ago they did not.
+That short prompt depends on the written goals and context. Without them, the agent has to guess. Miller says current top models handle such open requests better than they did a year earlier.
 
 ## <span class="sec-no">03</span>Grow the workforce in stages
 
-Miller's ramp for getting there is four stages, each teaching something the next stage
-needs:
+Miller suggests adding autonomy and coordination in four stages:
 
-1. **One agent.** Learn what working with it feels like.
-2. **One proactive agent.** Let it act on your behalf and learn where you still check.
+1. **One agent.** Assign a familiar task and check its output.
+2. **One proactive agent.** Let it propose a next step and decide what still needs your approval.
 3. **Two agents on one task.** One routes work to the other; watch how context passes
    between them.
 4. **A workforce.** Many agents, with a mission-control view of what is moving where.
 
-The later stages are where you learn the tuning: which agent never needed which
-tool, what has to run in parallel, and which jobs run fine on smaller models. Her
-sub-agents run on Haiku and Sonnet, the smaller Claude models, with the biggest model,
-Opus, reserved for work that needs it.
+As you add agents, check which tools each needs, what must run in parallel, and which tasks work on smaller models. Miller uses Haiku and Sonnet for subagents and reserves Opus for work that needs it.
 
-She recommends starting with familiar job titles (a CMO agent, a product agent) even
-though the titles are borrowed from human org charts, because they get you moving;
-renaming comes once you can see the work. The skeleton itself is cheap: one prompt
-describing your business and goals, plus "interview me", stands up a starter workforce
-in a few hours. Getting from there to output she trusts took months of iteration,
-the gap where, as Isenberg puts it, people try, fail, and decide the models are not
-good enough yet.
+Miller starts with familiar roles, such as marketing or product. Describe your business and goals, then ask the agent to interview you for missing details. Miller says an initial setup can take a few hours. Getting work she trusted took months of testing and revision.
 
 <PullQuote
   quote="it feels like I'm operating a company of a thousand people"
@@ -158,10 +121,9 @@ between specialist agents handled by one-line job descriptions, see <a
 href="/guides/grok-bot-runs-a-team-of-always-on-agents/">Grok Bot runs a team of
 always-on agents</a>.
 
-## <span class="sec-no">04</span>Roles no human org would fund
+## <span class="sec-no">04</span>Jobs Miller gave her agents
 
-Another agent costs close to nothing, so Miller staffs roles that never existed in her
-human orgs. Two she singles out:
+Miller uses agents for roles she never staffed in her human teams:
 
 - **A pusher.** Phoebe reviews finished work with one question: how would this look ten
   times more ambitious? For years Miller wished a colleague would push her that way;
@@ -171,8 +133,7 @@ human orgs. Two she singles out:
   file or tool. When one agent's output needs the same correction three times, Toby is
   the one who asks whether that agent can read the context it keeps getting wrong.
 
-The observer is one case of a pattern she thinks almost nobody uses: the watchdog, an
-agent assigned to one stream you normally track yourself.
+The observer is a watchdog: an agent assigned to one stream you would otherwise track yourself.
 
 <PullQuote
   quote="AI as a watchdog is one of the best use cases that exists right now"
@@ -198,17 +159,8 @@ href="/guides/defend-your-agent-from-prompt-injection/">Defend your agent from p
 injection</a> explains why that text can steer them.
 
 <Exercise>
-1. Write the goals file: this quarter's goals, the constraints, and what done looks
-   like. Save it where your agent already reads (its memory, a project folder, an
-   instruction file).
-2. Tonight, dictate five minutes of what only you know: what changed today, what a
-   client actually needs, what you are starting to believe. Save it next to the goals
-   file, and repeat daily for a week.
-3. With both files in view, ask your agent to propose three tasks it could start this
-   week toward the goals, and to wait for approval. Approve one. What it proposes tells
-   you what context is still missing.
-4. Assign one watchdog: pick one stream (inbox, calendar, team chat), and set the
-   output rule to anomaly plus suggested action, nothing when nothing is wrong.
+1. Give the agent one goal for this week and a constraint, such as a deadline. Ask it to suggest a next step and wait for approval.
+2. Add one fact that changes your priorities. Check whether the suggestion changes and the agent still waits.
 </Exercise>
 
 ## Further reading

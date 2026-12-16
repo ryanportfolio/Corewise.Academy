@@ -1,13 +1,13 @@
 ---
 title: Split big AI tasks into steps and checks
-description: 'One big question in one chat makes the model decide, research, write, and grade itself in a single pass. Map the work instead: parallel research jobs, a checker that did not write the answer, a merge, and your approval before anything expensive.'
+description: 'One chat can give you a market estimate and a launch plan without showing what evidence it checked. Split consequential work into jobs and ask a separate reviewer to verify the claims before you commit.'
 track: agents
 level: broad
 number: 34
-minutes: 8
+minutes: 2
 tags: ['planning', 'delegation', 'verification']
 objectives:
-  - Diagnose a one-chat answer as one model deciding, researching, writing, and grading itself in a single pass.
+  - Explain why a confident answer does not tell you what evidence the model checked.
   - Map a recurring AI task into jobs and arrows, marking which jobs can run at the same time.
   - Separate the checking job from the writing job, and place a human approval where a mistake is expensive.
   - Choose between a plain chat and a mapped workflow based on steps, parallel work, and the cost of a wrong answer.
@@ -18,14 +18,14 @@ sources:
     video: Why Graph Engineering will 10x your Claude/Codex
     timestamps: ['1:29', '2:22', '3:53', '6:45', '8:57', '9:49', '12:02', '13:11', '14:28', '15:17', '15:56', '20:43', '21:16', '21:46', '22:29']
 selfCheck:
-  - q: You ask a model one big question ("Should I build this?") and get a confident, complete answer. What actually happened in that single pass, and why is it risky?
-    a: One model decided what mattered, researched it, interpreted the evidence, wrote the recommendation, and graded its own confidence, all in one pass with nothing checking any stage. The answer sounds like research, but the same system that wrote it also judged it, and a big decision can rest on it.
+  - q: A chat gives you a confident market estimate and launch plan. What should you check before relying on it?
+    a: A confident answer may not show what evidence the model checked. Ask a separate reviewer to verify the claims before you commit time or money.
   - q: In a mapped workflow, which jobs can run at the same time, and what does the checker need before it can start?
-    a: Jobs that do not depend on each other's output can run at the same time; researching customers, competitors, and distribution are independent, so they run in parallel. The checker needs the research finished before it can attack it, and the final recommendation needs the checker's pass before the surviving evidence is merged. Arrows only exist where one job truly needs another's output.
+    a: Customer, competitor and distribution research can run together in the example. The checker needs the findings from all three researchers before reviewing the evidence. It looks for unsupported claims, outdated figures and missing competitors. The writer combines the checked findings into a recommendation.
   - q: When does a task deserve a mapped workflow, and when is a plain chat fine?
     a: 'Map the work when it has multiple steps, some of those steps could run at the same time, and the output needs checking before it matters (deep research, a go-to-market plan, support triage, code review). A plain chat is fine for small tasks with cheap mistakes: brainstorming ten names or summarizing a short email needs no workflow.'
 status: published
-lastUpdated: 2026-08-03
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
@@ -34,29 +34,11 @@ import Chalk from '../../components/Chalk.astro';
 
 <Chalk>checking is its own job</Chalk>
 
-<p class="lede">
-Ask a model one big question, "Should I build this idea?", and you get one confident answer:
-market size, a few competitors, maybe a launch plan. It feels like research. Greg Isenberg, host
-of the Startup Ideas podcast, walks through what actually happened in that pass and a better
-shape for the work: break the task into jobs, run the independent ones at the same time, give
-the checking to something that did not write the answer, and approve the result yourself before
-acting on it. He files this under the term "graph engineering"; the practice is simpler than the
-name.
-</p>
+<p class="lede">Use one chat for a small task you can check yourself. For bigger jobs, run independent steps together and have a separate reviewer check the results.</p>
 
-## <span class="sec-no">01</span>One chat does five jobs at once
+## <span class="sec-no">01</span>Check what one chat gives you
 
-Slow down the confident one-chat answer and it gets uncomfortable. In that single pass, one
-model:
-
-- decided which angles mattered,
-- researched the market,
-- interpreted the evidence,
-- wrote the recommendation,
-- and graded its own confidence.
-
-Nothing checked any stage, and you might commit years to the conclusion. The last item is the
-sharpest problem: much AI research fails because the writer and the grader are the same model.
+One chat can give you a market estimate and a launch plan without showing what evidence it checked. Ask a separate reviewer to verify the claims before you commit time or money.
 
 <PullQuote
   quote="the same model that writes the answer also grades the answer"
@@ -66,53 +48,25 @@ sharpest problem: much AI research fails because the writer and the grader are t
   timestamp="12:02"
 />
 
-Isenberg's comparison: that is an employee writing their own performance review. In a
-well-designed workflow, checking is a separate job, done by something that has no stake in the
-answer. Why a model grading its own taste fails, and what to route to a person instead, is the
-subject of <a href="/guides/why-ai-makes-slop-and-how-to-catch-it/">Why AI makes slop and how to
-catch it</a>.
+For when to route a check to a person, see <a href="/guides/why-ai-makes-slop-and-how-to-catch-it/">Why AI-generated pages look alike</a>.
 
 ## <span class="sec-no">02</span>Jobs, arrows, and shared notes
 
-The mapped version of a piece of work has three parts:
+Greg Isenberg calls this “graph engineering.” Draw each job and connect it to the jobs that need its results.
 
 - **Jobs.** Each step in the workflow: research customers, check the evidence, draft the reply.
 - **Arrows.** Which job feeds which. An arrow exists only where one job needs another's output.
 - **Shared notes.** What the system knows so far, passed along the arrows from job to job.
 
-For the "should I build this?" question, the mapped workflow runs like a small team. A planner
-breaks the question into angles. Three researchers work at the same time, one each on customers,
-competitors, and distribution, because none of them needs the others' output. A checker then
-attacks the findings: which claims have evidence, which data is stale, which competitor got
-ignored, where pain got confused with willingness to pay. A merge step turns what survives into
-a one-page recommendation. You read it and decide. The answer is still a written report; the
-work behind it is what changed.
+For the “should I build this?” question, a planner identifies what to research. Three researchers look at customers, competitors and distribution at the same time because none needs the others’ results. The checker looks for unsupported claims, outdated figures and missing competitors. Did customers say they’d pay, or only that they had a problem? A writer combines the checked findings into a one-page recommendation. You read it and decide.
 
-The same shape fits daily work. A support workflow classifies the ticket, pulls the customer's
-history, searches the policy docs, drafts a reply, has a checker review tone and accuracy, and
-routes refunds and angry customers to a person. A coding workflow plans, edits, reviews the
-diff, runs the tests, and holds the pull request for your approval; <a
-href="/guides/loop-the-agent-until-the-work-passes/">Loop the agent until the work passes</a>
-builds exactly that checker-and-rerun structure, and <a
-href="/guides/rent-the-model-own-the-method/">Capture the model's discipline</a> covers the
-planner-and-worker split behind it.
 
-Not every task earns this. Brainstorming ten names or summarizing a short email is fine in a
-plain chat. Map the work when three things hold: it has multiple steps, some steps could run at
-the same time, and the output needs checking before it matters.
 
-One vocabulary trap: "graph" names two different things in AI.
-
-- **A knowledge graph** is a map of how facts connect (this customer works at this company,
-  this issue relates to this feature), used so a system can answer questions that similarity
-  search misses. <a href="/guides/build-a-knowledge-base-your-team-can-ask/">Build a knowledge
-  base your team can ask</a> covers that side.
-- **A map of work**, this guide's kind, shows how jobs feed each other.
+Brainstorming ten names or summarizing a short email is fine in one chat.
 
 ## <span class="sec-no">03</span>Run it by hand first
 
-Isenberg's advice for a first attempt runs against the tool-first instinct: no framework, no
-automation.
+Try the workflow by hand before choosing a framework or automating it.
 
 <PullQuote
   quote="draw the graph before you automate the graph"
@@ -122,22 +76,9 @@ automation.
   timestamp="14:28"
 />
 
-On a blank whiteboard app, write the final outcome at the top, then the jobs (planner,
-researchers, checker, merge, your approval), then the arrows. Run it by hand: a separate chat
-per job, you carrying the notes between them. Slower than automation, and far easier to
-understand. If the hand-run version does not produce clearly better work than one chat,
-automating it would only produce the same mediocre work faster.
+Write the intended result on a whiteboard, then draw the jobs and their dependencies. Ask one chat for a recommendation. Run the same question through your map, with one chat per job. Pass each job’s notes to the chats that need them. Compare both recommendations for unsupported claims, outdated figures and overlooked competitors. Did the separate review catch anything the single chat missed?
 
-Once the map works a few times by hand, upgrade in two stages:
-
-- **Have each job write a file.** In a coding agent, the planner writes `plan.md`, the
-  researchers write `customer.md`, `competitors.md`, and `distribution.md`, the checker writes
-  `review.md`, the merge writes `recommendation.md`. The run leaves a paper trail you can
-  reread, compare across runs, and reuse next week.
-- **Then reach for orchestration tools.** Purpose-built workflow tools add saved progress,
-  branching, loops, and built-in approval stops, and automation platforms connect the workflow
-  to Slack, email, and your customer records. The tool comes after the workflow: automating a
-  workflow you do not understand yet produces a mess.
+Save each job’s output if you need to compare runs. Consider workflow software when you need to resume interrupted work, repeat a failed check or wait for approval.
 
 ## <span class="sec-no">04</span>Keep the map small
 
@@ -153,32 +94,11 @@ map that improves the work.
   timestamp="21:16"
 />
 
-A good small map does five things:
-
-- runs independent jobs at the same time instead of one after another,
-- keeps the workers and the checker separate,
-- puts your approval where a mistake is expensive,
-- stops when the answer is good enough,
-- and leaves its notes behind.
-
-Scale the approval stop to the stakes: a private memo needs a light look, while a customer
-email, a public post, deployed code, or a refund needs a strict one.
-
-The last item compounds. Every research run leaves better customer notes; every support run
-leaves better product feedback; the notes from this run make the next run smarter. Where to
-keep them so an agent can actually use them next time is the subject of <a
-href="/guides/give-your-agent-a-memory/">Give your agent a memory</a>.
+For a customer support reply, have the checker review the draft for accuracy and tone. Require a person to approve a refund before it goes out.
 
 <Exercise>
-1. Pick one task you already run with AI every week (idea research, customer-feedback analysis,
-   landing-page reviews) and write its final output in one sentence.
-2. List the jobs a great human team would do to produce that output, then draw arrows only
-   where one job needs another job's output. Jobs with no arrow between them can run at the
-   same time.
-3. Add a checker job that did not write the work, and put your own approval before the
-   expensive step.
-4. Run the map once by hand, one chat per job, carrying the notes between them. If the result
-   beats your usual one-chat answer, run it twice more before automating anything.
+1. Take a report you already have. List the steps needed to produce it and draw an arrow wherever one step needs another’s result.
+2. Mark which steps can run together. Give a separate agent the report and its sources. Ask it to flag unsupported claims and check one finding yourself.
 </Exercise>
 
 ## Further reading

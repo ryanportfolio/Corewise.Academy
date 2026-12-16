@@ -4,7 +4,7 @@ description: 'Turn a tested task into a reusable skill, choose where it runs, an
 track: agents
 level: practitioner
 number: 50
-minutes: 6
+minutes: 4
 tags: ['automation', 'skills', 'verification']
 objectives:
   - 'Test a complete workflow before putting it on a schedule.'
@@ -41,18 +41,13 @@ selfCheck:
   - q: 'A run is green, but its report says it read one email when you expected many. What should happen next?'
     a: 'Open the run record and check which account and time range it searched, and what it retrieved. A green status can mean the session ran without a system error while the requested work still failed. Fix the cause and rerun the check before trusting the brief.'
 status: published
-lastUpdated: 2026-09-07
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">
-An automation earns its place when the time it saves exceeds the time you spend fixing it.
-Keep the tested steps in one skill, run it when the result is useful, and require a report
-that shows what happened. Austin Marchese demonstrates the approach with a daily brief
-that reads messages and emails him a summary.
-</p>
+<p class="lede">Compare the time an automation saves with the time you spend fixing it. Start with one recurring task, like the daily email summary Austin Marchese demonstrates.</p>
 
 ## <span class="sec-no">01</span>Prove one complete run
 
@@ -61,24 +56,20 @@ reading the intended accounts, producing a summary, and delivering it to the int
 destination. Verify the delivered result yourself. Claude saying a tool exists does
 not establish that your account can use it.
 
-Keep the first test small. One missing connection can block the whole workflow;
-discover that before spending an afternoon on the wording. <a href="/guides/automate-the-bottleneck/">Automate
-the step that slows you down</a> covers choosing which recurring task deserves this work.
+<a href="/guides/automate-the-bottleneck/">Automate the step that slows you down</a> covers choosing the task.
 
 ## <span class="sec-no">02</span>Save the steps that worked
 
 A skill is a saved set of instructions. After a successful test, ask Claude to capture
 the working steps, required connections, output format, and known failure conditions.
-Have the scheduled task run that skill. Later edits then have one place to live.
+Have the scheduled task run that skill. After editing the skill, run the scheduled task again to confirm it uses the new instructions.
 
-Run the skill in a fresh session. Any requirement you have to explain again belongs
-in the saved instructions. <a href="/guides/turn-repeated-fixes-into-rules/">Turn repeated fixes into rules</a>
-covers saving those corrections for later runs.
+Run the skill in a fresh session. <a href="/guides/turn-repeated-fixes-into-rules/">Save any requirement you had to explain again</a> in the skill.
 
 The scheduled run must be able to find the skill. Local Claude Code tasks can read
 local skills. Cloud sessions use skills enabled for your Claude account or project
 skills committed to the repository they clone. Editing a personal file on your laptop
-does not update that remote copy. Check the location before relying on the next run.
+does not update that remote copy.
 [Anthropic's skills documentation](https://code.claude.com/docs/en/skills)
 explains which sources each session reads.
 
@@ -102,8 +93,7 @@ interactive chat cannot prove that an unattended run has everything it needs.
 
 ## <span class="sec-no">04</span>Improve one part at a time
 
-Once the saved task works, choose the change that would make its result more useful.
-Marchese separates the choices into four kinds:
+Once the task works, pick one of the four improvements Marchese describes:
 
 | Change | Example for a daily brief |
 | --- | --- |
@@ -112,10 +102,7 @@ Marchese separates the choices into four kinds:
 | Change the format | Use an HTML file when the brief needs a table you can scan. |
 | Add checks | Stop when a required connection is missing. |
 
-Test the change, then update the skill. When several automations repeat the same
-delivery step, move that step into a shared skill they all reference. Fixing the shared
-step applies the correction to every automation that uses it. Retest those automations
-after changing the shared step.
+Test the change before saving it. If several automations use the same delivery step, put it in a shared skill. Retest every automation that uses the skill after you change it.
 
 ## <span class="sec-no">05</span>Define when to stop
 
@@ -124,12 +111,9 @@ stop and report which source failed. An empty inbox and an inbox you could not r
 must produce different reports.
 
 Give retry loops a limit and a check they must pass. <a href="/guides/loop-the-agent-until-the-work-passes/">Loop
-the agent until the work passes</a> explains the verification step. A useful extension
-is to stop before repeating a delivery whose outcome is uncertain: a timeout may
-arrive after the service has already sent the message.
+the agent until the work passes</a> explains the verification step. If a delivery times out, check whether it already went through before trying again.
 
-This original prompt applies those rules to a brief. Choose the retry limit for your
-task; the number below is an example.
+Set a retry limit for your task. This brief uses two retries as an example.
 
 ```text
 Before building the brief, check access to every required source. If access fails, stop and name the source, the failed step, and the action needed from me. Do not report inaccessible data as empty.
@@ -153,17 +137,14 @@ messages, and calendar events, so unexpectedly small results are easier to notic
   timestamp="6:18"
 />
 
-Counts help you spot omissions; inspect the underlying run when they look wrong.
+If a count looks wrong, open the run record. Check which account and time range Claude searched and what it retrieved.
 [Anthropic documents](https://code.claude.com/docs/en/routines#view-and-interact-with-runs)
 that a green routine status can mean the session ran without a system error even
-though the task failed. Check the result and the run record before trusting it.
+though the task failed.
 
-Review whether you still use the output. Pause automations whose reports go unread
-or whose maintenance costs more time than they save.
+Pause automations you no longer use or that cost more time to maintain than they save.
 
 <Exercise>
-1. Choose one recurring task and name the result that would make it worth running.
-2. Complete one small test, then save the working steps as a skill and run it in a fresh session.
-3. Test one failure, such as an unavailable source. Confirm the run stops and reports the cause.
-4. Choose where and when the task should run. Use Run now, then inspect the result and the source counts before enabling the schedule.
+1. Save the steps for one recurring task as a skill. Run it on sample data in a fresh session and check the result.
+2. Try again with a required source missing. Check that the skill stops and tells you why before you schedule it.
 </Exercise>

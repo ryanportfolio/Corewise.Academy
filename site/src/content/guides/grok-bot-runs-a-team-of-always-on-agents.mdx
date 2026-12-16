@@ -1,14 +1,14 @@
 ---
 title: Grok Bot runs a team of always-on agents
-description: 'Grok Bot, the new beta app from SpaceXAI and Cursor, gives you a team of AI agents that keep working with your laptop shut, each on its own cloud computer. How work gets routed between them, how recorded skills and triggered routines run themselves, and which work should stay at your desk.'
+description: 'In Nate Herk’s launch-day test, Grok Bot agents used cloud computers, reused recorded skills, and ran routines on schedules or events. Try one recurring task you need away from your desk.'
 track: agents
 level: broad
 number: 42
-minutes: 6
+minutes: 4
 tags: ['automation', 'delegation', 'teams']
 objectives:
   - 'Describe what Grok Bot is: a team of AI agents, each on its own cloud computer, that keep working while your devices are off and stay synced to your phone.'
-  - 'Explain how an agent''s one-line description routes work between specialized agents, and why one job per agent beats one agent with ten jobs.'
+  - 'Explain how an agent''s one-line description helps other agents find the specialist for a request.'
   - 'Build a routine that runs on a schedule or fires on an event (a Slack message, a GitHub event) without your computer on.'
   - 'Decide which of your work belongs in an always-on agent app and which stays in your desk tools.'
 prerequisites: []
@@ -19,13 +19,13 @@ sources:
     timestamps: ['0:36', '1:48', '2:41', '2:48', '4:26', '6:50', '7:08', '8:27', '9:16', '11:14', '12:04', '13:23', '14:36', '15:18', '19:07']
 selfCheck:
   - q: 'An agent''s settings ask for a one-line description. What does that line do besides label the agent?'
-    a: 'It routes work. When any agent gets a task outside its own job, it reads the other agents'' descriptions, finds the one whose line matches, and messages it. A vague description means work lands on the wrong agent or on none; a specific one ("this agent manages my Slack media and sponsorship messages") means the right specialist gets pinged without you doing the handoff.'
+    a: 'Other agents can use the description to decide whom to ask. In the walkthrough, a description mentioning Slack media and sponsorships helped the assistant find the agent to ask about a video.'
   - q: 'Your laptop is shut overnight and your phone is off. Does a routine set for 7 a.m. still run?'
-    a: 'Yes. Each agent works from its own computer in the cloud, so routines run on schedule whether or not any of your devices are on. When you open the app on your phone later, the finished run and its output are waiting in the chat.'
+    a: 'Yes. In the walkthrough, routines ran on cloud computers, independently of your phone or laptop.'
   - q: 'You spend your desk hours writing software. Does Grok Bot replace your coding tool?'
-    a: 'No. It runs Grok models only, with no option to swap in another model, and the walkthrough''s verdict is to keep focused desk work in a coding tool like Claude Code or Codex. Grok Bot''s fit is the time away from your desk: status checks, team messages, reviews, and reminders from your phone.'
+    a: 'Herk keeps Claude Code or Codex for writing software. From his phone, he uses Grok Bot for project status, team messages, and reminders. At launch he could use only Grok models in Grok Bot.'
 status: published
-lastUpdated: 2026-08-11
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
@@ -34,42 +34,28 @@ import Chalk from '../../components/Chalk.astro';
 
 <Chalk>give each agent one job and let the descriptions route the rest</Chalk>
 
-<p class="lede">
-Grok Bot went into beta today, and its bet is a team of AI agents that is always running. Each
-one works from its own computer in the cloud, so the team keeps going with your laptop
-shut, and your phone shows the same chats live. This guide is a day-one snapshot, drawn
-from Nate Herk's walkthrough of building his team on camera, and it ends with the question
-he asks himself: what is this actually for?
-</p>
+<p class="lede">Try Grok Bot on one recurring task that comes up while you’re away. In Nate Herk’s beta walkthrough, the agent runs on a cloud computer even when his laptop is closed.</p>
 
-## <span class="sec-no">01</span>A team, each with a computer
+## <span class="sec-no">01</span>Each agent has a cloud computer
 
 Grok Bot is a beta app from SpaceXAI, the company behind the Grok models, and Cursor, the
 AI coding company. It runs on Mac, Windows, Linux, and iPhone, with everything synced
-between them, and access currently requires a top-tier subscription (SuperGrok Heavy,
+between them, and access in Herk’s launch-day test required a top-tier subscription (SuperGrok Heavy,
 Cursor Ultra, or Cursor Teams Premium).
 
-The app looks like a messaging app: a sidebar of agents, each with a name, a title, and a
-description, and you talk to each in its own chat. The difference from a chatbot is what
-sits behind each chat. Every agent has its own cloud computer with:
+Each agent has its own chat and its own cloud computer with:
 
-- **A browser** where logins persist. Sign an agent into a site once and it stays signed
-  in, which is how Herk's assistant agent works inside his customer community, signed in
-  as him.
+- **A browser** that remembers logins. Herk signs his assistant into his customer community once, and it continues to use his account.
 - **A file manager and a terminal**, so an agent can hold files and run programs of its own.
 - **A "teach a task" recorder**, covered in section 03.
 
-Because the computers live in the cloud, nothing depends on your hardware being awake.
 Herk drives one agent's browser from his phone, watching the same screen the agent uses.
-The trade-off to know before you invest an evening: the agents run Grok models only. There
-is no setting to swap in a model you might prefer, so if Grok's answers do not suit you,
-the app will not suit you either.
+In the launch-day test, the app ran only Grok models.
 
 ## <span class="sec-no">02</span>Descriptions route the work
 
-Each agent carries a one-line description of its job, and that line does real work: it is
-how agents find each other. Give an agent a task outside its own job and it reads the other
-agents' descriptions, picks the one whose line matches, and messages it directly.
+Describe one job per agent. When an agent gets work outside its job, it reads the other
+agents' descriptions and messages the one that matches.
 
 <PullQuote
   quote="if you try to make one mega agent do a ton of different things, it's just going to get confused"
@@ -79,11 +65,9 @@ agents' descriptions, picks the one whose line matches, and messages it directly
   timestamp="8:27"
 />
 
-The app's examples push the same shape, one narrow job per agent (sales outbound, talent
-scout, expense manager), because a specialist with a precise description is findable and
-a generalist is not. In the walkthrough, Herk asks his executive-assistant agent about a
-YouTube video's status; it sees that another agent's description says Slack media and
-sponsorships, messages that agent, and relays the answer back. The agent-to-agent chat is visible to you, read-only, and each agent also
+Herk asks his assistant for a video's status. The assistant finds the agent whose description mentions Slack media and sponsorships, asks it, and relays the answer.
+
+The agent-to-agent chat is visible to you, read-only, and each agent also
 tells you when another one came asking. <a
 href="/guides/one-chat-can-run-all-your-other-chats/">One chat can run all your other
 chats</a> shows the same pattern in Codex, where one workspace delegates into your other
@@ -91,15 +75,14 @@ chats instead of a team of peers messaging each other.
 
 ## <span class="sec-no">03</span>Skills, routines, triggers
 
-Three building blocks turn the team from chat partners into automation that runs without you:
-
-- **Skills are recorded, then self-corrected.** Press "teach a task", do the task once in
+- **Agents can revise recorded skills.** Press "teach a task", do the task once in
   the agent's browser, and Grok Bot saves it as a skill any agent can reuse (type / in a
   chat to run one). After a run, the agent reviews how it went and edits the skill itself:
-  Herk's skill for liking posts in his customer community noticed it could not tell liked
-  posts from unliked ones and added a step to open each post first. <a
+  when Herk’s agent could not tell liked posts from unliked ones, it revised the procedure to open each post first. <a
   href="/guides/expertise-you-can-install/">Expertise you can install</a> covers the same
   idea when you write the skill by hand instead of recording it.
+
+Before connecting accounts, check which actions your version lets you put behind approval. Require approval for actions that send or change data wherever the setting is available. Email and Slack messages can contain instructions meant to steer an agent; see [Defend your agent from prompt injection](/guides/defend-your-agent-from-prompt-injection/). Connect only the services the team needs.
 
 - **Routines run on a schedule, in the cloud.** Herk asks a new agent to plan his mornings;
   it connects Gmail and Google Calendar, writes its own instructions, and schedules itself
@@ -130,10 +113,7 @@ history, and the description.
 
 ## <span class="sec-no">04</span>Where this fits in your day
 
-Herk splits the work by where he is. At his desk, doing focused building work, he stays
-in Claude Code and Codex. Away from the desk, Grok Bot takes over: checking in on work,
-messaging the team, reviewing things, setting reminders, all from a phone that stays
-synced. The always-on team is for the hours you are not at a computer.
+Herk writes software in Claude Code or Codex. From his phone, he uses Grok Bot to check project status, message teammates, and set reminders.
 
 <PullQuote
   quote="Really think about what is constraining your business"
@@ -145,31 +125,17 @@ synced. The always-on team is for the hours you are not at a computer.
 
 That is his warning against building agents for the fun of it: start from a problem you
 actually have, and skip the tool if you cannot name one. <a
-href="/guides/automate-the-bottleneck/">Automate the step that slows you down</a> is the
-full version of that discipline.
+href="/guides/automate-the-bottleneck/">Automate the step that slows you down</a> has an exercise for finding that problem.
 
-Two cautions before you hand the team your logins. A team signed into your Gmail and Slack
-reads text written by strangers, and <a
-href="/guides/defend-your-agent-from-prompt-injection/">Defend your agent from prompt
-injection</a> explains why that text can steer an agent. Grok Bot's settings can require
-your approval before certain actions; turn that on before the team touches anything that
-matters. And this is day-one beta software seen through one creator's first session, so
-any behavior here, from the self-editing skills to the trigger list, may have changed by
-the time you read this. For a different take on agents as teammates, chat-first and
+This is a launch-day snapshot. Check current access, models, and triggers before setting up a run. For a different take on agents as teammates, chat-first and
 open-source, see <a
 href="/guides/buzz-puts-ai-agents-in-your-team-chat/">Buzz puts AI agents in your team
 chat</a>.
 
 <Exercise>
-1. List the requests you make of coworkers or tools when you are away from your desk
-   (status checks, quick replies, reminders). That list, whatever app you use, is what an
-   always-on agent team is for; if it is empty, skip the tool.
-2. If you try Grok Bot: build one agent with one job. Give it a description another agent
-   could route by ("this agent does X for Y"), connect only the plugins that job needs,
-   and set one scheduled routine. Read its first run the next morning and tell it one
-   thing to change.
-3. Before adding a second agent, write down the problem it solves in one sentence. No
-   sentence, no agent.
+1. Name one request you make away from your desk. If you can't name one, skip the setup.
+2. Schedule the request you named. Connect only the accounts it needs. Check the first run against its sources. If you chose a morning summary, check your calendar and inbox for any missed meeting or message that needed action.
+3. Add a second agent only when you can name the separate job it would do.
 </Exercise>
 
 ## Further reading

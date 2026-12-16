@@ -1,10 +1,10 @@
 ---
 title: Let Claude Code run without you watching
-description: 'Five jobs you used to do by hand in every Claude Code session, what does each one now, and the settings that keep an unattended session safe and checked.'
+description: 'Five jobs Claude Code can take over, which actions to block, and how to check the work it finishes.'
 track: agents
 level: practitioner
 number: 70
-minutes: 10
+minutes: 16
 tags: ['claude code', 'agent safety', 'verification']
 objectives:
   - Remove the CLAUDE.md lines Claude can work out by reading your files.
@@ -64,17 +64,17 @@ selfCheck:
   - q: Auto mode blocked 89% of the dangerous commands in Anthropic's test. Why add deny rules as well?
     a: About one dangerous command in ten still got through. Claude Code checks a deny rule before auto mode sees the action and applies it in every permission mode, so a deny rule is the right tool for anything you cannot undo.
   - q: A deny rule stops Claude reading your .env file. Claude runs your tests, and a package the tests load opens the file anyway. What did the rule miss, and what closes the gap?
-    a: The rule checked the command Claude ran, which was only the test command. It cannot see which files a program opens once it is running. With the sandbox on, the operating system applies the rule to every program the command starts. A cloud session also closes the gap, because the file was never copied to that machine.
+    a: The rule checked the command Claude ran, which was only the test command. It cannot see which files a program opens once it is running. With the sandbox on, the operating system applies the rule to every program the command starts. A cloud session keeps local secrets out of reach only if they are absent from the copy you send to the cloud.
   - q: Your hook runs the tests when Claude marks a task complete. The tests fail, and the task is marked complete anyway. What is the likely cause?
     a: The script exited with code 1, the usual failure code. Claude Code treats 1 as a warning and carries on. Make the script exit with code 2, which keeps the task open and sends Claude back to fix it.
 status: published
-lastUpdated: 2026-11-18
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">A Claude Code session used to need you at every step. You corrected Claude as it worked and approved every command it ran. Five jobs like these now belong to the model and the software around it, and each needs a small piece of setup before you can stop watching.</p>
+<p class="lede">Before you leave Claude Code running on its own, block actions you cannot undo and give it checks that pass or fail. Keep the instruction file short and let auto mode handle routine approvals.</p>
 
 The five jobs come from [Rethinking Claude Code Best Practices](https://www.youtube.com/watch?v=vlfCjWuv4es), a talk by Lydia Hallie, who works on Claude Code at Anthropic. A session is one conversation with Claude Code. Hallie says her team has gone from watching one or two sessions to [managing dozens](https://www.youtube.com/watch?v=vlfCjWuv4es&t=80s) that run for hours.
 
@@ -90,15 +90,7 @@ In [Anthropic Just Released the New Rules of Claude Code](https://www.youtube.co
 
 ## <span class="sec-no">01</span>Cut what Claude can read itself
 
-`CLAUDE.md` is the instruction file Claude Code reads at the start of every session. Older models stopped early and needed reminders, so people filled the file with corrections and warnings in capital letters. Hallie says those lines now [make the results worse](https://www.youtube.com/watch?v=vlfCjWuv4es&t=198s): the model goes off track and takes more steps to finish.
-
-Anthropic's [best practices page](https://code.claude.com/docs/en/best-practices) gives the reason. Current models follow a plainly worded line, and added emphasis makes Claude apply the rule too widely.
-
-Keep only what Claude cannot learn by reading your files. [Herk's test](https://www.youtube.com/watch?v=8Pg6G5h05hk&t=62s) for each line is one question: could Claude work this out from the files in the folder? If it could, cut the line.
-
-**A line to keep.** Hallie's example is [a service that still depends on an old system](https://www.youtube.com/watch?v=vlfCjWuv4es&t=221s) that no file mentions.
-
-**A line to cut.** One that says which programming tools the project uses. Claude can read that for itself.
+Cut facts Claude can read from the project files. Apply [Herk's test](https://www.youtube.com/watch?v=8Pg6G5h05hk&t=62s) to every line of `CLAUDE.md`, the instruction file Claude Code reads at startup.
 
 Anthropic's documentation lists four kinds of line that are worth keeping:
 
@@ -107,13 +99,19 @@ Anthropic's documentation lists four kinds of line that are worth keeping:
 - Decisions that are written nowhere in the project, such as how a release goes out.
 - Anything you have had to correct twice.
 
+Cut reminders and warnings in capital letters added for older models that stopped early. Hallie says they now [make the results worse](https://www.youtube.com/watch?v=vlfCjWuv4es&t=198s). Anthropic's [best practices page](https://code.claude.com/docs/en/best-practices) explains why: current models follow plainly worded instructions, and extra emphasis can make a rule apply too widely.
+
+**A line to keep.** Hallie's example is [a service that still depends on an old system](https://www.youtube.com/watch?v=vlfCjWuv4es&t=221s) that no file mentions.
+
+**A line to cut.** One that says which programming tools the project uses. Claude can read that for itself.
+
 Claude can do the audit. Run [`/doctor prompt-audit`](https://code.claude.com/docs/en/memory#audit-your-instruction-files) in a session. It [checks your instruction files and your skills](https://www.youtube.com/watch?v=vlfCjWuv4es&t=236s). A skill is a set of saved instructions for one task. The audit reports instructions written for older models, references to files that no longer exist, and instructions that contradict each other. Each finding comes with a proposed edit, and nothing changes until you ask Claude to apply one. The command needs Claude Code version 2.1.283 or later.
 
-[Stop shouting at the model](/guides/stop-shouting-at-the-model/) covers rewriting emphatic instructions. [Trim the instructions your model outgrew](/guides/trim-the-instructions-your-model-outgrew/) covers testing a shorter file against work you already trust.
+[Update Claude prompts and API settings](/guides/stop-shouting-at-the-model/) covers rewriting emphatic instructions. [Trim the instructions your model outgrew](/guides/trim-the-instructions-your-model-outgrew/) covers testing a shorter file against work you already trust.
 
 ## <span class="sec-no">02</span>Let auto mode approve commands
 
-Every command Claude wanted to run used to wait for your click. Auto mode is a permission mode, a setting that decides when Claude has to ask you first. It replaces the click with a second model, called a classifier, that reviews commands and most other actions before they run. Ordinary reads and edits of files in your folder skip the review. The classifier [lets routine commands through](https://www.youtube.com/watch?v=vlfCjWuv4es&t=247s), such as running tests or installing packages, and blocks the ones it judges unsafe.
+Use auto mode for routine commands you would otherwise approve one by one. A second model, called a classifier, reviews commands and most other actions before they run. Ordinary reads and edits of files in your folder skip the review. The classifier [lets routine commands through](https://www.youtube.com/watch?v=vlfCjWuv4es&t=247s), such as running tests or installing packages, and blocks the ones it judges unsafe.
 
 On Claude Code version 2.1.283 or later, new terminal and VS Code sessions [start in auto mode](https://code.claude.com/docs/en/permission-modes) on every plan. In the terminal, the status bar reads `auto mode on`, and Shift+Tab switches modes.
 
@@ -155,7 +153,7 @@ Hallie's test for what needs a rule:
   timestamp="6:40"
 />
 
-Wrong code can be reverted, so it needs no rule. Unsaved work that Claude throws away cannot be recovered. A secret key, the password a program uses to reach a paid service, stays in the record of the conversation once Claude has read it. Those two need rules. [Herk applies the test to office work](https://www.youtube.com/watch?v=8Pg6G5h05hk&t=234s): a rewritten draft can be undone, and a sent email or a deleted file cannot.
+If you can restore the previous version, a bad edit is reversible. Block actions that could destroy the only copy of your work or expose a secret. [Herk applies the test to office work](https://www.youtube.com/watch?v=8Pg6G5h05hk&t=234s): a draft with version history can be restored, but you cannot count on recalling a sent email.
 
 Programmers usually keep secret keys in a file named `.env`. The rule that protects it goes in `.claude/settings.json` inside the project:
 
@@ -171,9 +169,9 @@ Claude reads files in two ways: with its built-in file tools, and with shell com
 
 `./.env` means the `.env` file in the folder where the session starts, so start each session in the project's main folder.
 
-Commit the settings file, which saves it to the project's shared history, and the rule applies to everyone who works on the project and to cloud sessions you start yourself.
+Commit the settings file, which saves it to the project's shared history, to share the rule with teammates and ordinary cloud sessions. Cloud threads in Projects ignore this file. Run those threads locally if they need your rules or hooks.
 
-**An instruction in `CLAUDE.md` is weaker.** Claude reads that file as context and can decide that a line does not apply. [Assume your agent uses every tool it has](/guides/assume-your-agent-uses-every-tool-it-has/) covers the difference between an instruction and a restriction.
+**An instruction in `CLAUDE.md` is weaker.** Claude reads that file as context and can decide that a line does not apply. [Limit what an agent’s tools can do](/guides/assume-your-agent-uses-every-tool-it-has/) covers the difference between an instruction and a restriction.
 
 **An `ask` rule waits for you.** For an action that needs your approval each time, write an [`ask` rule](https://code.claude.com/docs/en/auto-mode-config#add-a-human-checkpoint) in `.claude/settings.json`, inside the same `permissions` block as the deny list. Claude Code then prompts you even in auto mode. This rule matches shell commands that begin with `git push`, the command that uploads your changes:
 
@@ -206,7 +204,7 @@ The sandbox leaves four gaps:
 - It covers shell commands only. Claude's file tools, your connections to outside services, and your hooks run outside it.
 - A command the sandbox blocks can ask to run again outside it, and in auto mode the classifier decides whether it may. Strict sandbox mode, in the Overrides tab of `/sandbox`, turns that retry off.
 
-**A cloud session.** Claude Code runs on a computer Anthropic hosts, with a fresh copy of your project, and [keeps working after you close your laptop](https://www.youtube.com/watch?v=vlfCjWuv4es&t=563s). Your `.env` file and SSH keys are not there because they were never in the project's shared history.
+**A cloud session.** Claude Code runs on a computer Anthropic hosts, with a fresh copy of your project, and [keeps working after you close your laptop](https://www.youtube.com/watch?v=vlfCjWuv4es&t=563s). A cloud session keeps local secrets out of reach only if they are absent from the project copy you send to the cloud.
 
 Start a cloud session in the browser at [claude.ai/code](https://claude.ai/code), in the Code tab of the Claude app, or from the terminal with `claude --cloud`. A cloud session [copies the project from GitHub](https://code.claude.com/docs/en/claude-code-on-the-web), so install the Claude GitHub App on the repository first. Without the app, `claude --cloud` uploads the copy on your computer instead, including changes you have not committed yet to files already in the project's shared history. Check those files for secrets before you start.
 
@@ -228,7 +226,7 @@ An uploaded change or a message sent through a connected service stays sent. Hal
 
 ## <span class="sec-no">05</span>Give Claude a pass or fail check
 
-When you approved every change, you had seen all the work. After a session runs for hours on its own, you will not read every file.
+Before a long run, give Claude a check that can distinguish finished work from a partial fix. You should not need to read every changed file to tell the difference.
 
 Hallie's example is [moving a login system to a new service](https://www.youtube.com/watch?v=vlfCjWuv4es&t=672s). The same prompt can end three ways:
 
@@ -238,9 +236,9 @@ Hallie's example is [moving a login system to a new service](https://www.youtube
 
 Each ending looks reasonable in a summary.
 
-Give Claude checks to run along the way. A check is [anything that comes back pass or fail](https://www.youtube.com/watch?v=vlfCjWuv4es&t=703s): a test, a screenshot, or a build (the step that turns the code into a program that runs). If one check is that existing users stay signed in, the run that logs everyone out fails that check and has to find another way. For a research report, [Herk's checks](https://www.youtube.com/watch?v=8Pg6G5h05hk&t=358s) are that every claim has a source link and every number matches the spreadsheet.
+Give Claude checks to run along the way. A check is [anything that comes back pass or fail](https://www.youtube.com/watch?v=vlfCjWuv4es&t=703s): a test or a build (the step that turns the code into a program that runs). If the check finds that existing users were logged out, Claude has to revise the migration. For a research report, [Herk's checks](https://www.youtube.com/watch?v=8Pg6G5h05hk&t=358s) are that every claim has a source link and every number matches the spreadsheet.
 
-A check can live in three places. Each is stricter than the one before.
+Who decides whether Claude can stop depends on where you put the check.
 
 **In the prompt.** [Say what done looks like](https://www.youtube.com/watch?v=vlfCjWuv4es&t=726s), ask Claude to split the work into tasks that each have a test, and ask it to show the command it ran and the output. You were not there, so the output is your evidence. Claude still decides when it is done.
 
@@ -254,7 +252,7 @@ A check can live in three places. Each is stricter than the one before.
 | When Claude marks a task complete | `TaskCompleted` | The tests for the code it changed |
 | When Claude tries to finish | `Stop` | The whole test suite |
 
-A failed check sends Claude back only if the script reports the failure with the right number. Every script ends by reporting a number called an exit code. Most test tools [exit with 1](https://www.youtube.com/watch?v=vlfCjWuv4es&t=780s) when a test fails. Claude Code treats 1 as a warning and carries on, so the task is marked complete anyway. Exit code 2 is the one that blocks.
+A failed check sends Claude back only if the script reports the failure with the right number. Every script ends by reporting a number called an exit code. Most test tools [exit with 1](https://www.youtube.com/watch?v=vlfCjWuv4es&t=780s) when a test fails. Claude Code treats 1 as a warning and carries on, so the task is marked complete anyway. For `TaskCompleted` and `Stop`, exit code 2 blocks completion.
 
 This `Stop` hook from Anthropic's [documentation](https://code.claude.com/docs/en/best-practices#enforce-the-check-with-a-stop-hook) goes in `.claude/settings.json`. Its command, `pnpm tsc --noEmit`, checks a TypeScript project for type errors. Swap in the command that runs your own check:
 
@@ -272,7 +270,7 @@ This `Stop` hook from Anthropic's [documentation](https://code.claude.com/docs/e
 }
 ```
 
-`|| exit 2` turns any failure into exit code 2. `1>&2` sends the error text to the place Claude Code reads the reason from, so Claude knows what to fix. The command is written for the Bash shell. On Windows it needs Git for Windows installed. Without it the hook runs in PowerShell and can fail.
+`|| exit 2` turns any failure into exit code 2. `1>&2` redirects standard output to standard error, where Claude Code looks for the reason the check failed. The command is written for the Bash shell. On Windows it needs Git for Windows installed. Without it the hook runs in PowerShell and can fail.
 
 Exit code 2 [acts differently on each event](https://code.claude.com/docs/en/hooks#exit-code-2-behavior-per-event). On `Stop` and `TaskCompleted` it keeps Claude working. On `PostToolUse` the edit has already happened, so Claude only receives the error text. If a `Stop` hook blocks eight times in a row and Claude takes no action in between, Claude Code lets Claude stop anyway.
 
@@ -292,7 +290,7 @@ Anthropic offers a review of this kind as [Code Review](https://code.claude.com/
 
 ## <span class="sec-no">06</span>Let one session start the rest
 
-The last job is starting each session and reading what comes back. Hallie expects that job to move too: you talk to [one coordinating session](https://www.youtube.com/watch?v=vlfCjWuv4es&t=910s), and it starts the others.
+When several tasks can run separately, have [one coordinating session](https://www.youtube.com/watch?v=vlfCjWuv4es&t=910s) start the others and track what comes back.
 
 Claude Code offers this as [Projects](https://code.claude.com/docs/en/claude-projects). A Project is one continuing conversation in which Claude acts as coordinator. You tell it what needs doing. It starts a thread for each task, usually a cloud session, keeps track of what each thread reports, and [sends back work that is unfinished](https://www.youtube.com/watch?v=vlfCjWuv4es&t=961s). The tasks can be office work: [Herk's examples](https://www.youtube.com/watch?v=8Pg6G5h05hk&t=495s) are a client report and a research brief.
 
@@ -314,12 +312,9 @@ Projects are a public beta on Pro, Max, and Ultra plans, released to accounts gr
 
 ## <span class="sec-no">07</span>Try it on one large task
 
-Hallie's [closing advice](https://www.youtube.com/watch?v=vlfCjWuv4es&t=1020s) is to pick one task much larger than you would normally give Claude and run it in the cloud. Each point where the session stops and waits for you is the next job to hand over.
+Hallie's [closing advice](https://www.youtube.com/watch?v=vlfCjWuv4es&t=1020s) is to pick one task much larger than you would normally give Claude and run it in the cloud. When Claude stops, decide whether the action still needs your approval.
 
 <Exercise>
-1. Open a session in your project folder, run `/doctor prompt-audit`, and apply the edits you agree with.
-2. Write down three actions you could not undo. For each file Claude must never read, add a `Read` deny rule to `.claude/settings.json`. For each command that should wait for you, add an `ask` rule.
-3. Pick a task larger than you would normally give Claude. Write what done looks like as checks that pass or fail.
-4. Start the task, in a cloud session if your plan has them, and ask Claude to show the command and the output for each check.
-5. List every point where the session stopped for you. For each, add a trusted place to auto mode, a deny or `ask` rule, or a check.
+1. Run `/doctor prompt-audit` in a sample project. Pick one suggested edit and decide whether it keeps your approval rules intact.
+2. Test that change on one local task. Check the result and confirm Claude still asks before taking any action that needs approval.
 </Exercise>

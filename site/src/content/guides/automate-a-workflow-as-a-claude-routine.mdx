@@ -1,15 +1,15 @@
 ---
 title: Automate a workflow as a Claude routine
-description: 'A routine is a saved instruction Claude runs on its own, on a schedule or an incoming signal. What it replaces, and why an unattended run has to be written tighter than one you watch.'
+description: "Set a schedule or trigger for a Claude routine. Check what it can access and how you’ll know whether it worked."
 track: agents
 level: practitioner
 number: 26
-minutes: 10
+minutes: 2
 tags: ['automation']
 objectives:
   - Describe a Claude routine as a saved instruction that runs unattended on a schedule, an incoming web request, or an API call, and say where it runs.
-  - Map an automation onto the event, logic, output shape and identify which part a routine replaces.
-  - Rewrite an interactive prompt into routine instructions that hold up unattended, with a stated done condition, fuller context, and a smaller room for error.
+  - Identify what starts the run, what it does, where it gets access, and where it delivers the result.
+  - Rewrite an interactive prompt into routine instructions that hold up unattended, with the necessary context, steps, and a completion check.
   - Decide when to build a task as a routine instead of wiring it in a no-code tool, weighing running cost against build time.
 prerequisites:
   - slug: automate-the-bottleneck
@@ -21,13 +21,13 @@ sources:
     timestamps: ['0:05', '6:14', '7:50', '10:29', '15:01']
 selfCheck:
   - q: A routine runs the same kind of instruction you might type into a live Claude session. What is the main difference, and why does it change how you write the instruction?
-    a: It runs unattended, on Anthropic's servers, started by a schedule or a signal instead of by you sitting there. In a live session you watch the work and correct course partway through. A routine gets no correction, so the instruction has to carry everything up front, meaning the full context, the exact steps, and a clear sign of when the job is done. You write it to fail as rarely as you can, because no one is there to catch a wrong turn.
+    a: 'A routine runs unattended. Give it the context, steps, and completion check you would otherwise supply during the run.'
   - q: 'In the event, logic, output shape, which part does a routine change, and to what?'
-    a: The middle part, the logic. Older no-code tools had you build that middle by hand as a chain of drag-and-drop steps, with logins and field-matching to set up for each one. A routine replaces the hand-built chain with plain-language instructions. The event that starts it (a schedule, a web request, an API call) and the result it produces (a Slack message, a customer-record entry) stay the same.
+    a: 'The routine replaces hand-wired steps with instructions. You still need to configure the trigger, grant access to the accounts it needs, and set the destination for the result.'
   - q: The video warns against moving every existing no-code workflow into a routine. Why?
-    a: Running work through a model costs more per step than running it as plain computation in a tool built for that job, so moving a heavy flow that already works can raise the bill for no gain. The case for a routine is build time. A flow that would take hours to wire together by hand, you can stand up in a single pass by describing it. Reach for it on new work, not as a blanket move of everything you already run.
+    a: 'Saraev reports that describing his proposal routine took a couple of minutes, compared with two to three hours to wire it by hand. For a high-volume workflow that already runs reliably, model calls can raise ongoing costs without improving the result.'
 status: published
-lastUpdated: 2026-07-19
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
@@ -39,36 +39,17 @@ import RoutineFlow from '../../components/RoutineFlow.astro';
 
 <RoutineFlow />
 
-<p class="lede">
-A routine is a saved instruction that Claude runs on its own. You write out a task once, pick what
-sets it off (a time of day, an incoming web request, a direct call from your own code), and from
-then on it runs without you. The work happens on Anthropic's servers rather than your machine, so
-it fires whether or not your laptop is open. The clearest way to picture one: the same prompt you
-would type into a live session, except it runs on a timer and reports back when it is finished.
-</p>
+<p class="lede">Use a Claude routine for a task that can run unattended. Save the instructions, choose what starts the run and say where Claude should send the result.</p>
 
 ## <span class="sec-no">01</span>A saved prompt that runs itself
 
-The example in the source video is a morning inbox routine. It reads the unread mail, checks each
-sender against earlier threads for context, drafts replies in the owner's voice, and sends a Slack
-message with the summary and the drafts. It runs at 5:10 a.m., before he wakes up. He never starts
-it by hand.
+Nick Saraev's inbox routine runs at 5:10 a.m. It reads unread mail, checks earlier threads for context, drafts replies in his voice, and posts the summary and drafts in Slack.
 
-Three things can set a routine off: a schedule, a web request that another service sends when
-something happens (a webhook), or a direct call from code you control. The last one matters more
-than it sounds, because it lets one routine hand work to the next: a finished sales call sends a
-transcript, which starts a routine that drafts the follow-up email. That is how small automations
-chain into a larger one.
+Start a routine on a schedule, with a webhook (a request from another service), or with a direct call from your code. A sales-call transcript, for example, can trigger a routine to draft the follow-up.
 
-## <span class="sec-no">02</span>The same shape, minus the wiring
+## <span class="sec-no">02</span>Replace hand-wired steps with instructions
 
-Every automation has the same three parts: an event that starts it, some logic in the middle, and
-an output it hands to another service. A schedule fires at 5 a.m., a chain of steps runs, and the
-result lands in Slack or a customer-record system.
-
-The older no-code builders, tools like n8n and make.com where you assemble a workflow by dragging
-boxes onto a canvas, put all the work in that middle part. You wire the boxes together, set up a
-login for each service, and match every field by hand. That middle is where the hours went.
+In no-code builders such as n8n and make.com, you wire each step, connect accounts, and match fields yourself.
 
 <PullQuote
   quote="Might make more sense just to one-shot it as a routine."
@@ -78,18 +59,9 @@ login for each service, and match every field by hand. That middle is where the 
   timestamp="15:01"
 />
 
-A routine keeps the same event and the same output and replaces the hand-wired middle with
-plain-language instructions. You describe the steps instead of building them. The proposal
-generator that took the video's author two to three hours to wire together is now a paragraph of
-instructions he can stand up in a couple of minutes. This is the same trigger-worker-output shape
-from <a href="/guides/automate-the-bottleneck/">Automate the step that slows you down</a>, with the
-worker written rather than assembled.
+A routine replaces those hand-wired steps with plain-language instructions. Saraev says his proposal generator took two to three hours to wire and a couple of minutes to set up as a routine. The trigger and delivery destination still need to be set. Claude also needs permission to use each account. See <a href="/guides/automate-the-bottleneck/">Automate the step that slows you down</a>.
 
 ## <span class="sec-no">03</span>Write it to run unattended
-
-An unattended run is the whole point, and it is also the catch. In a live session you read along
-and steer when the model drifts. A routine gives you no such chance, so the instruction has to be
-right the first time and every time.
 
 <PullQuote
   quote="The routine occurs entirely hands-off, meaning that it basically needs to work almost perfectly every time."
@@ -99,39 +71,24 @@ right the first time and every time.
   timestamp="10:29"
 />
 
-So write a routine tighter than a prompt you plan to babysit. A few habits do most of the work:
+Include these details before you schedule it:
 
-- Spell out more context, not less. The model cannot ask you a follow-up mid-run, so everything it
-  needs has to be on the page.
-- State a clear sign of when the job is done, such as "once finished, send me a Slack update." That
-  gives the run a definite end.
-- Name each step plainly to shrink the room for a wrong turn.
+- Name the inbox, which messages to read, and what earlier threads to use.
+- State what to deliver: a summary and reply drafts in the specified Slack channel. Posting them completes delivery; inspect a test run to check the drafts themselves.
+- Say what to do if an account is inaccessible. Report the missing source instead of calling an incomplete brief complete.
 
-This is the same care that <a href="/guides/brief-the-model/">Brief the model like a brilliant new
-hire</a> asks for, turned up because the work runs alone. Keeping a long unattended run honest is
-its own subject in <a href="/guides/guardrails-for-long-runs/">Guardrails for hours-long agent
-runs</a>.
+Use the context checklist in <a href="/guides/brief-the-model/">Brief the model like a brilliant new hire</a> and the verification steps in <a href="/guides/guardrails-for-long-runs/">Guardrails for hours-long agent runs</a>.
 
 ## <span class="sec-no">04</span>When a routine is the right tool
 
-Not every workflow belongs in a routine. Running a task through a model costs more per step than
-running it as plain computation in a purpose-built tool, so moving a heavy flow that already works
-can raise the bill and buy you nothing. A stable, high-volume pipeline is often better left where
-it is.
+Keep stable, high-volume workflows in purpose-built tools when they already work. Model calls add per-step cost.
 
-The case for a routine is build time. When a task would take hours to wire together by hand, and
-you could instead describe it in a paragraph and have it running in minutes, the routine wins.
-Reach for it on new work you have not built yet, not as a blanket move of everything you already
-run. The gain is that changing it later is a sentence, not an afternoon of rewiring.
+Try a routine on new work that would take hours to wire but fits in a paragraph of instructions. Later changes can be edits to that paragraph rather than rewiring the workflow.
 
 <Exercise>
-1. Take one interactive task you already ask Claude to do (a search, a summary, a draft) and write
-   it out as routine instructions: the full context up front, each step named plainly, and one
-   clear sign of when it is done.
-2. Pick the event that should start it. If it belongs on a clock, choose the time. If it should
-   react to something, decide what service would send the signal.
-3. Before scheduling it, read your instructions as if you cannot intervene once it starts. Find the
-   one step most likely to go wrong unattended and rewrite it to remove the ambiguity.
+1. Pick a task you already give Claude. Write the context, steps, and one check for completion.
+2. Choose a trigger: name the schedule or the service or application that will send the request.
+3. Pick one likely failure, such as an inaccessible inbox. Specify what Claude should report, then check a test run before turning on the trigger.
 </Exercise>
 
 ## Further reading

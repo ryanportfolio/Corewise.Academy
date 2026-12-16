@@ -1,4 +1,4 @@
-# Stop hitting your token limit
+# Make your Claude Code allowance last
 
 Consult when a Claude session runs out its limit mid-afternoon, or when you are trimming a setup to make the budget last. The limit is a compute budget, not a token count: compute spent equals tokens consumed times the cost of the model that reads them. Every fix shrinks the tokens or downshifts the model. Distilled from the CoreWise guide `stop-hitting-your-token-limit`. For live model ids and pricing, use the `claude-api` skill rather than trusting version-pinned numbers.
 

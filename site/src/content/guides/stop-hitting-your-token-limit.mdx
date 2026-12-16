@@ -1,15 +1,15 @@
 ---
-title: Stop hitting your token limit
-description: 'Your limit is a compute budget: tokens consumed times the model that reads them. Audit where a session spends, trim the context every chat preloads, and send grunt work to cheaper models so the budget lasts the day.'
+title: Make your Claude Code allowance last
+description: 'Check how much context Claude Code loads. Remove what it does not need, test a cheaper model on a recurring task, and use scripts for predictable steps.'
 track: practice
 level: practitioner
 number: 20
-minutes: 10
+minutes: 3
 tags: ['cost control', 'claude code']
 objectives:
-  - 'Audit a Claude setup with /usage and /context, and attribute each cost to one of the two variables: tokens consumed or model used.'
+  - 'Audit a Claude setup with /usage and /context, and distinguish usage from the amount of context loaded.'
   - 'Trim the preloaded context tax: unused MCP servers, bloated skill descriptions, and an oversized CLAUDE.md.'
-  - Route repeatable grunt work to the cheapest model that could have done it a year ago, and to zero-token scripts inside skills.
+  -   Test a smaller model on a recurring task, then set that model in the skill if it passes.
   - 'Compare the riskier options (compressed inputs, image-encoded context, tool swaps, local models) by trade-off rather than headline savings.'
 prerequisites:
   - slug: thinking-on-a-budget
@@ -21,13 +21,13 @@ sources:
     timestamps: ['0:55', '1:14', '2:23', '3:20', '4:28', '4:59', '7:54', '9:11', '10:56', '13:01']
 selfCheck:
   - q: Your subscription limit is not a fixed number of tokens. What is it, and why does that change how you fix it?
-    a: 'It is a compute budget: tokens consumed times the compute cost of the model that processes them. That gives you two independent levers. You can shrink the tokens (context hygiene, compression, shorter preloads) or downshift the model (cheaper models for grunt work), and the biggest wins usually come from moving both.'
+    a: 'Usage depends on the tokens Claude processes and the model it uses. Trim what Claude reads and writes, or test a cheaper model on repeatable work.'
   - q: A fresh chat shows tens of thousands of tokens used before you type a word. Where does that come from, and how do you shrink it?
-    a: 'From everything preloaded into every conversation: MCP server tool definitions, skill names and descriptions, and your CLAUDE.md, which is re-read on every message. Shrink it by deleting MCP servers you do not use, archiving unused skills and shortening the descriptions of the rest, and cutting CLAUDE.md down to how Claude should work with your project, with detail split into files loaded on demand.'
+    a: 'Check `/context` for startup instructions, skill descriptions, and tool definitions. Remove what the project does not need. Startup context size does not tell you what is charged again: cached input can cost less to process.'
   - q: What is the minimum viable model rule, and where do you encode it so it applies without you thinking about it?
-    a: If AI could solve the task a year ago, it does not need a frontier model today. Scraping, formatting, summarizing, and fetching all run fine on a small model at a fraction of the compute. Encode the choice in the skill definition, by pinning the model (and forking context when the task needs none), so every future run inherits the routing automatically.
+    a: 'Test a smaller model on the same task and check its output. If it passes, set `model: haiku` in the skill frontmatter for Haiku. Use `context: fork` if it can run separately with all needed inputs supplied.'
 status: published
-lastUpdated: 2026-07-18
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
@@ -37,15 +37,9 @@ import SkillCopy from '../../components/SkillCopy.astro';
 import CompanionLog from '../../components/CompanionLog.astro';
 import { CAVEMAN_SKILL } from '../../data/cavemanSkill';
 
-<Chalk>the bill is tokens times model: every fix moves one of the two</Chalk>
+<Chalk>read less context and test a cheaper model</Chalk>
 
-<p class="lede">
-The limit that stops your afternoon is not really a token count. Subscriptions budget compute,
-and compute spent is tokens consumed times the cost of the model that reads them. A heavy model
-re-reading a bloated context burns the budget from both ends at once. That formula is the whole
-strategy: every fix in this guide either shrinks the tokens or downshifts the model, and once you
-see the two variables you can stop guessing about where your afternoon went.
-</p>
+<p class="lede">Run <code>/usage</code> and <code>/context</code> first. If a fresh session loads too much, trim what Claude Code reads at startup. For routine tasks, test a cheaper model.</p>
 
 <PullQuote
   quote="Compute budget used equals tokens consumed times model used."
@@ -57,54 +51,30 @@ see the two variables you can stop guessing about where your afternoon went.
 
 ## <span class="sec-no">01</span>Audit before you optimize
 
-You cannot fix a spend you have not seen. In Claude Code, `/usage` shows how much of your limit
-is gone and a breakdown of what is using it. Two findings show up for almost everyone: a large
-share of usage running above 150K context, and a large share coming from subagent-heavy work.
-Both are token problems, not model problems, so that is where to start.
+Run `/usage` in Claude Code to see what is using your allowance. Marchese looks for long sessions (he flags those above 150,000 tokens of context) and work that uses many subagents.
 
-The second instrument is `/context`, run twice. Mid-conversation, it shows how fast the window
-is filling. In a brand-new chat, it shows something more surprising: everything preloaded before
-you type a word. Tens of thousands of tokens at message zero is common, and that number is your
-minimum spend for every conversation you will ever start.
+Run `/context` in the middle of a session to see how full it is, then again in a fresh
+chat to see what loads before your first message. If the fresh chat already contains
+tens of thousands of tokens, start by reducing that preload.
 
 ## <span class="sec-no">02</span>Shrink the tokens
 
-Session habits come first because they cost nothing. Run `/clear` when you switch tasks instead
-of letting an old conversation's context ride along under the new one. Reply while the prompt
-cache is still warm: the discount expires after a few idle minutes, and a cold cache means the
-whole context is re-read at full price. Match the effort setting to the task instead of leaving
-it high for everything. And when the context indicator passes about 60 percent, `/compact` folds
-the history into a short summary rather than dragging every earlier turn into every later one.
+Run `/clear` when you switch tasks. If you still need the conversation, `/compact` summarizes its history. Use it when old exchanges are crowding out material you need for the current task. A warm prompt cache can reduce the cost of processing repeated input; cache behavior is separate from how much context is loaded.
 
-Then clean up the preload you found in Section 01. Delete MCP servers you do not use; each one
-loads its tool definitions into every conversation. Archive skills you never invoke and shorten
-the descriptions of the ones you keep, because names and descriptions load at every session
-start. Cut CLAUDE.md hardest of all: it is re-read on every message, so a 4,000-token file taxes
-every exchange. Keep it to how Claude should work with your project, a couple hundred lines at
-most, with detail split into files loaded on demand. That keep-it-thin habit is the subject
-of <a href="/guides/firmware-not-folklore/">Every new repo starts with your lessons</a>.
+Use the fresh `/context` reading to find unused MCP tools, skills, or instructions. Remove unused servers and shorten descriptions for skills you keep. In `CLAUDE.md`, keep the checks and project rules Claude needs most often. Move task-specific details into files it reads when needed. See [Every new repo starts with your lessons](/guides/firmware-not-folklore/).
 
-Output is the same bill from the other side: every word the model says back to you is billed and
-then re-read on every following turn. <a href="/guides/thinking-on-a-budget/">Thinking on a budget</a>
-covers that half, from a one-line "be concise" to a full compression contract.
+Shorter replies also reduce the text carried into later turns. See [Thinking on a budget](/guides/thinking-on-a-budget/) for ways to shorten them.
 
-We use a skill called caveman for this, on every session behind this site, the same one the
-video reaches for. It has the model answer like a smart caveman: it strips articles and filler
+We use the caveman skill at its ultra setting for work on this site. It has the model answer like a smart caveman: it strips articles and filler
 words, allows sentence fragments, swaps causal narration for arrows, and never shortens the
 things that matter (code, error strings, facts, caveats). The box below shows the top of our
 version; the button copies every line of it.
 
 <SkillCopy skill={CAVEMAN_SKILL} name="/caveman" savePath=".claude/skills/caveman/SKILL.md" />
 
-Run it at whatever intensity suits you; ours stays on ultra.
-
 ## <span class="sec-no">03</span>Downshift the model
 
-As for the model itself, the rule of thumb is: if AI could solve the
-task a year ago, it does not need a frontier model today. Scraping, summarizing, formatting,
-fetching files. Running those on your most expensive model is hiring the law firm's senior
-partner to do the photocopying; the partner should lead the case while junior associates carry
-the grunt work at a fraction of the rate.
+Test a smaller model on a recurring task such as formatting notes. Give both models the same input and check the result against the same requirements.
 
 <PullQuote
   quote="If AI could solve this task a year ago, you don't need a frontier model."
@@ -114,46 +84,21 @@ the grunt work at a fraction of the rate.
   timestamp="9:11"
 />
 
-The way to apply this without re-deciding every time is to encode it in your skills. A **skill
-definition can pin the model it runs on, so the minimum viable model becomes a one-time decision
-that every future run inherits**. It can also fork its context, starting the task on a fresh
-thread when it needs nothing from the conversation, which cuts the token side at the same time.
-The economics of this orchestrator-and-workers split, and how to route by taste as well as cost,
-are the subject of <a href="/guides/rent-the-model-own-the-method/">Capture the model's discipline</a>.
+If the smaller model passes, set it in the `SKILL.md` frontmatter, for example `model: haiku`. Use `context: fork` to run in a separate context when the skill has the inputs it needs and can run without the chat history. See [Save a model’s working method as a skill](/guides/rent-the-model-own-the-method/).
 
-The floor below the cheapest model is no model. A script runs the same way every time, costs
-zero tokens, and never hallucinates, so any step of a skill that is deterministic (renaming,
-parsing, moving files, formatting output) belongs in code, with the model kept for the parts
-that need judgment.
+A script can rename files or format output without asking a model to perform each operation. Any output Claude reads still adds to the conversation.
 
-## <span class="sec-no">04</span>Riskier fixes, priced honestly
+## <span class="sec-no">04</span>What you give up to save tokens
 
-Past the habits and the routing sit heavier fixes, each with a real trade-off attached.
-Input compression tools such as RTK sit between your commands and the model, deterministically
-stripping boilerplate and repetition from tool output before Claude reads it; the project claims
-60 to 90 percent savings on the text it filters, and the trade is another moving part in your
-pipeline. Stranger still, there is pxpipe, which renders bulky context as PNG images because dense
-text packs about three characters per image token against one per text token. It is genuinely
-clever and genuinely lossy: exact strings can come back garbled, and the pricing quirk it
-exploits may not survive.
+Try the habits and model routing first. RTK filters command output before Claude reads it. The project claims 60 to 90 percent savings on the text it filters, at the cost of another tool to maintain.
 
-Further out: routing execution-heavy work to a second agent with its own budget, swapping
-Claude Code's backing model for a cheaper provider via environment variables, or running an open
-model on your own hardware. Each buys capacity and sells something you may care about, whether
-model quality, who controls your data, or your evenings spent maintaining a server. The honest reading
-of these options is an ordering: exhaust the free fixes in Sections 02 and 03 first, because
-they attack the same two variables without adding a single new failure mode.
+pxpipe sends text as images, which can corrupt exact strings. Do not use it for anything that needs to preserve code, paths, or error messages exactly.
+
+If another agent has a separate allowance, you can move work to it. Give it the context it needs and check its result. A cheaper hosted provider can change model quality and who receives your data. Running an open model locally shifts hardware and maintenance onto you.
 
 <Exercise>
-1. Run `/usage` and write down the top item under what is using your limits. Then run
-   `/context` in a brand-new chat and write down the preloaded total. These two numbers are
-   your baseline.
-2. Do the cleanup pass: delete MCP servers you have not used this month, archive unused skills
-   and shorten the remaining descriptions, and cut CLAUDE.md toward a couple hundred lines with
-   detail moved to on-demand files. Re-run `/context` and compare against the baseline.
-3. Pick one task you repeat weekly that AI could already handle a year ago. Turn it into a
-   skill that pins the smallest model that works, with any deterministic step moved into a
-   script. Run it once and check the output against what the frontier model produced.
+1. Run `/context` in a fresh chat. Note the preloaded total.
+2. Disable one unused MCP server and repeat the check in a new chat. How much space did you recover?
 </Exercise>
 
 <CompanionLog />

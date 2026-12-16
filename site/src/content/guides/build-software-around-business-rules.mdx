@@ -4,7 +4,7 @@ description: 'Define what the app should do, agree on the names used in the busi
 track: building
 level: practitioner
 number: 64
-minutes: 8
+minutes: 7
 tags: ['planning', 'writing prompts', 'verification', 'teams', 'model choice']
 objectives:
   - Resolve unanswered business questions before asking an agent to build a feature.
@@ -36,21 +36,19 @@ selfCheck:
   - q: An agent says the app works but could not start a required service or use the browser. What remains unverified?
     a: Any feature that depends on the unavailable service, plus what the user sees and can do in the interface. Record which checks were blocked and run them once the service and browser are available. A higher effort setting does not perform those checks.
 status: published
-lastUpdated: 2026-10-16
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">A dashboard can run without errors and still count draft orders as accepted orders. Tell the coding agent which orders to count, then check the total against sample records.</p>
+<p class="lede">Tell your coding agent which orders count as accepted before it builds the dashboard. Give it a few sample orders and check the total yourself.</p>
 
-Developer Matt Pocock found that detailed specifications were not enough to keep his video editor easy to change. In Nate Herk's interview [Matt Pocock: What to Learn Instead of AI Automation in 2027](https://www.youtube.com/watch?v=Z8lf5oWKfj0), he describes improving the code and giving the agent ways to test it.
+In [Nate Herk’s interview](https://www.youtube.com/watch?v=Z8lf5oWKfj0), developer Matt Pocock explains how he made his video editor easier to change by giving the agent ways to test its work.
 
-## <span class="sec-no">01</span>Answer the business questions
+## <span class="sec-no">01</span>Define the rules before coding
 
-Ask the agent to interview you before it builds the feature. Tell it what you want the app to do and why, as described in [Brief the model like a brilliant new hire](/guides/brief-the-model/).
-
-Pocock [recommends follow-up questions to find missing requirements](https://www.youtube.com/watch?v=Z8lf5oWKfj0&t=1021s). Anthropic also [recommends an interview before larger features](https://code.claude.com/docs/en/best-practices#let-claude-interview-you). Ask the person responsible for the work about decisions you cannot make yourself.
+Pocock [recommends asking the agent to interview you about missing requirements](https://www.youtube.com/watch?v=Z8lf5oWKfj0&t=1021s). Anthropic [recommends the same approach for larger features](https://code.claude.com/docs/en/best-practices#let-claude-interview-you). [Explain what the app should do and why](/guides/brief-the-model/). Take unresolved business decisions to the person responsible for the work.
 
 For the order dashboard, answer:
 
@@ -60,7 +58,7 @@ For the order dashboard, answer:
 - Will this run locally or on a server?
 - Which sample orders will we use, and what total should they produce?
 
-You will [discover more requirements while building](https://www.youtube.com/watch?v=Z8lf5oWKfj0&t=1107s). Write down unanswered questions and update the plan as you resolve them. [Power start sessions with /enhance-prompt](/guides/power-start-sessions-with-enhance-prompt/) covers having the agent read back the request before starting work.
+You will [discover more requirements while building](https://www.youtube.com/watch?v=Z8lf5oWKfj0&t=1107s). Write down unanswered questions and update the plan as you resolve them. [Check your prompt with /enhance-prompt](/guides/power-start-sessions-with-enhance-prompt/) covers having the agent read back the request before starting work.
 
 If the agent uses an unfamiliar term, ask it to explain the term and cite the documentation. Read that source yourself. Pocock [uses teaching sessions to prepare for reading primary sources](https://www.youtube.com/watch?v=Z8lf5oWKfj0&t=457s); [Learn a work skill with AI](/guides/learn-a-work-skill-with-ai/) covers checking what you learned.
 
@@ -109,9 +107,9 @@ Anthropic's [verification guidance](https://code.claude.com/docs/en/best-practic
 | Drafts stay out of accepted-order totals | Known draft and accepted records, with the expected count |
 | An invalid record gets a useful error | The invalid input and the message shown in the running interface |
 | A rule change leaves other features working | Checks for the new rule and existing checks for the other order states |
-| The agent can run the app locally | Required services started; any blocked checks recorded |
+| The agent can run the app locally | The agent starts the app, opens the dashboard, and shows the sample orders |
 
-Decide which checks must pass before accepting the work, as described in [Give your coding agent a finish line](/guides/give-your-coding-agent-a-finish-line/). Record any check the agent could not run.
+Decide which checks must pass before accepting the work, as described in [Give your coding agent a finish line](/guides/give-your-coding-agent-a-finish-line/). Record any step or check the agent could not complete.
 
 Pocock [uses Opus 5.5 at medium effort](https://www.youtube.com/watch?v=Z8lf5oWKfj0&t=1925s). He reports faster replies and lower token use in his setup, where the agent has checks it can run. His results do not establish which setting will work best for your task.
 
@@ -119,15 +117,15 @@ Anthropic's [effort documentation](https://code.claude.com/docs/en/model-config#
 
 ## <span class="sec-no">05</span>Show the business rule working
 
-Build a prototype around a rule the client cares about. Pocock [suggests building something that reflects the client's business](https://www.youtube.com/watch?v=Z8lf5oWKfj0&t=1268s). He already had a large audience when he freelanced and says he has not competed for contracts. His experience does not establish how to win contracts against other bidders.
+Build a prototype around a rule the client cares about. Pocock [suggests building something that reflects the client's business](https://www.youtube.com/watch?v=Z8lf5oWKfj0&t=1268s).
 
 For the dashboard, show the client which orders appear in the total and which are left out. Explain what you checked and which questions still need answers. Before customers use the app, check access permissions and rerun the checks with the required services in the environment where it will run.
 
 ## <span class="sec-no">06</span>Try one feature locally
 
-Build the first version with sample orders before connecting it to customer data. Pocock [recommends starting with ordinary, measurable work](https://www.youtube.com/watch?v=Z8lf5oWKfj0&t=2413s). Watch the agent work, inspect its changes, and learn how to stop it before allowing larger tasks or unattended runs. [Delegate to your agent in stages](/guides/delegate-to-your-agent-in-stages/) covers expanding that access.
+Pocock [recommends starting with work you can measure](https://www.youtube.com/watch?v=Z8lf5oWKfj0&t=2413s). For the dashboard, use sample orders before connecting customer data. Watch the agent work, inspect its changes, and learn how to stop it before allowing larger tasks or unattended runs. [Delegate to your agent in stages](/guides/delegate-to-your-agent-in-stages/) covers expanding that access.
 
-Use this original prompt for the first trial:
+Try this prompt:
 
 ```text
 I want a local prototype of [one business task] using sample data. Read the existing code before editing. Ask me what the user needs to do, what the business terms mean, who may use the feature, and what should happen when something goes wrong. Wait for any answers you need before building.
@@ -140,9 +138,7 @@ Keep this trial local, preserve unrelated files, and use sample records. Stop wi
 ```
 
 <Exercise>
-1. Use the prompt above to plan a local order dashboard. Decide when an order becomes accepted and who can confirm that definition.
-2. Correct the glossary and supply three sample orders: one draft, one accepted but unpaid, and one paid. The accepted-order total should be two. Approve the plan once the agent has the same answer.
-3. Open the running app and check that it counts those orders correctly. Read the agent's check results and note any checks it could not run.
-4. Ask for a paid-order total instead. Check that the label changes, the total becomes one, and the draft remains excluded. Review the code changes with the agent.
-5. Save the definitions, checks, and unanswered questions with the project.
+1. Use the prompt above to plan a dashboard with three sample orders: a draft, an accepted but unpaid order and a paid order. Count both unpaid and paid orders once accepted. Check that the agent expects two before approving the plan.
+2. Check that the dashboard shows two accepted orders. Ask for paid orders instead. The label should change, the total should drop to one and the draft should still be excluded.
+
 </Exercise>

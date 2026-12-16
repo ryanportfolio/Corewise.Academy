@@ -1,14 +1,14 @@
 ---
 title: Expertise you can install
-description: A skill file is career-long judgment packaged as instructions your agent can run. How to adopt someone's method, and why you scan it like untrusted input first.
+description: "Read a skill’s instructions and check which files and tools it can use before you install it."
 track: agents
 level: broad
 number: 10
-minutes: 9
+minutes: 2
 tags: ['skills', 'agent safety']
 objectives:
   - Evaluate an open-source skills repository by the process it captures rather than the feature list it advertises.
-  - Adopt a third-party skill collection by running its stages in the intended order on a real task.
+  - 'After inspection, try a third-party skill collection in order on a small local task.'
   - 'Scan a skill for malicious patterns (prompt injection, data theft, privilege escalation) before it touches your agent.'
 prerequisites:
   - slug: automate-the-bottleneck
@@ -20,76 +20,30 @@ sources:
     timestamps: ['2:39', '7:57', '9:43', '11:53', '12:01']
 selfCheck:
   - q: Why does "a process, not a collection of tools" change how you adopt a skills repository?
-    a: Because the stages assume each other (think, plan, build, review, test, ship, reflect), each one existing to catch what the previous stage produced. Cherry-picking one skill out of the sequence discards the checks the author built into the ordering, which is where most of the encoded judgment actually lives.
-  - q: What makes an installable skill a supply-chain risk in a way an ordinary library is not?
-    a: 'A skill is plain-language instruction that your agent will follow with your credentials and tools. A malicious one attacks through obedience (prompt injection, data theft, an agent doing more than you intended) rather than through a code path a scanner of binaries would catch. And installation is deliberately frictionless: paste a URL, say install.'
-  - q: What does it mean, practically, that domain expertise now ships as skill files?
-    a: Practitioners are writing down career-long judgment (engineering practice, investor-style interrogation, entire security frameworks like MITRE ATT&CK) into files any agent can run. Adopting one is adopting the author's method, so you vet the author the way you would choose a mentor, and vet the file the way you would treat untrusted input.
+    a: 'The order preserves the checks the author intended. G Stack asks about the problem, proposed solution, and team before building. Running only the build skill skips those questions.'
+  - q: 'What access makes an untrusted skill risky?'
+    a: 'The skill can direct an agent to read files, send data, or run commands using credentials and tools you already granted. Inspect the instructions before installing them.'
+  - q: 'What do you look for in the author’s instructions?'
+    a: 'Identify the decisions the instructions ask your agent to make. Read the author’s reasoning and decide whether you would follow that advice on your task.'
 status: published
-lastUpdated: 2026-07-17
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 import Chalk from '../../components/Chalk.astro';
 
-<Chalk>installing a skill means installing someone's judgment</Chalk>
+<Chalk>check what a skill can do before you install it</Chalk>
 
-<p class="lede">
-Scan any week's crop of open-source AI releases (Matthew Berman's curation rounds are a good
-sample), and a pattern separates itself from the tool noise. The projects gathering
-six-figure star counts are increasingly skill files:
-practitioners packaging how they think into instructions an agent can run. A veteran developer
-educator ships his entire engineering practice as skills. The president of Y Combinator writes down
-how he interrogates startups into an ordered sequence your agent can walk you through. Whole
-security frameworks (MITRE ATT&CK, NIST, fraud models co-developed by major banks) arrive as
-a paste-one-URL install (and <a href="/guides/rent-the-model-own-the-method/">Capture the
-model's discipline</a> covers making your own from a session you admired). The way expertise gets shared
-has changed, and it changes both
-how you should adopt it and what you should fear.
-</p>
+<p class="lede">Read a skill’s instructions and check what access it needs before you install it. If you already have a method you trust, you can <a href="/guides/rent-the-model-own-the-method/">turn it into a skill</a>.</p>
 
-## <span class="sec-no">01</span>The judgment ships too
+## <span class="sec-no">01</span>Read the author’s method
 
-What these repositories sell is a working method, shaped by what the author learned the hard way. The tell is the tagline on the most-starred of them: skills for real engineering, not
-vibe coding. The value of such a collection is that somebody spent a career learning which
-questions to ask and in which order, then wrote that down in a form your agent can execute.
-Which means the right way to evaluate one is to read
-the skill files themselves and ask whose judgment this encodes, and whether that judgment is
-one you would take as mentorship if it came from a person. It would be strange to adopt a
-mentor by popularity alone; the file deserves the same scrutiny.
+Read the files before judging the collection by its stars. In Berman’s roundup, one collection uses the tagline "skills for real engineering, not vibe coding". Check what the files actually ask the agent to do.
 
-## <span class="sec-no">02</span>The ordering is the product
+## <span class="sec-no">02</span>Inspect before installing
 
-The best of these collections are explicit that the ordering is the product.
-
-<PullQuote
-  quote="He describes G Stack as a process, not a collection of tools."
-  creator="Matthew Berman, on Garry Tan's skills"
-  video="You NEED to try these 12 open-source AI projects RIGHT NOW"
-  href="https://www.youtube.com/watch?v=2lmBj_XQq0I"
-  timestamp="9:43"
-/>
-
-Think, plan, build, review, test, ship, reflect, with an office-hours-style interrogation
-before any of it, where the agent grills you about the problem space, the solution, and the
-team the way a YC partner would. Each stage exists to catch what the previous one produced,
-and that is precisely where the encoded judgment lives. Cherry-pick the build skill and skip
-the interrogation, and you keep the fast, mechanical part while discarding the judgment.
-Run the sequence in order at least once before you decide what to prune: the stages you are
-most tempted to skip are usually the ones the author added after being burned.
-
-## <span class="sec-no">03</span>Scan it like untrusted input
-
-Now the fear. A skill is plain-language instruction that your agent will obey with your
-credentials, your files, and your tools. That makes a malicious skill categorically different
-from a malicious library: it does not need a vulnerable code path, it just needs your agent's
-obedience. The way in is instruction-following itself (prompt injection, data
-theft, privilege escalation, an agent doing more than you intended), and the install culture of
-paste-a-URL-and-say-install is exactly the ease attackers love. The ecosystem
-knows it: one of the projects in the same curation round is NVIDIA's security scanner for
-agent skills, checking dozens of vulnerability patterns across sixteen categories before
-anything reaches your agent.
+A skill can instruct an agent to read files, send data, or run commands using access you already granted. Inspect the instructions before installation.
 
 <PullQuote
   quote="Anytime you're about to install a skill, you should first … inspect it."
@@ -99,33 +53,41 @@ anything reaches your agent.
   timestamp="12:01"
 />
 
-The discipline is the same one this publication applies to sources: nothing gets in unread.
-The arithmetic favors it too: 20 minutes of reading is cheap insurance against an instruction
-that walks off with your credentials.
-Scan with a purpose-built tool where one exists; where it does not, have a *separate* agent
-session (one with no tools and no access), the same fresh-context verifier pattern <a href="/guides/guardrails-for-long-runs/">Guardrails for hours-long agent runs</a> leans on, read the skill and answer three questions. What
-does this instruct my agent to do with data it touches? What does it tell my agent to fetch,
-send, or execute? And is there any instruction addressed to the agent that the installing
-human was clearly not meant to read?
+Use NVIDIA’s [Skill Scanner](https://github.com/NVIDIA/skill-scanner) on the downloaded files before adding them to your agent. Follow the scanner’s directory-scan instructions and read the findings. A clean scan is not proof that the skill is safe.
 
-The whole vetting pass, with rough time costs:
+For a separate review, give a fresh agent session only the skill text. Disable its tools and deny access to your files and accounts. <a href="/guides/guardrails-for-long-runs/">Guardrails for hours-long agent runs</a> explains why a fresh reviewer helps. Ask:
 
-| Step | Time it takes | What it catches |
-| --- | --- | --- |
-| Read the top-level skill files | 20 minutes | Whether there is a real process, or just a feature list |
-| Vet the author | 10 minutes | Judgment you would not take as mentorship |
-| Scan like untrusted input | 5 minutes | Injection, data theft, an agent doing more than you intended |
-| Run the full sequence once, in order | 2 hours | The stage you wanted to skip, and what it exists to catch |
+1. What does the skill tell the agent to do with data it reads?
+2. What does it tell the agent to fetch, send, or execute?
+3. Do any instructions try to hide their actions, override limits, or bypass your approval?
+
+Stop if instructions call for unexplained access, hidden actions, or transfers you cannot justify. Do not install while a scanner finding is unresolved.
+
+## <span class="sec-no">03</span>Try the complete sequence
+
+<PullQuote
+  quote="He describes G Stack as a process, not a collection of tools."
+  creator="Matthew Berman, on Garry Tan's skills"
+  video="You NEED to try these 12 open-source AI projects RIGHT NOW"
+  href="https://www.youtube.com/watch?v=2lmBj_XQq0I"
+  timestamp="9:43"
+/>
+
+In Garry Tan’s G Stack, the agent first asks about the problem, the proposed solution, and the team. Then it thinks, plans, builds, reviews, tests, ships, and reflects. Running only the build skill skips those questions.
+
+After inspection, try the sequence on a small local task. For its shipping stage, have the agent prepare and review a release preview without publishing or deploying. Require explicit approval for any real release.
+
+| Step | What to check |
+| --- | --- |
+| Read the files | What actions and decisions do they specify? |
+| Review the author’s method | Would you follow the author’s advice on this task? |
+| Scan and inspect | Does the skill request unexplained access or unsafe actions? |
+| Try the sequence | What did each stage check? |
 
 <Exercise>
-1. Pick a skills repository from a practitioner whose judgment you already respect. Before
-   installing anything, read its top-level skill files and write one sentence naming the
-   process they encode. If you cannot, that is your answer.
-2. Scan it before install: a dedicated skill scanner if available, otherwise a toolless agent
-   session prompted with the three questions from section 03.
-3. Run the full sequence in its intended order on one small, real task of 60 minutes or less.
-   Note which stage you wanted to skip and what it caught, then decide, from evidence, what to
-   keep.
+1. Pick one skill from a practitioner you trust. Read its files and name the process it encodes before you install it.
+2. Scan the downloaded files before installation. For a separate review, give a session without tools or file access the three questions in section 02.
+3. Once any findings are resolved, run the steps on one small local task without publishing. Note which step you wanted to skip and what it caught before deciding what to keep.
 </Exercise>
 
 ## Further reading

@@ -1,123 +1,68 @@
 ---
 title: Recheck your model choices each release
-description: 'When a new model family ships, treat your routing as expired. Re-measure which size and effort give the most score per dollar, spot the size you can skip, and drop the speed modes that do not pay.'
+description: Compare the cost, speed and quality of new models on your own tasks before changing your defaults.
 track: practice
 level: practitioner
 number: 22
-minutes: 6
+minutes: 2
 tags: ['model choice', 'cost control', 'codex']
 objectives:
-  - Re-measure the score-versus-cost curve for a new model family before you trust your old routing.
-  - Detect a size worth skipping, one a smaller size at higher effort beats on both score and price.
-  - Decide whether a fast mode is worth paying for from its cost-to-speed ratio.
-  - Audit standing config rules for the model and effort choices a release has made stale.
+  - Compare new models with your current settings on the same tasks.
+  - Identify settings that consistently cost more and score lower than another option.
+  - Decide whether the time saved by fast mode is worth the extra cost.
+  - Find saved model and effort settings that need updating.
 prerequisites:
   - slug: rent-the-model-own-the-method
-    note: Assumes you already keep a routing table of model, effort, and cost. This guide is how you maintain it across releases.
+    note: Know how to compare models and effort settings in a table.
 sources:
   - url: https://www.youtube.com/watch?v=etduwo9Lu3M
     creator: Matthew Berman
     video: You aren't using Codex like me...
     timestamps: ['1:04', '2:05', '2:31', '5:05', '5:31']
 selfCheck:
-  - q: Why treat your routing as expired when a new model family ships?
-    a: Because the release moves the score-versus-cost curve and often changes the effort levels on offer. The model-and-effort pairing you tuned against the old curve may no longer sit on the best part of it, so last month's choice is a guess until you re-measure.
+  - q: Why repeat your comparison when a new model family ships?
+    a: Prices, quality and effort settings can change. Repeat your comparison before switching.
   - q: What makes a model size worth skipping, and how do you spot it?
-    a: Another size beats it on both score and price. For example, a middle size thinking hard scores below the smallest size at its own hardest setting, and costs more doing it. It never lands on the upper-left edge of the score-versus-cost curve, so you send it no work.
+    a: Skip a setting if another consistently scores higher and costs less on the same work.
   - q: A fast mode costs 2.5 times as much for 1.5 times the speed. When is it worth paying?
-    a: Only when a deadline is the thing you are short of. You pay for speed alone, not a better answer, so with time to spare the slower run gives the same quality for less. Judge every speed mode by that cost-to-speed ratio, not by its label.
+    a: Pay extra if the time saved is worth the difference. For example, a 15-minute task would take 10 minutes.
 status: published
-lastUpdated: 2026-07-19
+lastUpdated: 2026-12-15
 ---
 
-import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 import Chalk from '../../components/Chalk.astro';
 
-<Chalk>a new model family turns last month's routing into a guess</Chalk>
+<Chalk>compare the same work at the new prices</Chalk>
 
-<p class="lede">
-When a new model family ships, treat your routing as expired. Which model you reach for, and how
-hard you let it think, were tuned against a score-versus-cost curve that just moved, and the rules
-you wrote against the old one are now guesses. This guide is a short habit for re-measuring at each
-release, and it extends the routing table in <a href="/guides/rent-the-model-own-the-method/">Capture
-the model's discipline</a>. The specifics come from Matthew Berman's notes after a thousand hours
-in one coding agent.
-</p>
+<p class="lede">Before switching models, run the same tasks on the new and current settings. Compare quality, cost and speed. Keep the cheaper option if it meets your requirements.</p>
 
-## <span class="sec-no">01</span>Every release resets the map
+## <span class="sec-no">01</span>Test your usual tasks
 
-A model release redraws the score-versus-cost curve. You get different scores at different prices, and
-often a different number of effort levels to choose from. The size-and-effort pairing you settled on
-last month may no longer sit on the best part of it.
+Choose a few tasks you repeat and decide what counts as a pass. Try each at different model sizes and effort levels. Record the task, model, effort level, score, cost and elapsed time for each run. See <a href="/guides/rent-the-model-own-the-method/">Save a model’s working method as a skill</a>.
 
-So make re-measuring part of adopting any new family. Before you trust it with real work, run a
-handful of your own representative tasks across the sizes and effort levels, and note where score per
-dollar actually peaks. Vendor benchmarks tell you the shape of the curve. Your own tasks tell you the
-point on it.
+## <span class="sec-no">02</span>When a smaller model scores higher for less
 
-## <span class="sec-no">02</span>Smaller can win per dollar
+In Matthew Berman’s comparison, the smallest model at maximum effort scored higher and cost less than the middle size at maximum effort.
 
-The trap is assuming a bigger model is always a better model. Count the price and it is not. In
-Berman's numbers for one recent family, the middle size, thinking as hard as it could, scored lower
-than the smallest size doing the same, and charged more for the worse answer. There was never a reason
-to send it any work.
-
-<PullQuote
-  quote="For your hardest problems, go with Soul. For everything else, go with Luna."
-  creator="Matthew Berman"
-  video="You aren't using Codex like me..."
-  href="https://www.youtube.com/watch?v=etduwo9Lu3M"
-  timestamp="2:05"
-/>
-
-That is the shape to look for. Plot score against cost, then pick the point that is highest and
-furthest left. A size that never lands on that upper-left edge is a size you can skip. <a
-href="/guides/rent-the-model-own-the-method/">Capture the model's discipline</a> makes the matching
-case for effort: the top model set to think lightly can score about the same as the next size down
-thinking hard, so what you are really choosing is a size-and-effort pairing, not a model name. When
-the pressure is a subscription cap rather than a bill, <a href="/guides/stop-hitting-your-token-limit/">Stop
-hitting your token limit</a> turns the same choice into budget relief.
+Skip a setting if another costs less and consistently scores higher on the same work. If you’re running into subscription limits, see <a href="/guides/stop-hitting-your-token-limit/">Make your Claude Code allowance last</a>.
 
 ## <span class="sec-no">03</span>Price the speed premium
 
-Speed modes deserve the same arithmetic. A fast variant that costs 2.5 times as much for 1.5 times
-the speed, the ratio Berman reports, is worth paying only when a deadline is the thing you are short
-of. You are paying for speed alone, and the answer is no better. When you have time to spare, the
-slower run is the cheaper way to the same answer.
+Berman reports paying 2.5 times as much for 1.5 times the speed. At that rate, a 15-minute run takes 10 minutes. If the result is just as good, decide whether saving five minutes is worth the extra cost.
 
-## <span class="sec-no">04</span>Sweep the stale rules
+## <span class="sec-no">04</span>Update saved model settings
 
-Standing instructions pile up. The config files and skills that pin a model or an effort level, a
-rule that spins up a certain size on deploy, a skill that hard-codes the top model, were written
-against an older version of that curve and quietly outlive it. A rule that made sense two releases ago can route
-work to a size you would now skip.
-
-So when you re-measure, re-read. Have the agent list every place your setup pins a model or an
-effort, and check each line against the curve you just measured. This is the same reason <a
-href="/guides/firmware-not-folklore/">Every new repo starts with your lessons</a> treats standing
-rules as a layer you maintain, not one you set once.
-
-<PullQuote
-  quote="those get loaded very frequently into the context window of every agent."
-  creator="Matthew Berman"
-  video="You aren't using Codex like me..."
-  href="https://www.youtube.com/watch?v=etduwo9Lu3M"
-  timestamp="5:31"
-/>
+Ask your agent to list the settings and skills that name a model or effort level. Compare each with your results before changing it. See <a href="/guides/firmware-not-folklore/">Every new repo starts with your lessons</a>.
 
 <Exercise>
-1. Take the model family you use most. Pick three representative tasks of different difficulty, and
-   run each across at least two sizes and two effort levels, recording score and cost for every run.
-2. From that grid, name any size that never sits on the upper-left edge of score against cost. That
-   is a size you can drop from your routing.
-3. If the family has a fast mode, work out its cost-to-speed ratio from your runs. Write down the one
-   condition under which you would pay it, and put that line in your routing notes.
+Run one familiar task with your usual settings and one alternative. Check both results against the same standard. If both pass, compare time and cost. Try more tasks before changing your defaults.
+
 </Exercise>
 
 ## Further reading
 
-- [Matthew Berman · You aren't using Codex like me...](https://www.youtube.com/watch?v=etduwo9Lu3M), the field notes this habit is drawn from
-- [OpenAI · Codex documentation](https://developers.openai.com/codex/), the agent the source works in
-- [Anthropic · Claude models overview](https://docs.claude.com/en/docs/about-claude/models/overview), the tiers and effort levels a routing table scores
-- [Epoch AI · benchmarking hub](https://epoch.ai/benchmarks), independent score-versus-cost data to sanity-check a vendor's own curve
+- [Matthew Berman · You aren't using Codex like me...](https://www.youtube.com/watch?v=etduwo9Lu3M)
+- [OpenAI · Codex documentation](https://developers.openai.com/codex/)
+- [Anthropic · Claude models overview](https://docs.claude.com/en/docs/about-claude/models/overview)
+- [Epoch AI · benchmarking hub](https://epoch.ai/benchmarks)

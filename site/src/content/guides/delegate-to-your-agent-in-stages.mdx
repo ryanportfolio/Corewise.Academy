@@ -41,63 +41,61 @@ selfCheck:
   - q: An agent reliably finds missing meeting notes. Can it start rewriting the team wiki?
     a: That is a new responsibility with different consequences. Keep it reporting missing notes until a human owner defines the permitted changes, checks representative cases, and explicitly grants the required access. Continue reviewing its results after that change.
 status: published
-lastUpdated: 2026-10-30
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 import Chalk from '../../components/Chalk.astro';
 
-<Chalk>agents earn promotions one job at a time</Chalk>
+<Chalk>start with drafts</Chalk>
 
-<p class="lede">Start an agent with one job whose mistakes you can catch before they reach anyone else. Define the result, restrict what the agent can change, and review its work. Add responsibilities only after you have evidence that it handles the current task well.</p>
+<p class="lede">Give the agent one job, such as drafting email. Let it read messages and draft replies, but keep sending off limits. Review its work before giving it more access.</p>
 
 Sandeep Swadia's [4 AI Agents To Automate 99% Of Your Life](https://www.youtube.com/watch?v=TL8V41Ea6oM) demonstrates this sequence with everyday tasks such as sorting email and checking calendars. Austin Marchese's interview with Nate Herk, [Nate Herk: The Most Valuable AI Skill to Learn In 2027](https://www.youtube.com/watch?v=42Y6z9KKRKc), adds checks, feedback, and human ownership to that progression.
 
 ## <span class="sec-no">01</span>Write down one job
 
-Do the task yourself before handing it over. You need to know which inputs matter, what decisions occur, and what a wrong answer looks like. Herk's [advice on defining a role](https://www.youtube.com/watch?v=42Y6z9KKRKc&t=69s) starts with the steps inside the job. A title such as "AI receptionist" leaves those steps unspecified.
+Do the job yourself first. List the inputs, decisions and likely mistakes, as Herk suggests in his [advice on defining a role](https://www.youtube.com/watch?v=42Y6z9KKRKc&t=69s).
 
-Swadia starts with reading email and drafting replies. His job prompt names the work, the tool, the categories, the output, and the boundary. This original example uses the same structure:
+Swadia starts with sorting email and drafting replies. Try this prompt:
 
 ```text
 Review unread messages from the last 24 hours in the approved inbox. Sort them into urgent, informational, and no action needed. Draft replies for urgent messages using the supplied reply examples. Flag missing facts instead of inventing them. Leave every reply for my review; do not send or change messages.
 ```
 
-Write the pass condition beside the prompt: which messages count as urgent, which facts every reply needs, and what must be referred to you. Use approved and rejected examples where judgment matters. [Brief the model like a brilliant new hire](/guides/brief-the-model/) covers choosing that context.
+Tell the agent which messages count as urgent, which facts every reply needs, and when to refer a message to you. Use the same rules to grade its drafts. Use approved and rejected examples where judgment matters. [Brief the model like a brilliant new hire](/guides/brief-the-model/) covers choosing that context.
 
 Record how long the task takes you now. During the trial, record the time you spend setting up, running, reviewing, and correcting the agent's work. Compare the totals to judge whether the automation saves work. [Automate the step that slows you down](/guides/automate-the-bottleneck/) covers choosing a worthwhile first task.
 
 ## <span class="sec-no">02</span>Limit the tools it can use
 
-A job description tells the agent what you want. Permissions control which actions it can take. In [Herk's email incident](https://www.youtube.com/watch?v=42Y6z9KKRKc&t=203s), an agent picked up an unassigned task and sent an email intended for human review. The account illustrates two things to check: which tasks the agent can act on and whether it has permission to send.
+A job description tells the agent what you want. Permissions control which actions it can take. In [Herk's email incident](https://www.youtube.com/watch?v=42Y6z9KKRKc&t=203s), an agent picked up an unassigned task and sent an email intended for human review. Check which tasks the agent can pick up and whether it can send email.
 
-When connecting the inbox, review the access requested on the provider's permission screen. Keep only the access needed to read and draft. Check other routes too: blocking one send tool leaves a gap if the agent can use a command-line tool with the same account credentials. [Assume your agent uses every tool it has](/guides/assume-your-agent-uses-every-tool-it-has/) covers the access audit.
+When connecting the inbox, review the access requested on the provider's permission screen. Keep only the access needed to read and draft. Check other routes too: blocking one send tool leaves a gap if the agent can use a command-line tool with the same account credentials. [Limit what an agent’s tools can do](/guides/assume-your-agent-uses-every-tool-it-has/) covers the access audit.
 
 In Claude Code, [permission rules](https://code.claude.com/docs/en/permissions#manage-permissions) are enforced by the application. Instructions in a prompt or skill do not change those permissions. Service-side restrictions also matter when the agent can reach an account through several tools.
 
 Herk also recommends [using code for fixed rules](https://www.youtube.com/watch?v=42Y6z9KKRKc&t=304s). A date comparison or a required-field check can run as ordinary code. Reserve model judgment for steps such as interpreting a request. [Four shapes an AI workflow can take](/guides/four-shapes-an-ai-workflow-can-take/) helps choose how much of the process needs an agent.
 
-Match review to the consequence of an error:
+Decide who could be affected by a mistake and whether you could undo it.
 
 | Action | Boundary to consider |
 | --- | --- |
 | Create a private draft | Let the agent finish, then review before use. |
-| Send to customers | Require approval before the send, including the recipient list. |
+| Send to customers | Approve the message and recipient list before the agent sends it. |
 | Change shared records | Limit the records it can edit and preserve a way to restore them. |
 | Publish or deploy | Require the relevant checks and a separate approval for release. |
 
-Use the table as a starting point. Set limits according to who an error could affect and whether you can undo the action.
-
 ## <span class="sec-no">03</span>Check before handing work over
 
-Require the agent to check its output before presenting it. A website needs working controls and readable pages. A report needs supported claims. Ask for the check results as well as the artifact, so you can see what passed and what remains untested. [Give your coding agent a finish line](/guides/give-your-coding-agent-a-finish-line/) covers defining completion.
+Require the agent to check its output before presenting it. Ask the agent to try the website’s controls and show which ones worked. Open the page at desktop and phone widths to check that text stays visible without zooming or scrolling sideways. For a report, ask the agent to identify the source for each factual claim. Ask for the check results as well as the artifact, so you can see what passed and what remains untested. [Give your coding agent a finish line](/guides/give-your-coding-agent-a-finish-line/) covers defining completion.
 
 Use a fresh reviewer when the check calls for judgment. [Anthropic's best practices](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run) describe a reviewer that has not seen the conversation that produced the code. Give that reviewer the task, criteria, and output, without the author's explanation of why the output is good.
 
 For subjective work, first find out whether the reviewer agrees with you. Marchese describes [Herk's support-email example](https://www.youtube.com/watch?v=42Y6z9KKRKc&t=618s): a person marks 50 replies pass or fail, then the judging model is adjusted against those ratings. Recording yourself explaining each decision can help turn your preferences into usable criteria.
 
-Our recommendation is to keep some examples out of that adjustment process. Compare the judge's ratings with yours on those unseen examples, and inspect the bad replies it passes. Agreement on the examples used for tuning can overstate how well it handles new work. [Score your agent on known good answers](/guides/score-your-agent-on-known-good-answers/) covers repeatable evaluation.
+Save some replies for a separate check. Compare the judge’s ratings with yours on those unseen examples. Inspect bad replies it passed. See [Score your agent on known good answers](/guides/score-your-agent-on-known-good-answers/).
 
 [Anthropic's evaluation guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) distinguishes checks run by code, models, and people. It recommends checking model graders against human judgments and inspecting the actual result of an action. A plausible completion message does not prove that the intended change happened.
 
@@ -117,7 +115,7 @@ Swadia adds calendar access after reviewing the email agent's work, then schedul
 
 Trust applies to the task you checked. An agent that sorts email accurately has not yet demonstrated that it can cancel meetings. Before adding a responsibility, write its pass conditions and test representative cases, including missing inputs and tool failures.
 
-For the inbox agent, review every draft through a trial covering routine requests, missing facts, and tool failures. Before sampling routine drafts instead, confirm that the agent meets the written pass conditions on those cases and reports failures correctly. Keep approval before sending, and resume full review when you find an unacceptable draft or change the model, instructions, tools, or source data. [Keep Claude automations working](/guides/keep-claude-automations-working/) covers testing the actual scheduled run, including its access and failure reports.
+For the inbox agent, review every draft through a trial covering routine requests, missing facts, and tool failures. Once the agent passes those cases and reports failures correctly, you can review a sample of routine drafts. Every outgoing message still needs approval. Resume full review when you find an unacceptable draft or change the model, instructions, tools, or source data. [Keep Claude automations working](/guides/keep-claude-automations-working/) covers testing the actual scheduled run, including its access and failure reports.
 
 ## <span class="sec-no">05</span>Keep an owner and a run record
 
@@ -135,13 +133,13 @@ Keep a small record for each automation:
 | Run history | Inputs, tool actions, results, and failed checks needed to investigate an error |
 | Failure notification | Where a failed or incomplete run reaches the owner |
 
-Record the last human review separately from the last successful run. They answer different questions. If nobody reads an automation's output or responds to its failures, reconsider whether it should keep running.
+Record the last human review separately from the last successful run. If nobody checks the results or responds to failures, reconsider whether to keep running the task.
 
-## <span class="sec-no">06</span>Start proactive work narrowly
+## <span class="sec-no">06</span>Let the agent flag problems first
 
 Choose a recurring problem with a clear sign that something needs attention. Herk's [examples](https://www.youtube.com/watch?v=42Y6z9KKRKc&t=969s) include new meeting notes missing from a wiki, conflicting information, and tasks nearing a deadline. He reports better results with these small maintenance jobs than with broad strategic "co-founder" agents. That is his experience, not proof that every strategic use will fail.
 
-Separate finding a problem from changing something. A wiki checker can report a conflict with links to both passages. Rewriting the wiki requires another decision about authority and evidence. [Make your agents proactive](/guides/make-your-agents-proactive/) covers triggers; [Keep a growing knowledge base accurate](/guides/keep-a-growing-knowledge-base-accurate/) covers conflicting sources.
+Separate finding a problem from changing something. A wiki checker can report a conflict with links to both passages. Before allowing edits, decide who can approve a change and which source settles the disagreement. [Make your agents proactive](/guides/make-your-agents-proactive/) covers triggers; [Keep a growing knowledge base accurate](/guides/keep-a-growing-knowledge-base-accurate/) covers conflicting sources.
 
 <PullQuote
   quote="I still think there needs to be a human in charge of every automation."
@@ -151,9 +149,9 @@ Separate finding a problem from changing something. A wiki checker can report a 
   timestamp="17:31"
 />
 
-Herk [predicts more interaction between team members' agents](https://www.youtube.com/watch?v=42Y6z9KKRKc&t=1087s). Treat that as a forecast. For agents you connect today, name the human responsible at each handoff and state what the receiving agent may do with a request. A suggestion from another agent should not grant new access or permission to act.
+Herk [predicts more interaction between team members' agents](https://www.youtube.com/watch?v=42Y6z9KKRKc&t=1087s). For agents you connect today, name the human responsible at each handoff and state what the receiving agent may do with a request. A suggestion from another agent should not grant new access or permission to act.
 
-Use this original job card to make those decisions explicit:
+Use this prompt to write a job description for your agent:
 
 ```text
 Interview me about one recurring task I already do. Ask for missing facts before drafting the job card.
@@ -166,9 +164,7 @@ Do not connect accounts, change permissions, enable a schedule, or act on extern
 ```
 
 <Exercise>
-1. Pick one recurring task you already perform. Fill in the job card, including one good output and one unacceptable output.
-2. Inspect the agent's actual tools and account access. Remove routes to actions outside the job before running it.
-3. Run a small sample. Have the agent check the result, then review the output yourself. Record corrections and anything the checks missed.
-4. Save one recurring correction and test it on the failed example and another case. Record the owner and the date of this review.
-5. Choose one possible expansion. Write the additional checks and access it would require before deciding whether to grant it.
+1. Use the prompt above for one recurring task. Check the agent’s actual permissions and remove access it doesn’t need.
+2. Try the task on sample data. Compare the agent’s own checks with your review. Fix anything it missed before giving it more work.
+
 </Exercise>

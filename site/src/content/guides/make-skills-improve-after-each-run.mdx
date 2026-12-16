@@ -1,14 +1,14 @@
 ---
-title: Make skills improve after each run
+title: Improve a skill after a failed run
 description: 'Use failed runs to repair skill descriptions, scripts, and checks. Test each change before keeping it, with Harness Firmware as a working example.'
 track: agents
 level: practitioner
 number: 54
-minutes: 5
+minutes: 4
 tags: ['skills', 'verification', 'instruction files']
 objectives:
   - Locate a skill failure in its description, instructions, reference files, or code.
-  - Test whether a revised skill activates for the right requests and produces a checked result.
+  - Test whether the agent chooses the skill for the right requests and whether the result passes your checks.
   - Save a verified improvement in its project before considering wider reuse.
 prerequisites:
   - slug: expertise-you-can-install
@@ -38,13 +38,13 @@ selfCheck:
   - q: When should a correction become a shared template change?
     a: After it fixes the observed failure without breaking another known case, and review establishes that the lesson applies beyond the original project.
 status: published
-lastUpdated: 2026-09-13
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">A correction should change how the next task runs. Save the working code, repair the instruction that caused the mistake, and test the revised skill on the same input. Nate Herk's video connects these habits into a way to maintain skills. Our Harness Firmware gives the resulting changes a home in the repository.</p>
+<p class="lede">When you fix a mistake in a skill, save the failed example. Test the revised skill on that example and one it got right before.</p>
 
 ## <span class="sec-no">01</span>Find what failed
 
@@ -54,17 +54,17 @@ Keep the failed input and output. Then locate the cause:
 
 | What happened | What to change | What to check next |
 | --- | --- | --- |
-| The agent missed the skill | Description or skill discovery | The right skill loads for an ordinary request |
+| The agent missed the skill | Check whether the agent lists the skill and whether its description matches the request | The right skill loads for an ordinary request |
 | It repeated the wrong steps | Procedure in `SKILL.md` | The rerun follows the corrected sequence |
 | It lacked a required example | A linked reference file | The agent reads and applies that example |
 | It rewrote working code | Saved script and its invocation | The run calls the saved file |
 | It returned a defective result | Completion checks | The check detects the original defect |
 
-Change the file that caused the failure. [Turn repeated fixes into rules](/guides/turn-repeated-fixes-into-rules/) covers when an automated check can enforce a correction.
+[Turn repeated fixes into rules](/guides/turn-repeated-fixes-into-rules/) covers when an automated check can enforce a correction.
 
 ## <span class="sec-no">02</span>Reuse code, check skill choice
 
-At 1:26, Herk describes saving code used to style slides. Reusing a tested renderer removes one part the model would otherwise write again. New content can still overflow a slide, so inspect the rendered result on later runs.
+At 1:26, Nate Herk describes saving code used to style slides. The model can reuse the renderer instead of writing the styling code again. New content can still overflow a slide, so inspect the rendered result on later runs.
 
 The [Agent Skills specification](https://agentskills.io/specification) supports scripts, references, and assets beside `SKILL.md`. Document the script's inputs and dependencies, and tell the agent when to execute it. Verify the actual command used in the run log.
 
@@ -78,9 +78,9 @@ For a slide-making skill, try:
 
 The first two should select the skill; the third should leave it unused. Run these in fresh sessions and inspect which skill loaded. Naming the skill directly tests execution but bypasses this selection test.
 
-## <span class="sec-no">03</span>Define the evidence for done
+## <span class="sec-no">03</span>Choose checks before you start
 
-At 6:46, Herk turns to checking outputs before handing them over. Choose checks before generation so a plausible draft cannot quietly become the standard for passing.
+At 6:46, Herk turns to checking outputs before handing them over. Decide what counts as a pass before you see the first draft.
 
 | Output | Evidence to inspect |
 | --- | --- |
@@ -90,13 +90,13 @@ At 6:46, Herk turns to checking outputs before handing them over. Choose checks 
 
 An agent's opinion can flag confusing copy. A screenshot, source, or test result lets you examine the underlying defect. For automated retries, [Loop the agent until the work passes](/guides/loop-the-agent-until-the-work-passes/) explains how to use a pass or fail result.
 
-Set a limit on repair attempts before starting. Stop earlier if the checks pass or a missing tool or inaccessible source blocks the next check. Report the remaining gap. Repeating a review without new evidence can keep spending time on the same defect.
+Set a limit on repair attempts before starting. Stop earlier if the checks pass or a missing tool or inaccessible source blocks the next check. If a tool or source is unavailable, report which check you couldn’t run.
 
 ## <span class="sec-no">04</span>Keep the verified change
 
-Our [Harness Firmware](https://github.com/ryanportfolio/Harness-Firmware) template stores instructions, reusable skills, project notes, and verification rules alongside the work. This is our implementation of the maintenance approach, separate from the systems Herk discusses.
+Our [Harness Firmware](https://github.com/ryanportfolio/Harness-Firmware) template stores instructions, reusable skills, project notes, and verification rules alongside the work. Herk describes a different setup.
 
-Its `recall` skill consults project knowledge before unfamiliar work. `refine` turns observed friction into a small, reviewable change. Project facts live in committed reference files; a reusable procedure belongs in a skill. After human review, `sync-starter` can carry a generic improvement back to the template for future repositories.
+Harness Firmware’s `recall` skill consults project knowledge before unfamiliar work. If an agent keeps skipping a check, for example, use `refine` to propose a change to the instructions. Project facts live in committed reference files; a reusable procedure belongs in a skill. After human review, `sync-starter` can carry a generic improvement back to the template for future repositories.
 
 [Every new repo starts with your lessons](/guides/firmware-not-folklore/) explains the layered structure. The current template provides separate entry points for Claude Code and Codex. A shared file format still requires testing each agent's tools, paths, and permissions, as in [Compare AI agents on your own work](/guides/compare-ai-agents-on-your-own-work/).
 
@@ -110,7 +110,7 @@ Its `recall` skill consults project knowledge before unfamiliar work. `refine` t
 
 Keep an edit when it fixes the observed failure and still passes another known case. A successful run may require no change. Retain the earlier version and comparison evidence so an unsuccessful revision can be undone.
 
-This original prompt applies that review to an existing skill:
+Try this prompt on a copy of the skill:
 
 ```text
 Review this skill's latest run. Use the input, output, tool log, and my correction to identify the cause. Make the smallest supported change to the description, procedure, reference file, script, or completion check. Preserve the earlier version for comparison.
@@ -119,8 +119,7 @@ Rerun the failed case and one previously successful case. If the description cha
 ```
 
 <Exercise>
-1. Pick a skill that recently needed a correction. Save the request, output, and the exact defect you found.
-2. Choose the matching row in section 01. Write a check that would catch that defect, then use the prompt above on a copy of the skill to test a repair.
-3. Review the edit and run both saved cases. Compare the outputs and inspect the tool log for the expected file reads or script calls.
-4. Keep the revision only if the evidence supports it. Save the comparison with the project; propose wider reuse only when the lesson applies elsewhere.
+1. Take one failed request and write a check that would catch the mistake. Use the prompt above to try a repair.
+2. Compare both test results with the originals. Keep the edit only if it fixes the mistake and the other case still passes.
+
 </Exercise>

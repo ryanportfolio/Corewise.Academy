@@ -1,16 +1,16 @@
 ---
 title: Score your agent on known good answers
-description: 'One successful run proves an agent worked once. Collect real examples with answers a person already judged good, grade each run with a script or a judging model, and rerun the set after every change so you know whether it helped.'
+description: "Save examples with answers you’ve checked. Use them to compare agent runs and spot mistakes after a change."
 track: building
 level: practitioner
 number: 35
-minutes: 6
+minutes: 2
 tags: ['verification']
 objectives:
   - 'Explain why one successful run says almost nothing about an agent''s success rate across a hundred real runs.'
   - 'Assemble a scoring set from real examples of the task paired with answers a person already judged good.'
   - 'Choose between grading with a script and grading with a judging model, based on whether the check is objective.'
-  - 'Rerun the set after every prompt, tool, or model change, and keep the change only when the score improves.'
+  - 'Rerun the set after every prompt, tool, or model change, and review regressions before keeping the change.'
 prerequisites:
   - slug: loop-the-agent-until-the-work-passes
     note: That guide makes a single run check its own work before it stops. This one measures how often the runs succeed at all.
@@ -21,34 +21,26 @@ sources:
     timestamps: ['9:00', '9:08', '9:17', '9:24', '9:41', '9:58', '10:21', '10:38']
 selfCheck:
   - q: Your new support agent handled today's five tickets perfectly. What do you actually know about it?
-    a: 'That it worked five times on five inputs. The models inside it are non-deterministic: the same request can come back different on every run, and swapping the model changes the behavior again. Until it is scored against a larger set of real examples with known good answers, its success rate across a hundred real tickets is a guess.'
+    a: 'The five runs show how the agent answered five inputs. They do not show how often it succeeds across different inputs. Even the same request can produce different answers.'
   - q: When does grading need a judging model instead of a script?
-    a: 'A script grades anything objective: the number matched, the format is valid, the required fields are present. When deciding correctness takes reading and judgment (does this reply resolve the ticket the way the approved answer did), a second model compares the agent''s output against the known good answer and scores it. The judge grades against a reference a person approved, so it is not the agent grading its own work.'
+    a: 'Use a script for exact checks such as required fields or matching totals. For judgment, compare with a human-approved reference. Accept alternative replies that resolve the ticket, match the records, and follow policy.'
   - q: Why rerun the whole set after a change you are sure will help?
-    a: 'Because changes that look like sure improvements sometimes drop the score, and the set is how you find that out in testing instead of in front of customers. One rerun turns the hypothesis into a yes or no: the score went up, down, or held. That number is also what justifies moving an agent from development into real work.'
+    a: 'A change can help some cases and hurt others. Rerun the set, inspect new failures, and repeat the comparison if the difference is small or inconsistent.'
 status: published
-lastUpdated: 2026-08-04
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 import Chalk from '../../components/Chalk.astro';
 
-<Chalk>one good run is an anecdote</Chalk>
+<Chalk>test more than one example</Chalk>
 
-<p class="lede">
-An agent that works once is easy to build. You run it, the output looks right, you call it
-done. Nate Herk, who runs an AI automation agency and has spent five thousand hours building
-these systems, calls that the trap: one run proves the agent worked one time on one input.
-Before it touches real customers, you want a number, the share of a hundred real runs it gets
-right. This guide is the cheap way to get that number.
-</p>
+<p class="lede">Test your agent on examples with known answers before it handles customer work. Count how many it gets right and rerun the same checks after each change. Nate Herk recommends building toward a hundred cases.</p>
 
 ## <span class="sec-no">01</span>One run tells you almost nothing
 
-The models inside an agent are non-deterministic: ask the same model the same thing twice and
-the answers differ. Usually only the wording changes. Sometimes the answer itself changes. And
-when you swap the model for a newer one, the whole system reads its instructions differently.
+Run the same agent twice and the wording may change. So can the answer. A model swap can also change how the agent follows the same instructions.
 
 <PullQuote
   quote="you really have no idea what your success rate is going to be across 100 real runs"
@@ -66,38 +58,24 @@ inputs it will meet this month.
 
 ## <span class="sec-no">02</span>Collect known good answers
 
-The measuring tool is a scoring set: real examples of the task, each paired with an answer a
-person already judged good. Herk's agency built one for a support agent that had to look up
-the customer, search the database, and write a reply. They collected 500 replies humans had
-written and approved, and that became the standard the agent was measured against. He calls
-this a golden data set; the name matters less than where the answers come from.
+Build a scoring set, sometimes called a golden data set, from real tasks and human-approved answers. For an agent that looked up customers, searched a database, and wrote support replies, Herk's agency collected 500 approved human replies.
 
-The answers come from work already done. Past tickets and the replies that closed them. Past
-reports and the version that shipped. Twenty examples are enough to start, and the set gets
-more trustworthy as it grows.
+Start with 20 examples from work you already did: resolved tickets and their replies, or the original report requests and the reports you shipped. Add examples as the work changes.
 
 ## <span class="sec-no">03</span>Grade by script or by judge
 
-Scoring a run means comparing the agent's output to the known good answer. Who does the
-comparing depends on the check:
+Choose the grader based on what a human reviewer would check:
 
 | The check is | Grade it with |
 | --- | --- |
 | Objective (the number matched, the format is valid, the fields are present) | A script |
-| Judgment (does this reply resolve the ticket the way the approved one did) | A judging model |
+| Judgment (does this reply resolve the ticket accurately and follow policy, even if it differs from the approved answer) | A judging model |
 
-A judging model is a second model handed the agent's output, the known good answer, and the
-question "does this meet the bar". The judge compares against an answer a person approved,
-so the standard comes from a person and the agent never grades its own work. The design rule for both graders is the
-same one Herk uses: write down how a human reviewer would check this work, then automate that
-exact review. If your reviewer would test the number, script it. If your reviewer would read
-both replies and compare, that is the judge's job.
+Give a separate judging model the output, the human-approved answer, and the review criteria. Script any check you can verify exactly. Use the approved answer as a reference. Accept alternatives if they resolve the request, are supported by the records, and follow policy.
 
 ## <span class="sec-no">04</span>Rerun the set after every change
 
-Once the set exists, every change to the agent gets the same treatment: make the change, run
-all the examples, read the score. A new prompt line, a different tool setup, a model swap,
-each becomes a yes or no instead of a feeling.
+Rerun the whole set after a prompt, tool, or model change. Compare with the previous score and inspect newly failing cases. Repeat uncertain comparisons to check whether the change holds across runs.
 
 <PullQuote
   quote="You can't just base it on a gut feeling. You have to actually prove it."
@@ -107,26 +85,12 @@ each becomes a yes or no instead of a feeling.
   timestamp="10:21"
 />
 
-The reason to insist on the rerun: changes you are sure will help sometimes drop the score,
-and you would rather learn that from your own testing than from customers. The score is also
-what tells you the agent is ready to move from testing into real work, and it makes other
-decisions cheap. <a
-href="/guides/recheck-your-model-choices-each-release/">Recheck your model choices each
-release</a> asks you to re-test models as new ones ship; with a scoring set, that recheck is
-one rerun. The evaluator-separate-from-worker rule in <a
-href="/guides/automate-the-bottleneck/">Automate the step that slows you down</a> is the same
-idea for a single piece of handed-over work; the scoring set makes that evaluator repeatable.
+Use the score to flag regressions, then inspect which cases failed. Use the same examples to <a href="/guides/recheck-your-model-choices-each-release/">recheck your model choice</a>. See <a href="/guides/automate-the-bottleneck/">Automate the step that slows you down</a> for checking whether a worker’s reported result held up.
 
 <Exercise>
-1. Pick one agent you run and collect 20 real examples of its task, each with an output a
-   person already judged good (past tickets and their approved replies, past reports and the
-   shipped version).
-2. Write down how a human reviewer would check each output. Split the checks into objective
-   ones and judgment ones. Script the objective checks; give the judgment checks to a second
-   model that compares against the approved answer.
-3. Run the current agent over all 20 and record the score.
-4. Make one change you believe will help, rerun the set, and compare. Keep the change only if
-   the score improves.
+1. Collect 20 real inputs and human-approved answers for one agent.
+2. Write the review criteria. Script the exact checks and give the judgment calls to a separate model with the approved answers.
+3. Score the current agent. Make one change and rerun the same set. Inspect newly failing cases before keeping the change. If the difference is small or inconsistent, repeat the comparison.
 </Exercise>
 
 ## Further reading
