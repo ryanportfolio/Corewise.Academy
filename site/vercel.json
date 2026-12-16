@@ -20,6 +20,21 @@
       "source": "/guides/choose-the-right-claude-feature.md",
       "destination": "/guides/a-practical-guide-to-claudes-features.md",
       "permanent": true
+    },
+    {
+      "source": "/guides/when-to-steer-an-ai-agent-in-real-time",
+      "destination": "/guides/when-to-step-in-with-an-ai-agent/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/when-to-steer-an-ai-agent-in-real-time/",
+      "destination": "/guides/when-to-step-in-with-an-ai-agent/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/when-to-steer-an-ai-agent-in-real-time.md",
+      "destination": "/guides/when-to-step-in-with-an-ai-agent.md",
+      "permanent": true
     }
   ],
   "git": {

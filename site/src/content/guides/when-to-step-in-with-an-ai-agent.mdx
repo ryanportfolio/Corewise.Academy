@@ -1,0 +1,98 @@
+---
+title: When to step in with an AI agent
+description: Find out when to let an AI agent finish a draft and when a quick look at its choices can save you a rewrite.
+track: agents
+level: broad
+number: 74
+minutes: 3
+tags: ['delegation', 'verification']
+objectives:
+  - Spot a decision worth making before the agent starts drafting.
+  - Give a correction and check whether the agent applied it.
+  - Try a new use for the agent and see how it handles a missing fact.
+prerequisites:
+  - slug: delegate-to-your-agent-in-stages
+    note: Limit what the agent can change before you try a new task.
+sources:
+  - url: https://www.youtube.com/watch?v=7H-_TUMqiQA
+    creator: Greg Isenberg with Dan Shipper
+    video: ChatGPT's Skydive Just Changed How I'll Use My Computer
+    timestamps: ['14:23', '15:09']
+  - url: https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex
+    creator: OpenAI
+    video: ChatGPT Work and Codex
+selfCheck:
+  - q: You already know you want to ask about the support desk. Do you need to see two stories before the agent drafts the questions?
+    a: Skip that pause. Give the agent the topic up front and review the questions when they're ready.
+  - q: The founder changed the signup form. What's wrong with asking how many more people signed up?
+    a: It assumes signups went up. Ask what happened after the change and let the founder tell you.
+  - q: The agent writes good questions. How could you find out whether it can handle an interview that goes off script?
+    a: Play the guest and say you don't know the answer. Listen for a follow-up you can answer from experience.
+status: published
+lastUpdated: 2026-12-16
+---
+
+import Exercise from '../../components/Exercise.astro';
+
+<p class="lede">You're interviewing a startup founder tomorrow. You ask your AI agent to read the founder's recent posts and prepare three questions. It comes back with three good questions about the decision to double prices.</p>
+
+Then you spot a post the agent passed over. The founder spent a week answering support tickets. By Friday, the team had changed the signup form.
+
+You host a podcast for people who run support teams. There's your interview.
+
+## <span class="sec-no">01</span>Pick the story first
+
+Next time, ask to see the stories first.
+
+```text
+Find two stories in the founder's recent posts that would interest people who run support teams. Show me both before you write any questions.
+```
+
+In [ChatGPT's Skydive Just Changed How I'll Use My Computer](https://www.youtube.com/watch?v=7H-_TUMqiQA&t=909s), Dan Shipper compares working with an agent to driving with assistance. In his example, the car follows the route. When the highway splits, he uses the turn signal to choose which way to go.
+
+Once you've picked the story, let the agent draft the questions.
+
+## <span class="sec-no">02</span>Catch a bad assumption
+
+Suppose you're working by voice and the agent starts reading out its questions:
+
+**You:** Let's go with the support story. Read me your questions.
+
+**Agent:** How much did the new form improve signups?
+
+**You:** We don't know that signups improved. Ask what prompted the change.
+
+**Agent:** What made you decide to change the signup form?
+
+The first question assumes signups went up. The second asks why the team changed the form. The founder might remember the exact ticket that persuaded the team to act.
+
+In ChatGPT Voice, you can interrupt to make that correction out loud, as OpenAI explains in [ChatGPT Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex). If your agent only takes instructions between replies, ask for one question at a time. Check the revised question before you move on.
+
+ChatGPT Voice has the same permissions as when you type. Interrupting a reply won't undo an action. If the agent can send messages, check what it already sent. See [Delegate to your agent in stages](/guides/delegate-to-your-agent-in-stages/) for ways to limit what it can do.
+
+## <span class="sec-no">03</span>Could it run a rehearsal?
+
+Shipper suggests [exploring what an agent can do](https://www.youtube.com/watch?v=7H-_TUMqiQA&t=863s) before deciding where to use it. Say you're happy with the questions. What happens if you hand the interview over to the agent and play the founder yourself?
+
+**Agent:** What happened to signups after you changed the form?
+
+**You:** I don't know. We haven't checked yet.
+
+If the agent asks, "What do you remember about the first ticket you answered?" you can answer from experience. Let it keep going.
+
+If it asks, "Why do you think signups went up?" step in. Remind it that nobody has checked yet.
+
+You could spend an hour polishing the original questions and still have no idea how the agent handles a guest who can't answer. Two minutes in the guest's seat will give you a clue.
+
+## <span class="sec-no">04</span>Try it on your own work
+
+<Exercise>
+
+1. Ask the agent to write a weekly update from sample notes. Use a chat where it can't send or publish anything. Let it finish.
+2. In a fresh chat, give the same agent the same notes and request. This time, ask it to suggest two things to lead with. Pick one and let it write the update.
+
+Did picking the opening save you enough rewriting to make the pause worthwhile?
+
+</Exercise>
+
+If you know what you want, say so up front. If you need to see the options first, that's where to pause.
