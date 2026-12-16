@@ -4,7 +4,7 @@ description: 'Correct a running task, check a remote handoff, and ask for eviden
 track: agents
 level: practitioner
 number: 59
-minutes: 6
+minutes: 5
 tags: ['claude code', 'delegation', 'planning']
 objectives:
   - Send a correction that preserves the original task and states what changes.
@@ -33,25 +33,25 @@ selfCheck:
   - q: You remember a compatibility requirement while Claude Code is working. What should the follow-up say?
     a: State the new requirement and whether it changes the original result. Ask Claude to update its task file and the relevant check.
   - q: A remote session is running and TASKS.md has checked boxes. What still needs checking?
-    a: Confirm that the session received the whole task and compare completed items with changed files and check output. Ask what could break if merged and which risks remain unverified.
+    a: Ask the session to restate the result, remaining checks and approval limits. Compare its reported progress with changed files and check output. Ask what could break if merged and which risks remain unverified.
   - q: Does an instruction to keep going authorize a deployment?
     a: No. The request and permission controls still determine which actions are allowed. Keep deployment approval explicit.
 status: published
-lastUpdated: 2026-09-24
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">A long coding task can lose a requirement when you add a correction, or end with a summary that leaves the next step undone. Keep the current plan in a file, state which work may continue, and ask for a report that separates finished work from decisions waiting on you.</p>
+<p class="lede">Keep the current plan in <code>TASKS.md</code>. When you correct a running task, say what changes and what still applies. Before accepting the result, check what ran, what could break, and what still needs your approval.</p>
 
-Claude Code educator Duncan Rogoff demonstrates these habits in [How Anthropic Engineers Actually Use Claude Opus 5.5](https://www.youtube.com/watch?v=WKVcnfE_9Kw). His walkthrough draws on Addy Osmani's [Anthropic playbook](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/). This guide applies their advice to an active coding task. For the initial request, start with [Give your coding agent a finish line](/guides/give-your-coding-agent-a-finish-line/).
+Claude Code educator Duncan Rogoff demonstrates these habits in [How Anthropic Engineers Actually Use Claude Opus 5.5](https://www.youtube.com/watch?v=WKVcnfE_9Kw). His walkthrough draws on Addy Osmani's [Anthropic playbook](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/). For the initial request, start with [Give your coding agent a finish line](/guides/give-your-coding-agent-a-finish-line/).
 
 ## <span class="sec-no">01</span>Correct the active task
 
-In Claude Code, type a follow-up and press Enter while the agent works. The playbook documents this way to [add a requirement mid-run](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/#add-to-a-running-task); Rogoff demonstrates the idea at [3:37](https://www.youtube.com/watch?v=WKVcnfE_9Kw&t=217s).
+To [add a requirement mid-run](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/#add-to-a-running-task), type a follow-up in Claude Code and press Enter while the agent works. Rogoff demonstrates this at [3:37](https://www.youtube.com/watch?v=WKVcnfE_9Kw&t=217s).
 
-Make the relationship to the original request explicit. This original follow-up adds a compatibility requirement:
+Say whether the correction changes the requested result:
 
 ```text
 Continue the client migration. Keep the old endpoint names as aliases because existing callers still use them. Add tests that call those old names and update TASKS.md before continuing. The requested result is still a local patch ready for review.
@@ -61,9 +61,9 @@ Check that the next update includes the correction. If the new requirement confl
 
 ## <span class="sec-no">02</span>Save progress with evidence
 
-Rogoff recommends [a task list saved in a file](https://www.youtube.com/watch?v=WKVcnfE_9Kw&t=385s). The playbook names `TASKS.md`: a file remains available when Claude Code summarizes older conversation turns. Ask the agent to update the file as it works and reread it when resuming.
+Ask Claude to update [`TASKS.md`](https://www.youtube.com/watch?v=WKVcnfE_9Kw&t=385s) as it works and reread it when it resumes. The file remains available after Claude summarizes older messages.
 
-Our recommendation is to record evidence beside each completed item:
+Record evidence beside each completed item:
 
 | Item | Record in the task file |
 | --- | --- |
@@ -74,9 +74,9 @@ Our recommendation is to record evidence beside each completed item:
 
 A checked box is a progress claim. Compare it with the files and check output. [Guardrails for hours-long agent runs](/guides/guardrails-for-long-runs/) covers saved context and fresh review in more depth.
 
-## <span class="sec-no">03</span>Name the stops you want
+## <span class="sec-no">03</span>Say when Claude must ask
 
-The playbook recommends a short `CLAUDE.md` rule to prevent status reports from ending work that can continue. Keep permission prompts enabled for destructive commands. Rogoff also makes the boundary explicit:
+The playbook recommends a short `CLAUDE.md` rule to prevent status reports from ending work that can continue. Keep permission prompts enabled for destructive commands.
 
 <PullQuote
   quote="stop and ask only when you can't continue without me"
@@ -86,7 +86,7 @@ The playbook recommends a short `CLAUDE.md` rule to prevent status reports from 
   timestamp="5:40"
 />
 
-He also names destructive actions and changes outside the repository as reasons to ask. This original rule keeps those limits and specifies the final report:
+Require approval for destructive actions and changes outside the repository. Specify what the final report should include:
 
 ```text
 Continue reversible work already covered by my request. Give progress updates while taking the next available action. Keep TASKS.md current, including corrections, completed checks, and blocked checks.
@@ -102,7 +102,7 @@ Put lasting project rules in `CLAUDE.md` and task-specific requirements in the r
 
 A remote session needs the task, access, and checks required to finish it. Developer Theo adds a worked example in [Getting the most out of Opus 5.5](https://www.youtube.com/watch?v=ejjBbaq9RmY), his commentary on the same Anthropic playbook. He [moves a coding task to another computer](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=318s) so browser automation can run without interrupting his laptop use.
 
-His request names what the agent may do and when it should ask for help. For your own handoff, specify:
+For your own handoff, specify:
 
 | Handoff detail | What to name |
 | --- | --- |
@@ -112,13 +112,13 @@ His request names what the agent may do and when it should ask for help. For you
 | Local limits | Whether the agent may open windows or control your current machine |
 | Blocker | Ask if the destination or required tools fail, before choosing a different setup |
 
-Theo [explicitly permits the configuration transfer](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=378s) and [invites questions if the move fails](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=482s). Keep that permission specific to the destination and task. [Assume your agent uses every tool it has](/guides/assume-your-agent-uses-every-tool-it-has/) covers how available tools affect those limits.
+Theo [explicitly permits the configuration transfer](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=378s) and [invites questions if the move fails](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=482s). Keep that permission specific to the destination and task. [Limit what an agent’s tools can do](/guides/assume-your-agent-uses-every-tool-it-has/) covers how available tools affect those limits.
 
-Check that implementation continues after setup. Theo discovers that the [new session stopped after phase zero](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=564s), despite receiving a plan with later phases. Our recommendation is to record setup and implementation separately in `TASKS.md`, then confirm that the receiving session has the full finish condition and approval boundaries.
+Theo found that the [new session stopped after phase zero](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=564s) despite receiving a plan with later phases. Record setup and implementation separately in `TASKS.md`. Ask the remote session to restate the requested result, remaining checks and actions that need approval. Compare its first implementation update with the changed files.
 
-## <span class="sec-no">05</span>Avoid max effort by default
+## <span class="sec-no">05</span>Compare effort on the same task
 
-Theo recommends high or xhigh for Opus 5.5 and [warns against max effort](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=777s). In his Skatebench comparison, max used far more tokens and time for a small accuracy gain:
+Theo [starts with high or xhigh](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=869s) for Opus 5.5. His [Skatebench comparison](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=777s) covers only xhigh and max:
 
 | Reported result | xhigh | max |
 | --- | --- | --- |
@@ -126,15 +126,13 @@ Theo recommends high or xhigh for Opus 5.5 and [warns against max effort](https:
 | Average response time | 6 seconds | 50 seconds |
 | Accuracy | 78% | 79% |
 
-These are Theo's reported results on one benchmark. They support trying high or xhigh first; they do not establish that max is never useful. He [uses either high or xhigh in his own work](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=869s). Compare effort settings on your task using the same completion check, and record quality, time, and token use. [Recheck your model choices each release](/guides/recheck-your-model-choices-each-release/) covers that comparison.
-
-For other ways to reduce token use during long runs, use our [practical token-saving guide at savetokens.tips](https://savetokens.tips/guide). It covers shorter replies, scoped file reads, command-output filtering, and model routing.
+Compare settings on your own task using the same completion check. Record quality, time and token use. [Recheck your model choices each release](/guides/recheck-your-model-choices-each-release/) covers that comparison.
 
 ## <span class="sec-no">06</span>Ask what could break
 
-The playbook recommends reading what Claude needs from you before the rest of its final report. Resolve that decision, then compare the claimed result with the checks you requested.
+Read any requests for a decision first. Check the evidence before approving a change.
 
-Theo adds a useful question when returning to an old task: [what are the risks of merging this code today?](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=1314s) Ask for the failure and its evidence. This original follow-up turns the answer into a review request:
+Theo adds a useful question when returning to an old task: [what are the risks of merging this code today?](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=1314s) Ask for the failure and its evidence:
 
 ```text
 What could break if we merged this change today? For each risk, name the affected behavior, the evidence, and the check that would confirm or rule it out. Separate confirmed problems from unverified concerns. Say which checks could not run and what they need. This is a review request; do not merge.
@@ -142,14 +140,15 @@ What could break if we merged this change today? For each risk, name the affecte
 
 Give the reviewer the tools needed to test those concerns. Theo [names missing hardware, environment variables, and subjective judgments](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=1479s) as reasons a claim may remain unverified. Anthropic's [verification guidance](https://code.claude.com/docs/en/best-practices#give-claude-a-way-to-verify-its-work) recommends checks that return observable results, such as tests or screenshots.
 
-For a large audit, request the division of work explicitly. Theo [reports that permission to use subagents can still leave the work unsplit](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=1242s). Name the separate areas to review and require evidence from each. [Split big AI tasks into steps and checks](/guides/split-big-ai-tasks-into-steps-and-checks/) covers that division of work.
+For a large audit, assign each reviewer an area and ask for evidence from each. Theo found that Claude [sometimes did the whole review itself](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=1242s) even when he allowed it to use subagents. [Split big AI tasks into steps and checks](/guides/split-big-ai-tasks-into-steps-and-checks/) covers how to assign the work.
 
 A second model can provide another review. Theo [finds value in switching model families](https://www.youtube.com/watch?v=ejjBbaq9RmY&t=1350s), while acknowledging that reviewers also report problems that do not matter. Treat each finding as a claim to verify against the code and a reproducible failure. Extra reviewers do not establish correctness by agreeing.
 
 <Exercise>
-1. Choose a local coding task with a check you can run. State the requested result, approval boundaries, and instruction to keep `TASKS.md` current.
-2. While the agent works, add one relevant compatibility requirement. Check that the file and planned verification reflect it.
-3. Read the final report's blocked and unverified items first. Ask what could break if merged today, then compare one claimed result or risk against the changed code and check output. Record any mismatch before approving the result.
+1. Give the agent a small local task and ask it to keep `TASKS.md` current. Add one requirement while it works.
+2. Check that the file reflects the change. Compare the final report with the actual check output for that requirement.
 </Exercise>
 
-Read Addy Osmani's full Anthropic playbook: [Getting the most out of Opus 5.5 in Claude and Claude Code](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/).
+## Further reading
+
+- [Save Tokens · Reduce token use during long runs](https://savetokens.tips/guide)

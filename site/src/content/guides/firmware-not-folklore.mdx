@@ -1,125 +1,81 @@
 ---
 title: Every new repo starts with your lessons
-description: AI Firmware is a boot layer of kernel rules, installable skills, and committed memory that makes every new agent repo start senior instead of relearning old lessons.
+description: "Save project rules, reusable skills and reference notes in a starter repository so future projects can use them."
 track: agents
 level: broad
 number: 12
-minutes: 7
+minutes: 3
 tags: ['instruction files', 'skills', 'claude code', 'codex']
 objectives:
-  - 'Explain the firmware split (kernel, skills, memory, hooks, sync) and the token-cost problem each layer solves.'
-  - Spawn a configured agent project from the AI Firmware template and initialize it with a single command.
+  - 'Explain when the instructions, skills, reference files, and hooks are used, and why the standing instructions stay short.'
+  - 'Create and initialize a project from the AI Firmware template.'
   - 'Sort a new durable lesson into its correct layer: kernel rule, on-demand skill, or committed reference memory.'
-  - Pull template improvements into a spawned repo, and push a generic fix back, so every project inherits the lesson.
+  - 'Pull template updates into a project and propose a reusable fix to the template.'
 prerequisites:
   - slug: expertise-you-can-install
-    note: Assumes you know what an installable skill is. Firmware is the whole boot layer, not a single skill.
+    note: Assumes you know what an installable skill is. The template includes skills as well as project instructions.
 sources: []
 selfCheck:
   - q: Why keep the kernel small when the model could easily read a much larger rules file?
-    a: 'Because always-loaded files are a per-request tax: every rule in the kernel rides along on every single request, whether or not it is relevant. The discipline is keeping the level right: only safety and process rules that apply everywhere stay always-loaded; topical detail moves to skills and reference files that load on demand, and the template ships a script that measures the always-loaded token weight so bloat is visible.'
+    a: 'Standing instructions are included on every request. Keep only rules that apply across tasks. The template includes a script that counts their tokens.'
   - q: What breaks when lessons live in chat transcripts instead of committed memory?
-    a: They stop traveling. A transcript stays on one machine and is gone when the session ends; the next session, the next repo, and the cloud sandbox all start dumb and relearn the same gotcha. Committed reference files travel with every clone, survive memory resets, and are read by whichever agent opens the project next.
+    a: 'A new session or another project may lack the earlier conversation. Committed reference files accompany every clone, so the next agent can consult them.'
   - q: Why does the template draw a hard boundary between the Claude Code and Codex agents instead of sharing everything?
-    a: 'Because automation is only safe in the runtime built for it: session hooks and auto-commit rules that are correct under Claude Code become unsafe commands if another agent inherits them blindly. So Codex gets its own instruction boundary and thin adapters that point to the same master skill files. The playbooks are shared; the automation stays with Claude Code only.'
+    a: 'An automated command written for one runtime can be unsafe if another agent inherits it without checking. The agents share skill files, but Claude Code keeps its own hooks and auto-commit rules.'
 status: published
-lastUpdated: 2026-07-17
+lastUpdated: 2026-12-15
 ---
 
 import Exercise from '../../components/Exercise.astro';
 import Chalk from '../../components/Chalk.astro';
 import FirmwareCta from '../../components/FirmwareCta.astro';
 
-<Chalk>one repo learns; the next should not start dumb</Chalk>
+<Chalk>save repeatable fixes in your project template</Chalk>
 
-<p class="lede">
-Watch what happens to agent setups over 6 months. One repo learns a better debugging loop.
-Another learns a deployment gotcha that cost 3 hours. A third learns which standing rules
-are worth their token weight and which are not. And all of it stays where it happened: folklore,
-locked in transcripts and one-off prompt files, relearned from scratch by every new project.
-<a href="https://github.com/ryanportfolio/AI-Firmware">AI Firmware</a> is the counter-move: a
-portable boot layer that sits under the work, small enough to stay out of the way, structured
-enough to shape how an agent boots, remembers, checks itself, and ships.
-</p>
+<p class="lede">Keep standing instructions short. Put task procedures in skills and lessons you only need occasionally in reference files. <a href="https://github.com/ryanportfolio/AI-Firmware">AI Firmware</a> gives new projects a place to store all three.</p>
 
 ## <span class="sec-no">01</span>The firmware split
 
-The design answers a tension every agent setup hits. Put everything in the prompt and every turn
-gets heavier: always-loaded instructions are a tax paid on 100% of requests. Store nothing
-and every project repeats every mistake.
+Keep universal rules short and load everything else only when it helps. Store nothing
+and each repo repeats the same mistakes; load everything and each request costs more.
 
 > “Always-loaded instructions are a tax paid on every single request.”
 
-Firmware splits the difference by giving each kind of
-knowledge the cheapest home that still works: a **kernel** of standing rules that stays small
-and always loaded (safety and process rules that apply everywhere, only); **skills** that hold the long
-playbooks and load only when a task triggers them; **committed reference memory** that keeps
-project knowledge out of the chat transcript and inside the repo, where it travels with every
-clone; **session hooks** that run cheap startup checks; and **sync scripts** that move reusable
-improvements between projects. The template even ships a script that measures the always-loaded
-token weight, so the cost of a fat kernel is a number; auditing and shrinking
-that same per-turn tax is the job of <a href="/guides/stop-hitting-your-token-limit/">Stop hitting your token limit</a>. Two of these layers have
-whole guides of their own: <a href="/guides/expertise-you-can-install/">Expertise you can
-install</a> on skills, and <a href="/guides/give-your-agent-a-memory/">Give your agent a
-memory</a> on memory that persists.
+The template includes a script that counts the tokens in the standing instructions. <a href="/guides/stop-hitting-your-token-limit/">Make your Claude Code allowance last</a> explains what to cut when those instructions grow.
 
-The split in one view:
+See <a href="/guides/expertise-you-can-install/">Expertise you can install</a> for skills and <a href="/guides/give-your-agent-a-memory/">Give your agent a memory</a> for reference files.
 
 | Layer | When it loads | What belongs there |
 | --- | --- | --- |
 | Kernel | Every turn, so it stays small | Safety and process rules that apply everywhere |
 | Skills | On demand, when a task triggers them | Long playbooks and repeatable procedures |
 | Reference memory | When consulted, committed to the repo | Project quirks, pitfalls, commands |
-| Session hooks | At boot | Cheap startup checks and drift nudges |
+| Session hooks | At boot | Check for template updates at startup |
 | Sync scripts | When you run them | Improvements moving between projects |
 
-The sorting rule that falls out of the split: when a lesson proves durable, ask which layer it
-belongs to. Discipline that applies everywhere goes in the kernel (rarely). A repeatable procedure becomes
-a skill. A project quirk goes to reference memory. Getting this wrong in either direction costs
-you: always-loaded rules you rarely need, or on-demand files the agent forgets to consult.
+Where should you save a lesson? Put rules that apply across tasks in the standing instructions. Save repeatable procedures as skills and project-specific facts in reference files.
 
 ## <span class="sec-no">02</span>What ships in the box
 
-The template arrives with thirty-four skills, the installable playbooks an agent loads and
-follows (<a href="/guides/expertise-you-can-install/">Expertise you can install</a> covers them in full). The most important ones: **recall**, which routes durable project knowledge
-(pitfalls, commands, architecture) into committed reference files and consults them before
-unfamiliar work; **verification-before-completion**, which demands evidence before any claim
-that something works; **systematic-debugging**, which forces reproduction before fixes;
-**caveman**, the token-saving prose mode that <a href="/guides/thinking-on-a-budget/">Thinking on a budget</a> unpacks; and **init-project**, the guided setup that
-configures a fresh project. Around the skills sit the session hooks: every boot re-asserts the
-active defaults and quietly checks whether the template has improved since the repo was spawned.
+The template includes skills you can load on demand. <a href="/guides/expertise-you-can-install/">Expertise you can install</a> explains how they work. For example:
 
-The box also holds a second agent. Claude Code gets the full system: kernel, hooks, skills,
-automation. Codex gets a deliberate boundary: its own instruction file and thin adapters that
-point to the same master skill files, generated by a sync script rather than maintained by
-hand. One source of truth for the playbooks; no leaked automation. Codex shares the same master skill files but not the automation, so it cannot inherit an auto-commit or hook rule that is unsafe in its runtime.
+- `recall` saves project commands and pitfalls in reference files and consults them before unfamiliar work.
+- `verification-before-completion` asks for evidence before the agent claims the work is done.
+- `systematic-debugging` asks the agent to reproduce a problem before fixing it.
+- `caveman` shortens the agent’s prose, as <a href="/guides/thinking-on-a-budget/">Thinking on a budget</a> explains.
+- `init-project` guides setup for a new project.
 
-## <span class="sec-no">03</span>Start fast, learn as a group
+Claude Code and Codex have separate instruction files. A sync script generates files that point Codex to the shared skills. Claude Code’s session hooks and auto-commit rules stay with Claude Code so Codex does not inherit commands written for another runtime.
 
-Setup is deliberately near-instant: create a repository from the template, open it, run one
-command, and be working inside 5 minutes. The initializer detects the languages and tools, asks a short round of questions about verification
-and deployment, seeds the reference files, prunes the skills that don't apply, and commits the
-result. From the first turn, the new project has the full discipline installed. It starts senior.
+## <span class="sec-no">03</span>Set up and sync a project
 
-The part that compounds is the sync. Spawned projects freeze the template at spawn date, but the
-template keeps improving, so a hook checks every 7 days whether the shared setup has drifted, and the
-sync skill closes the gap in both directions: pull the template's improvements into the project,
-or push a lesson that proved generic back up to the template, where every future spawn, and
-every synced sibling, inherits it. That is the whole thesis in one loop.
+Create a repository from the template. Open Claude Code in the new repository and run `/init-project`. The initializer detects project settings and asks about anything important it cannot determine, such as how you verify changes or where you deploy. Ask it to draft the changes first if you want to review them before it edits the files. The current template does not remove skills or commit changes by default.
 
-> “A gotcha hit once, in one repo, becomes firmware everywhere.”
-
-Folklore evaporates; firmware accumulates.
+A new project starts with a copy of the template. A hook checks for updates every seven days. Run `/sync-starter` in the project and ask it to show available updates, then pick which to pull. To contribute a reusable fix, ask the same skill to propose it upstream. Other projects can pull it after it is reviewed and merged into the template.
 
 <Exercise>
-1. Create a project from the <a href="https://github.com/ryanportfolio/AI-Firmware">AI Firmware</a>
-   template and run its initializer. Time it: the point is that starting senior costs about
-   5 minutes, not an afternoon.
-2. The next durable gotcha you hit, sort it deliberately: kernel, skill, or reference memory?
-   Save it to the layer you chose and write one sentence on why that layer.
-3. Find one improvement in your spawned repo that is generic rather than project-specific. Push
-   it back to the template with the sync skill, then pull it into a second project: watch one
-   lesson spread to every project.
+1. Create a project from the <a href="https://github.com/ryanportfolio/AI-Firmware">AI Firmware</a> template and run `/init-project` from Claude Code in the new repository. Ask to see the proposed configuration before it edits the files.
+2. Save one lesson in the kernel, a skill, or reference memory. Write why it belongs there.
 </Exercise>
 
 <FirmwareCta />

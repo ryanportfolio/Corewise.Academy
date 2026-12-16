@@ -4,7 +4,7 @@ description: 'Choose where Claude should work, what it should make, which instru
 track: foundations
 level: broad
 number: 66
-minutes: 14
+minutes: 13
 tags: ['claude code', 'model choice', 'skills', 'memory', 'automation', 'agent safety']
 objectives:
   - Distinguish model choice, effort, context capacity, and usage limits.
@@ -101,49 +101,49 @@ selfCheck:
   - q: Claude knows how to write your weekly report but cannot read the sales system. Do you need another skill?
     a: 'First check access. A skill supplies the procedure; a connector supplies tools for reaching the sales system. An exported sample file may be enough for the first run.'
   - q: A subagent returns only a short summary. Does that mean its research used no tokens?
-    a: 'No. Its separate context keeps the research out of the main conversation, but the subagent makes its own model requests and consumes usage.'
+    a: 'No. Its separate context keeps the research out of the main conversation, but the subagent makes its own requests, which count toward your plan’s limits.'
   - q: You want a report every Monday while your laptop is off. Is a local /goal enough?
     a: 'No. A goal keeps one session working toward a finish condition; it does not schedule next Monday or move the session to the cloud. Use a cloud scheduled task and verify its access to the inputs.'
 status: published
-lastUpdated: 2026-11-05
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">To turn weekly sales exports into a report, Claude needs the files, instructions for calculating the totals, and an output you can review. Each feature handles a different part of that job. Choose the feature by what is missing.</p>
+<p class="lede">Use a connector if Claude needs data from another service, a skill if you repeat the same steps, and a dashboard if you need to track changing numbers.</p>
 
-Nate Herk's [Every Claude 2.0 Concept Explained for Non-Coders](https://www.youtube.com/watch?v=tcb5q_6jwvY) groups Claude's features by models, apps, outputs, saved context, and independent work. "Claude 2.0" is his nickname for recent changes, not a model name. The distinctions below follow that grouping, with product details checked on October 30, 2026.
+The categories follow Nate Herk’s [Every Claude 2.0 Concept Explained for Non-Coders](https://www.youtube.com/watch?v=tcb5q_6jwvY). “Claude 2.0” is his nickname for recent changes. Product details checked October 30, 2026.
 
-Austin Marchese's [7 NEW Claude Features To Get You Ahead of 99% of People Using AI](https://www.youtube.com/watch?v=BgbJFggbTVE) adds practical uses for Google Workspace, dashboards, mods, and remote sessions. Those additions were checked against Anthropic's documentation on November 5, 2026.
+Examples from Austin Marchese’s [feature walkthrough](https://www.youtube.com/watch?v=BgbJFggbTVE) cover Google Workspace, dashboards, mods and remote sessions. We checked those features against Anthropic’s documentation on November 5, 2026.
 
-## <span class="sec-no">01</span>Separate the settings
+## <span class="sec-no">01</span>Choose a model and effort level
 
-Model choice and effort answer different questions. Haiku, Sonnet, Opus, and Fable are model names; effort controls how much work the chosen model spends on a response. Anthropic's [model settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings) let you change them separately.
+Choose a model (Haiku, Sonnet, Opus or Fable), then adjust how much effort it spends on a response. Anthropic’s [model settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings) let you change each separately.
 
 | Term | What it controls | What to check |
 | --- | --- | --- |
-| Model | Which model performs the task | Whether it can produce an acceptable result on your actual work |
-| Effort | How much work that model spends responding | Whether more effort improves the result enough to justify the time and usage |
+| Model | Which Claude model answers your request | Whether it can produce an acceptable result on your actual work |
+| Effort | How much effort the model puts into its answer | Whether more effort improves the result enough to justify the time and usage |
 | Token | A unit of text processed by the model | Input as well as output contributes to usage |
 | Context window | How much information a model can work with at once | Files, instructions, conversation, and room for the response |
 | Usage limit | How much work your plan permits over time | Your current allowance and reset time |
 
 Herk's [seven-workflow comparison](https://www.youtube.com/watch?v=tcb5q_6jwvY&t=82s) favored Sonnet for clearly specified tasks and Opus for vague planning work. Treat that as a reason to compare models on your own tasks, rather than assuming a more expensive model will win.
 
-Herk also [reports a comparison on one task](https://www.youtube.com/watch?v=tcb5q_6jwvY&t=223s) where extra-high effort beat max: roughly 90 minutes and $26 versus 150 minutes and $50, with bugs remaining at max. Those are his reported results for that task. They do not establish the best setting for yours.
+In [one of Herk’s tests](https://www.youtube.com/watch?v=tcb5q_6jwvY&t=223s), extra-high effort took about 90 minutes and cost $26. Max took 150 minutes, cost $50 and left bugs.
 
 Anthropic's [effort guidance](https://academy.claude.com/tutorials/choosing-the-right-effort-level-in-claude-code) starts at the model's default and adjusts based on results. Ultracode also coordinates work across agents; it is a separate setting, not another effort level.
 
 For a hard decision within a larger task, Claude Code's [advisor tool](https://code.claude.com/docs/en/advisor) lets the main model consult a stronger model. [Recheck your model choices each release](/guides/recheck-your-model-choices-each-release/) covers comparing settings on work you can judge.
 
-Try a cheaper model on a copy of work you have already checked. Marchese [suggests testing Haiku 5.5 on your own task](https://www.youtube.com/watch?v=BgbJFggbTVE&t=720s). For the sales report, compare its totals, missing-data warnings, and drafting time with your current model. Count retries and corrections when comparing cost.
+Try a cheaper model on a copy of work you have already checked. Marchese [suggests testing Haiku 5.5 on your own task](https://www.youtube.com/watch?v=BgbJFggbTVE&t=720s). Run Haiku 5.5 and your current model on the same weekly sales report. Compare their totals, missing-data warnings, and drafting time. Count retries and corrections when comparing cost.
 
 As of November 5, 2026, [Haiku 5.5's standard API rates](https://platform.claude.com/docs/en/models/haiku-5-5/overview) are $0.10 per million input tokens and $0.50 per million output tokens for prompts up to 100,000 tokens. Above that threshold, the rates are $0.50 and $2.50. These rates apply when software sends requests through Claude's API. Your Claude app subscription has a separate allowance.
 
 A large context window does not give unlimited usage. Anthropic's [limits documentation](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) distinguishes context capacity from shared usage across Claude products. Most paid plans have five-hour and weekly limits; verified Ultra accounts are exempt from the five-hour limit. Context capacity varies by model and product.
 
-Check **Settings > Usage** before buying more capacity. [Usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans) pay for work beyond included limits. The monthly API credits included with Max and Ultra are separate and do not pay for extra usage inside Claude or Claude Code. [Stop hitting your token limit](/guides/stop-hitting-your-token-limit/) covers reducing unnecessary input.
+Check **Settings > Usage** before buying more capacity. [Usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans) pay for work beyond included limits. The monthly API credits included with Max and Ultra are separate and do not pay for extra usage inside Claude or Claude Code. [Make your Claude Code allowance last](/guides/stop-hitting-your-token-limit/) covers reducing unnecessary input.
 
 ## <span class="sec-no">02</span>Choose where the work runs
 
@@ -154,11 +154,11 @@ Check **Settings > Usage** before buying more capacity. [Usage credits](https://
 | Cowork | Delegated work across files and tools | Your current interface: Cowork and chat are merging |
 | Duet | Ongoing help through connected apps, such as an email and calendar brief | Waitlist access, connected accounts, and background usage |
 
-Anthropic [announced the Cowork and chat merger](https://claude.com/blog/cowork-is-now-claude) on September 16, 2026. Herk's separate categories may not match the tabs on your screen. Choose by available capabilities. A local Code session is useful for the sales report when the exports already live in a folder on your computer.
+Anthropic [announced the Cowork and chat merger](https://claude.com/blog/cowork-is-now-claude) on September 16, 2026. Herk's separate categories may not match the tabs on your screen. A local Code session is useful for the sales report when the exports already live in a folder on your computer.
 
 A **session** is one conversation and its working context. Several sessions can work in parallel. Give them distinct outputs or coordinate edits so two sessions do not overwrite the same file. [The desktop documentation](https://code.claude.com/docs/en/desktop) covers parallel sessions and communication between them.
 
-**Google Workspace.** When the report already lives in Google Docs, Sheets, or Slides, use Claude in the file. The [Workspace add-on](https://claude.com/resources/articles/claude-now-works-in-google-docs-sheets-and-slides) can work on selected text, cells, or slides and use your Claude skills and connectors. Sheets supports native formulas and charts; Slides can use the deck's layouts and themes. This is the practical benefit behind Marchese's [Workspace example](https://www.youtube.com/watch?v=BgbJFggbTVE&t=40s).
+**Google Workspace.** When the report already lives in Google Docs, Sheets, or Slides, use Claude in the file. The [Workspace add-on](https://claude.com/resources/articles/claude-now-works-in-google-docs-sheets-and-slides) can [work on selected text, cells, or slides](https://www.youtube.com/watch?v=BgbJFggbTVE&t=40s) and use your Claude skills and connectors. Sheets supports native formulas and charts; Slides can use the deck's layouts and themes.
 
 Install the add-on from Google Workspace Marketplace, then open a file and choose **Extensions > Claude > Open Claude**, following the [setup guide](https://support.claude.com/en/articles/16951679-use-claude-in-google-docs-sheets-and-slides). It is a paid-plan beta, and your organization may restrict installation. Start with **Ask before edits** so you can inspect proposed changes.
 
@@ -170,11 +170,11 @@ Marchese [pairs phone access with keeping the computer awake](https://www.youtub
 
 A **side chat** asks about the current session without adding its question and answer to the main conversation. In the Windows desktop app, use `Ctrl+;` or `/btw`. Side chats are not saved to disk, so move any decision the main task needs into the main conversation. [Improve your Claude Code workflow](/guides/improve-your-claude-code-workflow/) covers when a side question belongs there.
 
-[Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) is a US research preview accessed through a waitlist on Pro, Max, and Ultra. It works on its own cloud computer and is designed to ask before consequential actions. Its background work consumes your plan's usage. Review drafts and approval requests; access to an app does not prove the result is correct.
+[Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) is a US research preview accessed through a waitlist on Pro, Max, and Ultra. It works on its own cloud computer and is designed to ask before consequential actions. Its background work counts toward your plan's limits. Review drafts and approval requests; access to an app does not prove the result is correct.
 
 ## <span class="sec-no">03</span>Choose the output
 
-An **artifact** is an output you can open and work on beside a conversation. It is different from the model or app that made it.
+An **artifact** is an output you can open and edit beside a conversation.
 
 | Output | Choose it when you need |
 | --- | --- |
@@ -198,17 +198,17 @@ The query can still use the wrong definition of revenue. Agree on that definitio
 
 For written commentary, ask for a Docs artifact and select the passage you want changed. Marchese [uses selected-text edits for longer documents](https://www.youtube.com/watch?v=BgbJFggbTVE&t=770s). Check the revised passage and its surrounding text before accepting it. If collaborators already work in a Google Doc, use the Workspace route above.
 
-For a deck, give Claude the claim the audience needs to understand and any brand files or reference slides. Marchese [recommends an original idea, design references, and several versions](https://www.youtube.com/watch?v=BgbJFggbTVE&t=819s). Ask for five opening-slide directions, choose one, then build the deck from it. [Review a visual plan before you build](/guides/review-a-visual-plan-before-you-build/) covers comparing directions before completing the work.
+For a deck, give Claude the claim the audience needs to understand and any brand files or reference slides. Marchese [recommends an original idea, design references, and several versions](https://www.youtube.com/watch?v=BgbJFggbTVE&t=819s). Ask for five versions of the opening slide and choose one before building the rest. [Review a visual plan before you build](/guides/review-a-visual-plan-before-you-build/) covers comparing directions before completing the work.
 
-Check delivery before spending time polishing a deck. [Current sharing rules](https://support.claude.com/en/articles/9547008-share-artifacts) depend on the artifact and access method: Docs and email invitations require a Claude account; most artifacts shared with **Anyone with the link** allow viewing without one. Organization rules can restrict sharing, and connected data needs its own access. Test the intended recipient's access, or export to PowerPoint, PDF, or editable Google Slides and inspect the exported file.
+Check that recipients can open the deck before you polish it. [Current sharing rules](https://support.claude.com/en/articles/9547008-share-artifacts) depend on the artifact and access method: Docs and email invitations require a Claude account; most artifacts shared with **Anyone with the link** allow viewing without one. Organization rules can restrict sharing, and connected data needs its own access. Test the intended recipient's access, or export to PowerPoint, PDF, or editable Google Slides and inspect the exported file.
 
 Motion animates text, charts, shapes, and images with code and exports MP4; it does not generate video footage.
 
-Design now works inside Claude conversations. The standalone Design site is due to close on **December 14, 2026**. Follow Anthropic's [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude) for existing work. The older [Move design work into Claude Design](/guides/move-design-work-into-claude-design/) guide describes the earlier interface and the design workflow.
+Design now works inside Claude conversations. Anthropic scheduled the standalone Design site to close on **December 14, 2026**. Follow Anthropic's [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude) for existing work. The older [Move design work into Claude Design](/guides/move-design-work-into-claude-design/) guide describes the earlier interface and the design workflow.
 
-## <span class="sec-no">04</span>Save the right thing
+## <span class="sec-no">04</span>Save rules or connect files
 
-Instructions, procedures, and access solve different problems. Herk's [skills explanation](https://www.youtube.com/watch?v=tcb5q_6jwvY&t=822s) starts with a repeated request that becomes a saved procedure.
+Save project rules in `CLAUDE.md`. For a job you repeat, follow Herk’s [example](https://www.youtube.com/watch?v=tcb5q_6jwvY&t=822s) and save the steps as a skill.
 
 <PullQuote
   quote="A skill is a saved set of instructions for one specific job"
@@ -229,11 +229,11 @@ Instructions, procedures, and access solve different problems. Herk's [skills ex
 
 [Claude Code memory](https://code.claude.com/docs/en/memory) carries notes across sessions by reading saved files. It does not retrain the model. Keep `CLAUDE.md` short and put detailed procedures in [skills](https://code.claude.com/docs/en/skills), whose full instructions load when needed. Review saved notes when a correction stops applying. [Audit what your agent saved to memory](/guides/audit-what-your-agent-saved-to-memory/) covers that check.
 
-A connector provides access; a skill explains how to use that access for your task. A plugin packages extensions for reuse. Anthropic's [extension overview](https://code.claude.com/docs/en/features-overview) explains those boundaries. [Write smaller Claude skills that work](/guides/write-smaller-claude-skills-that-work/) covers saving repeated instructions, and [One skills library for your whole team](/guides/one-skills-library-for-your-whole-team/) covers sharing them.
+Use a connector to give Claude access to a service. To share several extensions, bundle them in a plugin. See Anthropic’s [extension overview](https://code.claude.com/docs/en/features-overview), [Write smaller Claude skills that work](/guides/write-smaller-claude-skills-that-work/) and [One skills library for your whole team](/guides/one-skills-library-for-your-whole-team/).
 
-Install a [mod](https://code.claude.com/docs/en/plugins/mods/overview) with the same care as other software. It runs with your account's permissions and can read files, start programs, and make network requests. A friendly panel does not limit what its code can do. Use an existing skill or connector when that already meets the need.
+Use a skill or connector if it already does the job. A [mod](https://code.claude.com/docs/en/plugins/mods/overview) can change Claude Code’s interface, but its code runs with your account’s permissions. It can read files, start programs, and make network requests.
 
-Choose a mod for a repeated problem you can name. Marchese's [examples](https://www.youtube.com/watch?v=BgbJFggbTVE&t=180s) are a usage display and a reminder to save corrections. A usage display should help you decide when to shorten a session; compare it with **Settings > Usage** before treating it as a measure of your remaining allowance. A correction reminder should show the proposed rule for review so a one-off request does not become a permanent instruction. [Turn repeated fixes into rules](/guides/turn-repeated-fixes-into-rules/) covers deciding what deserves to persist.
+Marchese's [examples](https://www.youtube.com/watch?v=BgbJFggbTVE&t=180s) are a usage display and a reminder to save corrections. A usage display should help you decide when to shorten a session; compare it with **Settings > Usage** before treating it as a measure of your remaining allowance. A correction reminder should show the proposed rule for review so a one-off request does not become a permanent instruction. [Turn repeated fixes into rules](/guides/turn-repeated-fixes-into-rules/) covers deciding what deserves to persist.
 
 If you keep a mod, install it as a plugin and confirm that it loads in a fresh session. Its availability can differ between the terminal, desktop, and remote interface.
 
@@ -250,22 +250,22 @@ Permission modes determine how Claude Code approves actions. [Current documentat
 | Don't ask | Denies actions that would require a prompt, subject to documented exceptions |
 | Bypass permissions | Skips most permission prompts |
 
-Auto is not a guarantee that every action is safe. Use permission rules to control access, and inspect the work. Writing "never send email" in `CLAUDE.md` does not remove a sending tool. [Assume your agent uses every tool it has](/guides/assume-your-agent-uses-every-tool-it-has/) explains that distinction.
+Auto is not a guarantee that every action is safe. Use permission rules to control access, and inspect the work. Writing "never send email" in `CLAUDE.md` does not remove a sending tool. [Limit what an agent’s tools can do](/guides/assume-your-agent-uses-every-tool-it-has/) explains that distinction.
 
-The features that organize independent work also differ:
+Choose how Claude should work between check-ins:
 
 | Feature | Job | Limit to remember |
 | --- | --- | --- |
-| Subagent | Handle a bounded task in separate context and return results | Its requests still consume usage |
+| Subagent | Handle a bounded task in separate context and return results | Its requests count toward your plan’s limits |
 | Code project | Coordinate ongoing work through separate task threads | Cloud threads need their own available files and tools |
 | `/goal` | Keep a session working toward a completion condition | Completion depends on the evidence in the conversation |
 | Scheduled task | Start work at a later time or on a supported trigger | Local and cloud runs have different access and runtime requirements |
 
-[Subagents](https://code.claude.com/docs/en/sub-agents) keep research out of the main context; they do not make it free. Give a report-checking subagent the draft report and the totals you calculated from the exports. Ask it to identify any differences. [Delegate to your agent in stages](/guides/delegate-to-your-agent-in-stages/) covers reviewing work before expanding responsibility.
+[Subagents](https://code.claude.com/docs/en/sub-agents) keep research out of the main context. Their requests count toward your plan's limits. Give a report-checking subagent the draft report and the totals you calculated from the exports. Ask it to identify any differences. [Delegate to your agent in stages](/guides/delegate-to-your-agent-in-stages/) covers reviewing work before expanding responsibility.
 
 [Code projects](https://code.claude.com/docs/en/claude-projects) coordinate a stream of tasks, usually through cloud sessions. That is different from the classic chat project that groups conversations with shared instructions and files. A cloud project does not automatically inherit your local skills, settings, or tools. Check its configuration before moving a working process there.
 
-Coordinating projects are a staged public beta on Pro, Max, and Ultra; they are not yet offered on Team or Enterprise. Use a coordinating project when work keeps arriving for the same purpose. For reporting, one thread could investigate a data discrepancy while another drafts commentary from totals you have approved.
+Code projects are a staged public beta on Pro, Max, and Ultra; they are not yet offered on Team or Enterprise. In a reporting project, one thread could investigate a discrepancy while another drafts commentary from totals you have approved.
 
 Marchese's [project example](https://www.youtube.com/watch?v=BgbJFggbTVE&t=528s) describes a coordinator that starts task threads and reports which need your input. Check the results each thread returns before combining them into the report.
 
@@ -275,9 +275,9 @@ With [`/goal`](https://code.claude.com/docs/en/goal), specify a result and the e
 
 ## <span class="sec-no">06</span>Try one complete report
 
-Herk's [starting advice](https://www.youtube.com/watch?v=tcb5q_6jwvY&t=1258s) is a project instruction file, one useful skill, and a clear goal. Start with sample exports and a report you can check before connecting live accounts or adding a schedule. [Set up Claude Code in seven steps](/guides/set-up-claude-code-in-seven-steps/) covers the broader setup.
+Try a report with sample files before connecting accounts or setting a schedule. Herk [recommends](https://www.youtube.com/watch?v=tcb5q_6jwvY&t=1258s) a project instruction file, one skill and a clear goal. For setup help, see [Set up Claude Code for recurring tasks](/guides/set-up-claude-code-in-seven-steps/).
 
-Use this original prompt in a local Code session:
+In a local Code session, try this prompt:
 
 ```text
 Read the sample sales exports in this folder. Ask me how revenue, refunds, and the reporting week should be defined if the files do not make those rules clear.
@@ -288,10 +288,7 @@ Finish when the draft and calculation are saved and you have compared the report
 ```
 
 <Exercise>
-1. Choose sample exports and calculate a total yourself. Decide whether the reader needs a document, slides, or a dashboard.
-2. Run the prompt above, adding whether you want a document, slides, or a dashboard. Compare the output with the source rows and your total, including the treatment of refunds and dates.
-3. Save stable definitions and file locations in `CLAUDE.md`. Turn the checked reporting procedure into one skill, then try it on a different export.
-4. Decide whether the next run needs a connector or whether exported files suffice. Configure only the required access.
-5. Check delivery: open the saved document and confirm its totals, inspect one dashboard calculation, open the exported deck, or test the report link with its intended recipient. For work you will monitor from your phone, also confirm that Remote Control reaches the running local session.
-6. If the report should recur, choose local or cloud scheduling and test one run in that environment. Check the saved output and failure reporting before relying on it.
+1. Calculate a week’s sales from sample files. Run the prompt above and ask for a document, slides or a dashboard.
+2. Open the result. Check the dates, refunds and total against your calculation. If the numbers differ, compare the rows Claude used with yours.
+
 </Exercise>

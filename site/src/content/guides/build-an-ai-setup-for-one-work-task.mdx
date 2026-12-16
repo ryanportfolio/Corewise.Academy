@@ -4,7 +4,7 @@ description: 'Choose one recurring task, give an existing agent your files and p
 track: agents
 level: practitioner
 number: 63
-minutes: 8
+minutes: 7
 tags: ['claude code', 'skills', 'knowledge bases', 'instruction files', 'verification']
 objectives:
   - Choose a recurring task with source material and a result you can check.
@@ -54,21 +54,21 @@ selfCheck:
   - q: Does hosting the interface on your computer guarantee subscription billing?
     a: No. The process that calls the model and its authentication determine billing. Check whether the app uses a supported signed-in Claude Code session, an API key, or another service before running it.
 status: published
-lastUpdated: 2026-10-09
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">Build an AI setup around a job you already know how to judge. For client onboarding questions, give the agent your approved procedure, require supporting passages, and check what happens when a fact is missing. Keep the working files and corrections so the next session can use them.</p>
+<p class="lede">Start with a task you know how to check. For example, ask the agent to answer questions from an approved document, cite the relevant passage and flag missing facts.</p>
 
-Austin Marchese's [Stop Prompting Claude. Start Harness Engineering.](https://www.youtube.com/watch?v=bIYWxYm5cOY) describes extending an existing agent with your own knowledge, procedures, and interface. His internal-knowledge example provides a concrete starting task. Our [Harness Firmware](https://harnessfirmware.com) provides repository workflows and project memory for maintaining that setup; it is our implementation, separate from his demo.
+Austin Marchese's [Stop Prompting Claude. Start Harness Engineering.](https://www.youtube.com/watch?v=bIYWxYm5cOY) describes extending an existing agent with your own knowledge, procedures, and interface. Marchese shows an agent answering questions from internal documents. Our [Harness Firmware](https://harnessfirmware.com) shows how to keep project notes and the answer procedure in the same repository. It is separate from Marchese’s demo.
 
 ## <span class="sec-no">01</span>Extend the agent you have
 
 A **harness** is the software around a model that supplies tools, manages context, and runs actions. Anthropic's [Claude Code architecture](https://code.claude.com/docs/en/how-claude-code-works) describes a loop of gathering context, acting, and checking results. Claude Code already supplies that loop.
 
-Marchese calls the instructions, files, and procedures specific to your work a **domain harness**. You can add those to an existing agent. Rebuilding file access, tool execution, and session handling would give you more software to maintain before the work-specific task runs.
+Start with the agent you have rather than rebuilding file access, tool execution, and session handling. Marchese calls the instructions, files, and procedures you add for your work a **domain harness**.
 
 <PullQuote
   quote="the highest and best use of your time is extending what's already there"
@@ -82,16 +82,14 @@ Check the tools available in your actual session before choosing how to extend i
 
 ## <span class="sec-no">02</span>Choose one task you can judge
 
-Pick a recurring task where you have the inputs and can recognize a wrong result. Marchese's [domain-selection advice](https://www.youtube.com/watch?v=bIYWxYm5cOY&t=262s) starts with work you already understand. A personal setup can use your exact procedure and preferences because you can specify them.
-
-He distinguishes people who build models, use existing products, and customize them. Customize a tool when it repeatedly fails to do something you need. A standard tool may already handle the task well enough.
+Pick a recurring task where you have the inputs and can recognize a wrong result. Marchese's [domain-selection advice](https://www.youtube.com/watch?v=bIYWxYm5cOY&t=262s) starts with work you already understand. Customize an existing tool only when it repeatedly falls short on a task you need. If the standard setup already works, keep it.
 
 Write down:
 
 - The question or request that starts the task.
 - The files or tools needed to complete it.
 - The required output and how you will check it.
-- The repeated correction you want to remove.
+- The mistake you keep having to correct.
 
 For onboarding questions, the output is an answer supported by the current onboarding procedure. The correction might be removing steps the agent invented. [Choose AI changes worth your time](/guides/choose-ai-changes-worth-your-time/) covers comparing setup, review, and maintenance effort before keeping a custom tool.
 
@@ -118,7 +116,7 @@ Claude Code documents [skills](https://code.claude.com/docs/en/skills), external
 
 Marchese's [knowledge example](https://www.youtube.com/watch?v=bIYWxYm5cOY&t=554s) separates `KB answer`, which answers from local context, from `KB sync`, which brings in source material. Keep that separation so a question does not silently change the documents used to answer it.
 
-Require a path and supporting passage for each answer. If the files disagree, show the conflict; if they lack the fact, say what is missing. Anthropic's [instruction-file documentation](https://code.claude.com/docs/en/memory) distinguishes written guidance from enforced controls. A source-only instruction can still be disobeyed, so inspect the evidence.
+Cite the file and passage supporting each factual claim. If files disagree, show both passages. If they do not answer the question, say what is missing. Anthropic's [instruction-file documentation](https://code.claude.com/docs/en/memory) distinguishes written guidance from enforced controls. A source-only instruction can still be disobeyed, so inspect the evidence.
 
 Use a small set of questions with known outcomes:
 
@@ -141,7 +139,7 @@ Our [Harness Firmware website](https://harnessfirmware.com) links to the templat
 
 **Existing Claude Code repository.** The [quickstart](https://github.com/ryanportfolio/Harness-Firmware#quickstart) provides a skills-only plugin. That installation adds skills to the repository you already use.
 
-Keep your domain documents and answer procedure in your project. You still have to supply the knowledge and test the finished task.
+Keep your domain documents and answer procedure in the project, and test them together.
 
 | Need | Harness Firmware procedure |
 | --- | --- |
@@ -151,25 +149,25 @@ Keep your domain documents and answer procedure in your project. You still have 
 | Check substantial work independently | Review skills use fresh reviewers or another vendor when the required tools are available |
 | Reuse a general improvement | After human review, `sync-starter` can carry a selected fix to the template |
 
-Claude Code and Codex get separate instruction files and skill entry points, while sharing committed project knowledge. Check the destination agent's tools and permissions when moving a procedure. [Every new repo starts with your lessons](/guides/firmware-not-folklore/) explains the repository structure; [Make skills improve after each run](/guides/make-skills-improve-after-each-run/) covers checking a repair before retaining it.
+Claude Code and Codex get separate instruction files and skill entry points, while sharing committed project knowledge. Check the destination agent's tools and permissions when moving a procedure. [Every new repo starts with your lessons](/guides/firmware-not-folklore/) explains the repository structure; [Improve a skill after a failed run](/guides/make-skills-improve-after-each-run/) covers checking a repair before retaining it.
 
 ## <span class="sec-no">06</span>Make the interface do the work
 
 Keep the existing chat or terminal while the answer procedure is still changing. Marchese [prefers a local web interface](https://www.youtube.com/watch?v=bIYWxYm5cOY&t=805s) for quick edits and visible controls. Build one when it makes your task easier to run or check.
 
-His demo has Send, Sync, and feedback controls. Verify what each control does:
+Verify what each control does:
 
 - **Send** calls the answer procedure and displays the answer with its sources.
 - **Sync** runs the approved refresh procedure and reports which files changed or failed.
 - **Feedback** saves the failed case and correction for later review.
 
-A page that displays a plausible answer without calling the agent has not passed. Inspect the run record and test the same question through the interface and directly in the agent. Claude Code's [programmatic interface](https://code.claude.com/docs/en/headless) supports noninteractive calls and structured output; the local app needs a working process that invokes it.
+Ask the same question through the page and directly in the agent. Check the run record for the answer procedure and the question you submitted. Claude Code's [programmatic interface](https://code.claude.com/docs/en/headless) supports noninteractive calls and structured output; the local app still needs a process that invokes it.
 
-Check authentication and usage before relying on Marchese's subscription-cost claim. Claude Code supports [subscription and API authentication](https://code.claude.com/docs/en/authentication), and some programmatic modes use different credentials. Hosting the page locally does not determine how model calls are billed.
+Check which credentials the process calling Claude uses. Claude Code supports [subscription and API authentication](https://code.claude.com/docs/en/authentication), and some programmatic modes use different credentials. Hosting the page locally does not determine how model calls are billed.
 
 Before giving the tool to a team, define who can read each source, refresh it, and accept a correction. [Build a knowledge base your team can ask](/guides/build-a-knowledge-base-your-team-can-ask/) covers the larger system. Marchese leaves team deployment outside this demo.
 
-His closing ["Karpathy curve" discussion](https://www.youtube.com/watch?v=bIYWxYm5cOY&t=900s) puts future value in choosing data, breaking down tasks, and adapting work around models. Treat that as his interpretation. For this setup, you can check the narrower claim: whether your files and procedures reduce unsupported answers and repeated corrections.
+In his closing [“Karpathy curve” discussion](https://www.youtube.com/watch?v=bIYWxYm5cOY&t=900s), Marchese argues that choosing the right data and breaking down the work will matter as models improve. For this setup, test whether the files and procedures reduce unsupported answers and repeated corrections.
 
 Use this original prompt to plan your first version:
 
@@ -184,9 +182,6 @@ Keep the first version in the existing chat or terminal. Add a web interface onl
 ```
 
 <Exercise>
-1. Choose a recurring question task and collect approved sample documents. Write the required answer and its supporting passage for one question.
-2. For this exercise, create a separate sample project using the full template linked at [harnessfirmware.com](https://harnessfirmware.com). If you already have a Firmware project, use sample documents there. Use the prompt above to plan the answer procedure, review the plan, then build the approved version in your agent.
-3. Run the four cases in section 04 and inspect every answer against the files. Save failures and repair one observed cause. Repeat the cases after the change.
-4. If you add an interface, verify the Send, Sync, and feedback behavior against the actual run record. Check the authentication and billing method.
-5. Compare the accepted results and correction effort with your previous process. Keep the setup if it helps; save the checked procedure and project lessons for the next session.
+1. In a sample project using the [Firmware template](https://harnessfirmware.com), give your agent one approved document and the procedure above.
+2. Ask one question the document answers and one it doesn’t. Check the passage it cites for the first. For the second, it should tell you what’s missing.
 </Exercise>

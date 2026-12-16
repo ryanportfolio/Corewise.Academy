@@ -1,16 +1,16 @@
 ---
 title: Automate the step that slows you down
-description: 'Automating the bottleneck means finding the constraint that sets your pace and pointing Claude at it: four working rules distilled from Anthropic''s own engineers.'
+description: "Find the step that limits how much work you finish. Try a fix by hand and measure the result before automating it."
 track: agents
 level: broad
 number: 8
-minutes: 11
+minutes: 3
 tags: ['automation', 'verification', 'claude code']
 objectives:
-  - Diagnose the true bottleneck in a recurring workflow with a five-whys interrogation before building any automation.
+  - Find the step that limits a recurring workflow and test a manual improvement.
   - 'Assemble a proactive automation from its four parts (trigger, worker, access, receipt) and name each part for a workflow you own.'
-  - Distinguish a receipt from a trace, and convert one failure found in a trace into a permanent fix to the underlying skill.
-  - Scope an objective-level delegation with detailed done-criteria and an evaluator that is separate from the worker.
+  - Use a run summary and trace to find what went wrong and test a correction.
+  - Define a testable result and have someone other than the worker check it.
 prerequisites: []
 sources:
   - url: https://www.youtube.com/watch?v=3Y6kVI3fR9c
@@ -18,37 +18,25 @@ sources:
     video: How Anthropic Engineers ACTUALLY Automate Their Work
     timestamps: ['0:26', '3:47', '5:25', '8:07', '12:43', '13:42']
 selfCheck:
-  - q: Why is an hour saved outside the bottleneck not actually an hour saved?
-    a: Throughput is set by the constraint. Speed up any other step and work simply piles up in front of the slow one. The system as a whole finishes no sooner. The only fix is lightening the slowest step's load.
+  - q: Why might saving an hour on one task leave the workflow just as slow?
+    a: 'Saving an hour of lead research will not finish customer onboarding sooner if customers still queue for the same manual step. Measure time to completion, not only time saved on one task.'
   - q: What separates a receipt from a trace, and which one do you debug with?
-    a: A receipt is the quantified outcome summary ("141 emails reviewed"), not "emails reviewed". A trace is the full record of every step the system took to get there. You debug with the trace; the receipt only tells you whether to go looking.
-  - q: When handing Claude an objective instead of a task, what two structures must exist before any work starts?
-    a: A granular definition of done (contract criteria specific enough that a failure points at an exact line) and an independent evaluator with the access it needs to actually run the result. The worker never grades its own output.
+    a: 'A receipt reports activity, such as how many emails the worker says it reviewed. The trace shows its actions and returned results. Inspect those results to see what it actually reviewed.'
+  - q: How would a separate evaluator check whether the game’s controls work?
+    a: 'Have a separate evaluator open the game, press the arrow keys, and record whether the character moves. If it did not test the controls, the result is unverified, not failed.'
 status: published
-lastUpdated: 2026-07-18
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 import Chalk from '../../components/Chalk.astro';
 
-<Chalk>the line moves at the pace of the slowest hiker: find yours before you build anything</Chalk>
+<Chalk>find the step that limits the result before you automate it</Chalk>
 
-<p class="lede">
-Aim automation at your constraint: the step that sets the pace of everything behind it. Often
-that is exactly the busywork eating your day; checking first just confirms it, because an hour
-saved anywhere else quietly evaporates. The people who build these systems for a living
-(Anthropic's own engineers, whose public talks and interviews this guide distills) work in that
-order: locate the constraint, solve it once by hand, then encode the solution so it never needs
-solving again. Everything else in this guide hangs off that ordering.
-</p>
+<p class="lede">Find the step that limits how much work you can finish. Try a fix by hand and check whether more work gets done before you automate it.</p>
 
-The logic comes from operations theory, and the classic picture is a scout troop on a trail. The
-line stretches because the fast hikers speed ahead, but the troop arrives when the slowest hiker
-arrives, so the leader moves the slowest walker to the front and redistributes the weight in his
-pack. The troop speeds up precisely because the fastest hikers slowed down. Your workflows obey
-the same arithmetic: 60 minutes saved anywhere except the constraint is 60 minutes that queues up
-behind it, indistinguishable from time not saved at all.
+The operations-theory example is a scout troop that can only arrive as fast as its slowest hiker. Redistributing that hiker's load speeds up the whole troop. Making the fastest hikers faster does not.
 
 <PullQuote
   quote="Find the bottleneck, solve the bottleneck."
@@ -60,43 +48,25 @@ behind it, indistinguishable from time not saved at all.
 
 ## <span class="sec-no">01</span>Interrogate before you build
 
-Most people cannot name their actual bottleneck, which is why the first tool is an interrogation,
-not a build. Ask why the work is slow; then ask why of the answer, 5 times over. Fifty
-new sales leads are worthless if onboarding is manual. The leads were never the constraint. Only
-when the constraint has a name do you choose an instrument for it, and the instrument should be
-the smallest one that works: a skill for a repeatable procedure, a scheduled routine for a
-recurring check, an artifact for something you need to see, an external tool when the work lives
-outside the model. One problem, one deliberate pairing, not one hammer for everything. When
-the instrument is a skill, <a href="/guides/expertise-you-can-install/">Expertise you can install</a>
-covers where reliable ones come from.
+Ask why the workflow is slow. Use each answer as the starting point for the next question. If manual onboarding is the constraint, fifty more leads just make the queue longer. Check where work queues and how long it takes a customer to finish onboarding. Change one manual step, such as requesting missing information up front, and measure again. Then choose a skill for the repeatable procedure or a routine if the work needs to start on its own. <a href="/guides/expertise-you-can-install/">Expertise you can install</a> covers where to find reliable skills.
 
 ## <span class="sec-no">02</span>The machine that reports to you
 
-If the interrogation reveals that *you* are the bottleneck (you dispatch every task, you chase
-every status), the fix is structural. A back-and-forth, top-down loop (you ask, it answers) caps the
-system at the speed of your attention. The working alternative is bottom-up: Claude initiates,
-and you review what arrives. Every proactive system, human or machine, has the same four parts,
-and naming them for your own workflow is most of the design work:
+If you have to start every task and chase every update, your attention sets the pace. Let Claude start the work and bring you a result to review. Specify four parts:
 
-- **Trigger**: how often it runs. Time-based ("Monday, 8 a.m.") or event-based, which in practice
-  means a frequent, cheap check that decides whether the expensive work should run at all.
-- **Worker**: whatever does the job. Build the minimum viable version; solve today's problem,
-  not a theoretical future one.
+- **Trigger**: the time or event that starts a run, such as Monday at 8 a.m. or the arrival of a completed form. A periodic check is one way to detect an event.
+- **Worker**: what performs the task. For example, ask Claude to check each new form for missing fields.
 - **Access**: the accounts and tools the worker may touch. The test is the same as for a new
   hire: does it have the logins the task actually requires?
-- **Receipt**: the proof of completion, and the part most people get wrong. A receipt must spell out the outcome: "141 emails reviewed, 12 minutes of runtime" carries verifiable
-  numbers; "emails reviewed" hides every possible failure behind three words.
+- **Receipt**: a summary of reported activity and outcomes, such as "141 emails reviewed in 12 minutes." Check the trace or original records if you need to confirm the claim.
 
 Anthropic runs this shape on real work: one internal system hands Claude the entire growth-
 experiment loop on a schedule, with the analyzed results returning to the team as the receipt.
-The pattern scales down just as well: one trigger, one worker, one explicit receipt, delivered
-wherever you already look every day.
 
-## <span class="sec-no">03</span>The trace holds the story
 
-A receipt is the total at the bottom of a dinner bill. The trace is the line items: the full
-transcript of what the system actually did, step by step. Unwatched automations drift. Asked for the secret at an
-engineering workshop, Anthropic's applied-AI answer was surprisingly manual:
+## <span class="sec-no">03</span>Find the first wrong turn
+
+The receipt summarizes the result. The trace records what the agent actually did. At an engineering workshop, Anthropic's applied-AI team recommended looking at the trace:
 
 <PullQuote
   quote="By far and away the best approach … is just reading the traces by hand."
@@ -106,20 +76,11 @@ engineering workshop, Anthropic's applied-AI answer was surprisingly manual:
   timestamp="8:43"
 />
 
-Reading traces (the step-by-step record of what the agent actually did) is a three-step
-discipline, and 10 minutes of it a week catches drift long
-before a broken receipt would. First, make sure the logs exist: scheduled runs
-usually keep their conversation history, and anything you run elsewhere should write a run log
-to a known location, ideally through one shared logging skill so the format can be changed in
-one place. Second, actually look at them, in whatever viewer makes that effortless. Third, the
-step that compounds, act on what you find: bring the trace back to Claude, point at the exact
-wrong turn, and have it fix the skill itself. That converts a one-time failure into a
-permanent repair, because the fix lands in the system rather than in the conversation. <a href="/guides/firmware-not-folklore/">Every new repo starts with your lessons</a> covers that habit.
+Keep run records in a known place. Scheduled runs usually save the conversation; elsewhere, use a shared logging skill if you need a consistent format. Review failed or surprising runs. Find the first incorrect tool input or result and show it to Claude. Update the skill if that instruction caused the mistake, then rerun the same input. <a href="/guides/firmware-not-folklore/">Every new repo starts with your lessons</a> covers that habit.
 
 ## <span class="sec-no">04</span>Hand over the objective
 
-Tasks are instructions: send this report, reply to these emails. Objectives are outcomes: make
-this true, figure this out. The difference is easiest to see side by side:
+Give the agent an outcome when it can choose how to achieve it. A task specifies what to do; an objective specifies what must be true:
 
 | | Task | Objective |
 | --- | --- | --- |
@@ -128,30 +89,13 @@ this true, figure this out. The difference is easiest to see side by side:
 | You must supply | The steps | Done-criteria plus an evaluator |
 | Failure looks like | A wrong step | A receipt without proof |
 
-The strongest colleagues you have ever worked with took objectives,
-and Claude can too, but only inside the right support structure. The cautionary tale is a retro game
-built two ways by Anthropic engineers: the same objective, prompted conversationally, shipped
-something that *looked* finished until the first arrow-key press did nothing. Restructured (the
-objective plus support structure, then a closed laptop), it came back 6 hours later fully playable.
-Same model, same goal; only the structure changed. Keeping a run that long honest is its own
-discipline, the subject of <a href="/guides/guardrails-for-long-runs/">Guardrails for hours-long agent runs</a>.
+Anthropic engineers gave the same model the same goal twice: build a retro game. The chat-built version looked finished, but the arrow keys did nothing. With a clear objective and verification in place, the second run produced a playable game in six hours. See <a href="/guides/guardrails-for-long-runs/">Guardrails for hours-long agent runs</a> for checking long runs.
 
-That structure has three parts. Agree on what done looks like before any work starts, at
-uncomfortable granularity: the engineers behind that experiment settled on twenty-seven
-contract criteria, because vague criteria produce a shrug while granular ones point at the exact
-line to fix. Add an evaluator that is not the worker, with real access to run the product,
-because a model grades its own work the way an employee writes their own performance review.
-And require the final receipt to carry proof: screenshots of the running thing, not a
-paragraph asserting success.
+Agree on testable completion criteria before the run: the game had twenty-seven. Give a separate evaluator access to run the product, and require the receipt to show evidence such as screenshots rather than merely claiming success.
 
 <Exercise>
-1. Pick the workflow that ate the most of your week. Write down why it is slow; ask why of that
-   answer, five times. The last answer is your candidate bottleneck.
-2. Design (on paper, before building anything) the four parts of a proactive system for it:
-   trigger, worker, access, receipt. Make the receipt an explicit, countable claim.
-3. Build the smallest worker that could possibly run once, run it, and read the entire trace
-   line by line. Bring one wrong turn back to Claude and have it update the skill so that class
-   of failure cannot recur.
+1. Pick a task that often runs late. Find the step where work piles up.
+2. Try one change by hand. Count how many items finish the whole process in the same amount of time.
 </Exercise>
 
 ## Further reading

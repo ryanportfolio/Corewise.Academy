@@ -1,10 +1,10 @@
-# Stop hitting your token limit
+# Make your Claude Code allowance last
 
-Consult when a Claude session runs out its limit mid-afternoon, or when you are trimming a setup to make the budget last. The limit is a compute budget, not a token count: compute spent equals tokens consumed times the cost of the model that reads them. Every fix shrinks the tokens or downshifts the model. Distilled from the CoreWise guide `stop-hitting-your-token-limit`. For live model ids and pricing, use the `claude-api` skill rather than trusting version-pinned numbers.
+Check how much of your Claude allowance remains before changing your setup. A full context window and a usage limit are different problems.
 
 ## Audit before you optimize
 
-- `/usage` shows how much of the limit is gone and what is using it. Two findings hit almost everyone: a large share running above 150K context, and a large share from subagent-heavy work. Both are token problems, not model problems.
+- Check `/usage` for your remaining allowance. Review long sessions and tasks that used many subagents.
 - `/context` run twice. Mid-conversation it shows how fast the window fills. In a brand-new chat it shows the preload: everything loaded before you type. Tens of thousands of tokens at message zero is common, and that is your floor for every conversation you start.
 
 ## Shrink the tokens
@@ -12,9 +12,9 @@ Consult when a Claude session runs out its limit mid-afternoon, or when you are 
 Session habits first, they cost nothing:
 
 - `/clear` when you switch tasks, so an old context does not ride under the new one.
-- Reply while the prompt cache is warm. The discount expires after a few idle minutes; a cold cache re-reads the whole context at full price.
+- Group related work in the same session when it helps reuse context.
 - Match the effort setting to the task instead of leaving it high for everything.
-- Past about 60 percent on the context indicator, `/compact` folds history into a short summary.
+- Use `/compact` to summarize a long conversation. Save important decisions first.
 
 Then clean the preload found in the audit:
 
@@ -26,7 +26,7 @@ Output is the same bill from the other side: every word the model says back is b
 
 ## Downshift the model
 
-- Rule of thumb: if AI could solve the task a year ago, it does not need a frontier model today. Scraping, summarizing, formatting, and fetching all run fine on a small model.
+- Try a smaller model on a recurring task and compare the results against the same checks.
 - Encode the choice in the skill definition so you do not re-decide every run. A skill can pin the model it runs on. It can also fork its context, starting on a fresh thread when it needs nothing from the conversation, which cuts the token side at the same time.
 - The floor below the cheapest model is no model. A script runs the same way every time, costs zero tokens, and never hallucinates. Any deterministic step of a skill (renaming, parsing, moving files, formatting output) belongs in code; keep the model for the parts that need judgment.
 

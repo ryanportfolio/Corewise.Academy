@@ -4,7 +4,7 @@ description: 'Turn a repeated correction into a focused Claude Code skill. Choos
 track: agents
 level: practitioner
 number: 61
-minutes: 6
+minutes: 5
 tags: ['skills', 'claude code', 'verification']
 objectives:
   - Identify a repeated correction that belongs in a skill.
@@ -32,21 +32,21 @@ selfCheck:
   - q: One output looks unchanged after removing an instruction. What does that establish?
     a: It is limited evidence about that input. Check the saved failure and another known case, repeat an unclear comparison, and preserve fixed requirements regardless of whether a failure has occurred.
 status: published
-lastUpdated: 2026-09-29
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">If you keep asking Claude to redo the same step, save that correction in a skill. Give the skill one job, a clear result, and a stopping point. Then compare its output with the work you kept sending back before adding more instructions.</p>
+<p class="lede">If you keep asking Claude to redo the same step, save the correction in a skill. Give it one job and tell it when to stop.</p>
 
-Austin Marchese's [How Matt Pocock ACTUALLY Creates Claude Skills](https://www.youtube.com/watch?v=QsU0f-547rQ) draws a five-step method from Pocock's videos and skills. Its useful starting point is the correction you repeat. Claude Code's documentation supplies the file format and controls below; the test procedure is our recommendation.
+Austin Marchese’s [walkthrough](https://www.youtube.com/watch?v=QsU0f-547rQ) draws on Matt Pocock’s videos and skills. The file format and settings come from Claude Code’s documentation. The test below is our recommendation.
 
 ## <span class="sec-no">01</span>Start with a repeated correction
 
-Save a failed request, the result, and the correction you gave. Identify the step that failed. If Claude writes a launch plan before examining what could go wrong, a skill for reviewing launch risks has a clear purpose.
+Save a failed request, the result, and the correction you gave. Identify the step that failed.
 
-Marchese describes the tendency to [rush toward a finished artifact](https://www.youtube.com/watch?v=QsU0f-547rQ&t=112s). Give the review its own stopping point: return the risks and unresolved questions, then wait for your decision about the plan. Combining review and execution can let the agent act before you have read the findings.
+Marchese [describes agents starting work before the review is finished](https://www.youtube.com/watch?v=QsU0f-547rQ&t=112s). If Claude starts implementing a launch plan before you have reviewed the risks, give it a separate job. Review the proposed plan, list the risks and unresolved questions, then wait for your decision.
 
 Choose where the correction belongs:
 
@@ -62,7 +62,7 @@ Run the task without a new skill first. If the result already meets your criteri
 
 An established term can replace a long description of a familiar method. A **premortem** assumes a proposed project has failed and works backward to possible causes. Marchese includes it among his [examples of useful terms](https://www.youtube.com/watch?v=QsU0f-547rQ&t=306s).
 
-The term still needs your task's inputs and output requirements. This original skill applies the method to a supplied launch plan. Save it as `.claude/skills/launch-premortem/SKILL.md` in your project:
+Specify the input and the result you want. For a skill in one project, save this example as `.claude/skills/launch-premortem/SKILL.md` in the project root. Open Claude Code from that root. If the command does not appear after you create the skill directory, start a fresh session.
 
 ```markdown
 ---
@@ -78,11 +78,11 @@ For each plausible failure, identify the assumption behind it, an early warning 
 Return the risks in priority order and list unresolved decisions. Stop after the review and wait for the user's next instruction.
 ```
 
-Short files can still depend on substantial instructions elsewhere. The current [grill-me skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) in Pocock's repository tells Claude to call another skill named `grilling`. Read those dependencies before copying the file. Its length alone does not show how much instruction the complete task uses.
+Short files can still depend on substantial instructions elsewhere. The current [grill-me skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) in Pocock's repository tells Claude to call another skill named `grilling`. Read `grilling` too. The short `grill-me` file leaves part of the procedure to that skill.
 
 ## <span class="sec-no">03</span>Choose who starts the skill
 
-Use manual invocation when you want to choose the moment a workflow begins. In the example above, type `/launch-premortem` and supply the plan. This prevents Claude from choosing that skill during an unrelated conversation.
+The example sets `disable-model-invocation: true`, so only you can start it. Type `/launch-premortem` and supply the plan.
 
 Anthropic's [invocation controls](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill) distinguish two settings:
 
@@ -94,9 +94,9 @@ Anthropic's [invocation controls](https://code.claude.com/docs/en/skills#control
 
 These controls are specific to Claude Code. Check the runtime's documentation before copying them into another agent's setup.
 
-By default, skill descriptions are available in context so Claude can choose among them; the full instructions load when invoked. With `disable-model-invocation: true`, the description is omitted too. The skill still uses context when you invoke it. [Stop hitting your token limit](/guides/stop-hitting-your-token-limit/) covers the wider context budget.
+By default, skill descriptions are available in context so Claude can choose among them; the full instructions load when invoked. With `disable-model-invocation: true`, the description is omitted too. The skill still uses context when you invoke it. [Make your Claude Code allowance last](/guides/stop-hitting-your-token-limit/) covers the wider context budget.
 
-Automatic invocation remains useful for a routine you want Claude to select on relevant requests. Test that selection with a matching request and a nearby request that should leave the skill unused. Manual invocation trades that convenience for your choice of when to run it. It does not replace tool permissions or approval rules.
+Automatic invocation remains useful for a routine you want Claude to select on relevant requests. Test that selection with a matching request and a nearby request that should leave the skill unused. Invocation settings do not replace tool permissions or approval rules.
 
 ## <span class="sec-no">04</span>Check what you still send back
 
@@ -108,11 +108,11 @@ Automatic invocation remains useful for a routine you want Claude to select on r
   timestamp="10:58"
 />
 
-Accepting an output is weaker evidence when errors are hard to see. Check the result against its source material or an expected answer before deciding the correction worked.
+You can accept a draft without noticing an error. Check it against the source or an expected answer.
 
-Our recommendation is to save the failed input and another case that already worked. Run both with the old and revised skill, keeping the model and available tools the same. Check whether the original defect disappeared and whether the successful case still passes. Repeat a close or inconsistent result before keeping the edit.
+Our recommendation is to save the failed input and another case that already worked. Run both with the old and revised skill, keeping the model and available tools the same. Check whether the original defect disappeared and whether the successful case still passes. If the two versions perform about equally well or the results vary, run the comparison again before keeping the edit.
 
-Marchese's [examples of skill revisions](https://www.youtube.com/watch?v=QsU0f-547rQ&t=677s) each address a specific complaint, such as conversations dragging or an agent implementing a plan before confirmation. Add the instruction that fixes the observed behavior, then try again. [Make skills improve after each run](/guides/make-skills-improve-after-each-run/) covers locating the cause and checking the repair.
+Marchese's [examples of skill revisions](https://www.youtube.com/watch?v=QsU0f-547rQ&t=677s) each address a specific complaint, such as conversations dragging or an agent implementing a plan before confirmation. Add the instruction that fixes the observed behavior, then try again. [Improve a skill after a failed run](/guides/make-skills-improve-after-each-run/) covers locating the cause and checking the repair.
 
 For the premortem, inspect whether each risk follows from the supplied plan, assumptions are labeled, and the agent stops after the review. [Score your agent on known good answers](/guides/score-your-agent-on-known-good-answers/) covers keeping reusable cases when correctness needs more than your immediate reaction.
 
@@ -122,13 +122,12 @@ Test suspected filler by removing one sentence and comparing the same work. Marc
 
 [Trim the instructions your model outgrew](/guides/trim-the-instructions-your-model-outgrew/) explains how to distinguish fixed requirements from workarounds you can remove and test. Preserve the old file so you can restore an instruction when a later case needs it.
 
-State the desired action where possible. "Return the risks and wait for the user's next instruction" gives the review a defined endpoint. Keep an explicit restriction when it expresses a real boundary.
+State the desired action where possible. "Return the risks and wait for the user's next instruction" gives the review a defined endpoint. Keep the instruction to wait for approval even if Claude has always stopped on its own.
 
-Before adding another skill, check whether existing skills already cover the steps you need. Reusing them in sequence may be enough. Inspect their instructions and dependencies, choose where human review belongs, and review the result before approving its use. That is the practical lesson in Marchese's [warning about blindly copied setups](https://www.youtube.com/watch?v=QsU0f-547rQ&t=887s).
+Before adding another skill, check whether existing skills already cover the steps you need. Reusing them in sequence may be enough. Following Marchese’s [warning about copied setups](https://www.youtube.com/watch?v=QsU0f-547rQ&t=887s), inspect each skill’s instructions and dependencies before using it. Decide where human review belongs and check the result before approving its use.
 
 <Exercise>
-1. Save a request you corrected more than once, its output, and the exact correction. Write down how you will recognize an acceptable result.
-2. Draft a skill for that step using the example's structure. Choose manual or automatic invocation deliberately, and name the point where the skill stops.
-3. Run the failed input and a previously successful case with and without your new skill, using fresh sessions and the same model and tools. Inspect both outputs. If you chose automatic invocation, also try a matching request and a request that should leave the skill unused.
-4. Remove one sentence you suspect adds no useful instruction. Run both cases again with the original and shortened skill, using fresh sessions and the same model and tools. Preserve fixed requirements, and keep the shorter version only if the required behavior still passes.
+1. Pick a request you corrected twice. Write a skill for the step Claude got wrong. Include the result you want and where to stop.
+2. Try the failed request and one that worked, with and without the skill. Use fresh sessions with the same model and tools. Keep the skill if it fixes the mistake without breaking the other case.
+
 </Exercise>

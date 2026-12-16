@@ -4,7 +4,7 @@ description: 'Turn a frustrating task into a small tool: filter the data, check 
 track: building
 level: practitioner
 number: 67
-minutes: 7
+minutes: 6
 tags: ['claude code', 'delegation', 'model choice', 'verification']
 objectives:
   - Write a build request with a specific use, data source, and completion check.
@@ -31,12 +31,6 @@ sources:
   - url: https://x.com/karpathy/status/2056753169888334312
     creator: Andrej Karpathy
     video: "Personal update: I've joined Anthropic."
-  - url: https://epoch.ai/data/eci-documentation
-    creator: Epoch AI
-    video: ECI documentation
-  - url: https://epoch.ai/data/eci-documentation/faq
-    creator: Epoch AI
-    video: ECI documentation FAQ
   - url: https://code.claude.com/docs/en/best-practices
     creator: Anthropic
     video: Best practices for Claude Code
@@ -54,30 +48,28 @@ selfCheck:
   - q: What should accompany the data when someone rebuilds your tool?
     a: Include source and reuse information, field definitions, filtering rules, model instructions, checked examples, and rebuild steps. A prompt alone cannot recover missing data or explain undocumented decisions.
 status: published
-lastUpdated: 2026-11-05
+lastUpdated: 2026-12-15
 ---
 
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">A useful personal tool can start with a complaint: the recommendations are poor, the list is hard to search, or the same sorting job keeps coming back. Give Claude the data and the rule you want to apply, then check whether the result fixes that problem.</p>
+<p class="lede">Give Claude a small set of files and one job. For example, ask it to turn saved comments into a searchable reading list. Check the results against the comments before adding more data.</p>
 
-AI educator Nick Saraev's [How The #1 AI Engineer in The World Actually Uses AI](https://www.youtube.com/watch?v=3wCkFtIz88g) collects Andrej Karpathy's recent accounts of working with agents. Karpathy [works at Anthropic](https://x.com/karpathy/status/2056753169888334312), the company behind Claude. His own [HackerTube post](https://karpathy.bearblog.dev/hacker-tube/) supplies a concrete example: he wanted better video recommendations, so he had Claude build a site from videos recommended in Hacker News comments.
+AI educator Nick Saraev's [How The #1 AI Engineer in The World Actually Uses AI](https://www.youtube.com/watch?v=3wCkFtIz88g) collects Andrej Karpathy's recent accounts of working with agents. Karpathy [works at Anthropic](https://x.com/karpathy/status/2056753169888334312), the company behind Claude. Karpathy wanted better video recommendations, so he had Claude build [HackerTube](https://karpathy.bearblog.dev/hacker-tube/) from recommendations in Hacker News comments.
 
 ## <span class="sec-no">01</span>Give the tool one job
 
-Describe what you want to do with the finished tool. For a personal reading list, that might be finding articles that people recommended for a particular topic, with the original comments available to read. [Choose AI changes worth your time](/guides/choose-ai-changes-worth-your-time/) covers deciding whether a custom tool is worth maintaining.
+Decide what you want to find. For a reading list, you might want articles on a topic and the comments that recommended them. See [Choose AI changes worth your time](/guides/choose-ai-changes-worth-your-time/) before committing to maintaining a tool.
 
 Saraev [describes Karpathy's increasingly short prompts](https://www.youtube.com/watch?v=3wCkFtIz88g&t=56s). Shorten instructions by removing repetition and resolving conflicts. Keep the data source, required behavior, and access limits. [Brief the model like a brilliant new hire](/guides/brief-the-model/) covers the missing context; [Trim the instructions your model outgrew](/guides/trim-the-instructions-your-model-outgrew/) covers the cleanup.
 
-Karpathy reports using Claude Code's Mac desktop app with Opus 5.5 at medium effort and delegating the code and terminal work. He still created a metadata API key, a server, and a domain himself. You can delegate code and terminal work while still inspecting what Claude does.
+Karpathy reports using Claude Code's Mac desktop app with Opus 5.5 at medium effort and delegating the code and terminal work. He still created a metadata API key, a server, and a domain himself.
 
 [Anthropic documents effort as a tradeoff](https://code.claude.com/docs/en/model-config#choose-an-effort-level) between capability and token use, the amount of text processed and generated. Compare settings on your task using [Recheck your model choices each release](/guides/recheck-your-model-choices-each-release/).
 
-For a first version, keep the tool local. Tell Claude to check search, source links, and duplicate handling before you accept it. Keep publishing and external accounts outside this trial.
+For a first version, keep the tool local. Give Claude [checks it can run](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run) for search, source links, and duplicate handling. Keep publishing and external accounts outside this trial.
 
-Saraev [describes a polite request that also asks Claude to avoid mistakes](https://www.youtube.com/watch?v=3wCkFtIz88g&t=275s). Courteous wording is fine; that request still needs [a check the agent can run](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run).
-
-## <span class="sec-no">02</span>Filter before model judgment
+## <span class="sec-no">02</span>Use code for exact rules
 
 Use code for rules you can state exactly, then use a model for decisions that depend on meaning. Karpathy reports filtering the comments before running Sonnet, another Claude model, over the remaining material. This order gives the model less material to judge.
 
@@ -106,21 +98,19 @@ Ask for the format that helps you inspect the work. In [his post on understandin
 | How a threshold changes the list | A local HTML page that shows results as you change it |
 | How a longer process unfolds | An animation or narrated walkthrough using the actual steps |
 
-For the reading list, click through from a decision to its original comment. A diagram can explain a faulty rule clearly; checking the source establishes whether the rule was applied correctly. [Learn a work skill with AI](/guides/learn-a-work-skill-with-ai/) covers checking an explanation against its sources.
+For the reading list, click through from a decision to its original comment. Compare the original comment with your written criterion and the model’s decision. [Learn a work skill with AI](/guides/learn-a-work-skill-with-ai/) covers checking an explanation against its sources.
 
 ## <span class="sec-no">04</span>Test the decision you depend on
 
-Check whether the model recognizes genuine recommendations before asking it to classify the whole collection. Save examples with answers you have checked, including ambiguous comments and links that merely criticize an article. Run those examples again when the prompt or model changes. [Score your agent on known good answers](/guides/score-your-agent-on-known-good-answers/) covers that comparison.
+Check whether the model recognizes genuine recommendations before asking it to classify the whole collection. Save examples with answers you have checked, including ambiguous comments and links that merely criticize an article. For example, if your rule requires the commenter to endorse the article, reject “Useful diagram, but the advice is wrong” with a link to the article. The comment praises the diagram without recommending the article. If you also want links worth saving for a single reference, decide that before labeling your examples. Run those examples again when the prompt or model changes. [Score your agent on known good answers](/guides/score-your-agent-on-known-good-answers/) covers that comparison.
 
 Saraev [describes a map made from land-or-water answers](https://www.youtube.com/watch?v=3wCkFtIz88g&t=148s) for latitude and longitude coordinates. [Karpathy pointed to that experiment](https://x.com/karpathy/status/2105909609487872075). A recognizable map is evidence about those answers; it does not establish accuracy on your recommendation task or complete knowledge of geography.
 
-Use benchmark results as broader evidence. The [Epoch Capabilities Index (ECI)](https://epoch.ai/data/eci-documentation) combines scores from multiple benchmarks into a capability scale. Epoch's [FAQ](https://epoch.ai/data/eci-documentation/faq) notes that the measure still inherits benchmark limitations, including models being optimized for the tests. ECI cannot establish whether your filtering prompt works.
-
 After checking the decisions, test the tool itself: search for a known article, open its source comment, and check that removing duplicate article links has not removed their source comments. [Give your coding agent a finish line](/guides/give-your-coding-agent-a-finish-line/) covers defining completion evidence.
 
-## <span class="sec-no">05</span>Keep what makes it rebuildable
+## <span class="sec-no">05</span>Keep the files for a rebuild
 
-Keep the data and the instructions that turn it into the collection. Karpathy's HackerTube post offers a data export so other people can build their own versions. Saraev [draws out the personalization benefit](https://www.youtube.com/watch?v=3wCkFtIz88g&t=239s): the same data can support a different interface.
+Keep the data and the instructions that turn it into the collection. Karpathy's HackerTube post offers a data export so other people can build their own versions. [Saraev points out](https://www.youtube.com/watch?v=3wCkFtIz88g&t=239s) that someone else can build a different interface from the same data.
 
 Prepare a package containing:
 
@@ -132,9 +122,9 @@ Prepare a package containing:
 
 Share only data you are allowed to share, and remove credentials from the package. Test the rebuild in a fresh folder before handing it over. Keeping the code can make that rebuild easier even when someone intends to replace the interface.
 
-## <span class="sec-no">06</span>Build a checked reading list
+## <span class="sec-no">06</span>Build and test a reading list
 
-Use this original prompt with a small file of comments and article links you are allowed to use. It is an exercise, not Karpathy's build prompt.
+Try this prompt with a small file of comments and links you have permission to use. This is our example.
 
 ```text
 Build a local reading-list tool from the supplied comments. I want to find articles that people recommend on a topic and open the original comment behind each result. Keep the original data unchanged. Do not publish the tool or connect external accounts.
@@ -147,9 +137,11 @@ Keep a data export, source locations, collection date, reuse limits, original re
 ```
 
 <Exercise>
-1. Supply a small file containing genuine recommendations, criticism, duplicate links, and an ambiguous comment. Decide the expected treatment of each before running the model.
-2. Run the prompt and review its sample decisions against the original comments. Resolve any disagreement about what counts as a recommendation before approving the full run.
-3. Open the tool. Search for a known article, follow its source link, and check that duplicate handling preserves the relevant comments.
-4. Change one classification instruction or worker model, then rerun the checked examples. Record incorrect decisions, manual corrections, and usage if available before choosing which version to keep.
-5. Rebuild from the saved package in a fresh folder. Confirm the checked examples still pass and the source links still work.
+1. Include two comments recommending the same article and one criticizing an article. Run the prompt and check Claude's decisions before approving the full run.
+2. Search for the recommended article. Check that it appears once and that you can open both original comments.
+
 </Exercise>
+
+## Further reading
+
+- [Nick Saraev on phrasing requests to Claude](https://www.youtube.com/watch?v=3wCkFtIz88g&t=275s)

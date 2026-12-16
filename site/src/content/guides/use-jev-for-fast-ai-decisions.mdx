@@ -4,7 +4,7 @@ description: 'Define the choices, scores, and yes-or-no questions Jev can answer
 track: building
 level: practitioner
 number: 56
-minutes: 10
+minutes: 9
 tags: ['automation', 'model choice', 'cost control', 'verification']
 objectives:
   - Choose Choice, Score, or Noul for a specific decision.
@@ -76,19 +76,19 @@ selfCheck:
   - q: What would justify replacing your current classifier with Jev?
     a: 'A comparison on representative inputs with human-approved answers, including ambiguous cases. Measure costly mistakes, review volume, total cost, and elapsed time under matched settings. Valid output structure alone does not establish accuracy.'
 status: published
-lastUpdated: 2026-09-20
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
 <p class="lede">
-An incoming support message needs a destination, a priority, and someone to handle it. Jev evaluates information against questions and possible answers you define, so it can help sort that queue. Define those decisions, use their probabilities to route work, and check the results before automating.
+Before you let Jev route support messages, define the decisions it should make, such as category and priority. Use its probabilities to decide which messages to route automatically, then test those cutoffs on messages your team has already sorted.
 </p>
 
 ## <span class="sec-no">01</span>Choose the answer type
 
-TypeSafe calls Jev a System One model: a model built for fast, focused judgments that software can use directly. You supply the **state**, meaning the information to evaluate, and a **schema**, meaning the structure of the questions and answers. Jev returns values for code to use. A separate generative model writes replies or summaries. [TypeSafe introduction](https://docs.typesafe.ai/introduction).
+Give Jev the **state** (the information to evaluate) and a **schema** (the questions and answer types). It returns values your code can use; leave replies and summaries to a generative model. TypeSafe calls Jev a System One model, built for fast, focused judgments. [TypeSafe introduction](https://docs.typesafe.ai/introduction).
 
 | Type | Use it for | Read the result as |
 | --- | --- | --- |
@@ -96,13 +96,13 @@ TypeSafe calls Jev a System One model: a model built for fast, focused judgments
 | **Score** | How much does this issue disrupt the customer's work? | A position on ordered levels you describe, with probabilities and confidence |
 | **Noul** | Does this message request a refund? | The predicted probability of yes, from 0 to 1 |
 
-A [Choice](https://docs.typesafe.ai/primitives/choice) needs options that separate the possible answers. Add `other` when the list might miss a case. A [Score](https://docs.typesafe.ai/primitives/score) needs descriptions for each level. Three levels are numbered 0, 1, and 2; the returned score can fall between them.
+For a support queue, use [Choice](https://docs.typesafe.ai/primitives/choice) to describe which requests belong to billing and which belong to technical support. Add `other` for requests neither team handles. A [Score](https://docs.typesafe.ai/primitives/score) needs descriptions for each level. Three levels are numbered 0, 1, and 2; the returned score can fall between them.
 
 With [Noul](https://docs.typesafe.ai/primitives/noul), 0.5 means yes and no have equal probability. It does not mean medium urgency or medium lead quality. Define a scale with Score when you want to measure degree.
 
 ## <span class="sec-no">02</span>Make the questions precise
 
-Give each question one judgment to make. Automation creator Nate Herk's [I Tested Jev on 12 Real Use Cases. My Honest Thoughts.](https://www.youtube.com/watch?v=ymgH8jS6Wb8) demonstrates this with separate questions for billing messages, sponsorship inquiries, urgency, and sponsor fit. Each answer becomes a usable column; a broad request to analyze an inbox leaves the desired output undefined.
+Ask about one thing at a time. Automation creator Nate Herk's [I Tested Jev on 12 Real Use Cases. My Honest Thoughts.](https://www.youtube.com/watch?v=ymgH8jS6Wb8) demonstrates this with separate questions for billing messages, sponsorship inquiries, urgency, and sponsor fit. Herk records each answer in a separate column.
 
 Write the full question in `instructions`; the question ID is only for your code. Questions in one request run independently against the same state. Combine the answers afterward. If one answer is needed to fetch new information, make a second request with that information. [Question design](https://docs.typesafe.ai/primitives).
 
@@ -143,7 +143,7 @@ As of September 19, Vercel also offers Jev through [AI Gateway](https://vercel.c
 
 ## <span class="sec-no">03</span>Keep decisions and actions apart
 
-Separate how well a request fits your service from how certain the model is about that judgment. In [Jev is HERE. How to use it](https://www.youtube.com/watch?v=4mTLpuQpB80), podcast host Greg Isenberg and guest Ryan Vogel explore business routing through a design agency's contact-form leads. An uncertain lead may need clarification. Quietly discarding it could lose a customer.
+Separate how well a request fits your service from how certain the model is about that judgment. In [Jev is HERE. How to use it](https://www.youtube.com/watch?v=4mTLpuQpB80), podcast host Greg Isenberg and guest Ryan Vogel discuss how a design agency could sort inquiries from its contact form. If Jev cannot tell whether a request fits the agency’s services, someone may need to ask the customer for more information. Quietly discarding it could lose a customer.
 
 Choice and Score return `confidence`, derived from how their probabilities are distributed. It is a separate field from the winning option's probability. Noul has no separate confidence field. [Confidence documentation](https://docs.typesafe.ai/confidence).
 
@@ -155,9 +155,9 @@ Our routing recommendation:
 | Ambiguous fit or missing information | Keep the item visible for review or clarification |
 | A reply or detailed explanation is needed | Pass the source material to a person or generative model |
 
-Choose thresholds from errors on your own examples. Keep permissions and execution in code: selecting a refund category must not itself issue a refund. [Assume your agent uses every tool it has](/guides/assume-your-agent-uses-every-tool-it-has/) covers that boundary.
+For example, suppose you route to billing only when billing wins the Choice and its option probability clears a cutoff. On the same labeled messages, a cutoff of 0.80 might misroute five requests, while 0.90 misroutes one and sends eight more for review. If your team accepts at most two misroutes and can handle that review load, choose 0.90 and check it on examples you set aside. Keep permissions and execution in code: selecting a refund category must not itself issue a refund. [Limit what an agent’s tools can do](/guides/assume-your-agent-uses-every-tool-it-has/) covers that boundary.
 
-Herk applies the same division to YouTube comments: classify the pile, then send selected comments to a model that can write responses. [Build an agent that finds your customers](/guides/build-an-agent-that-finds-your-customers/) uses the same rule: call a model at the steps that need judgment.
+Herk applies the same division to YouTube comments: classify the pile, then send selected comments to a model that can write responses. [How an agent can help you find leads](/guides/build-an-agent-that-finds-your-customers/) uses the same rule: call a model at the steps that need judgment.
 
 ## <span class="sec-no">04</span>What the different demos teach
 
@@ -165,41 +165,41 @@ Fast decisions also fit inside interactive software. AI creator Matthew Berman's
 
 | Source and example | What to take from it |
 | --- | --- |
-| [Herk, meeting analysis, 10:57](https://www.youtube.com/watch?v=ymgH8jS6Wb8&t=657s) | Ask whether a call names next steps, owners, and deadlines. Count the answers to find a recurring process problem. Your questions determine what the analysis can reveal. |
-| [Vogel with Isenberg, old leads, 18:03](https://www.youtube.com/watch?v=4mTLpuQpB80&t=1083s) | Apply the same classification to historical inbox records to find overlooked inquiries. A useful workflow can start with the backlog. |
+| [Herk, meeting analysis, 10:57](https://www.youtube.com/watch?v=ymgH8jS6Wb8&t=657s) | Ask whether a call names next steps, owners, and deadlines. Count the answers to find a recurring process problem. |
+| [Vogel with Isenberg, old leads, 18:03](https://www.youtube.com/watch?v=4mTLpuQpB80&t=1083s) | Apply the same classification to historical inbox records to find overlooked inquiries. |
 | [Vogel with Isenberg, service matching, 21:29](https://www.youtube.com/watch?v=4mTLpuQpB80&t=1289s) | Their proposed local-services business matches a request against supplied providers. Our implementation advice: fetch current coverage and availability first; calculate any quote from actual pricing rules. |
-| [Vogel, clips, 24:02](https://www.youtube.com/watch?v=4mTLpuQpB80&t=1442s), and [Herk, 11:58](https://www.youtube.com/watch?v=ymgH8jS6Wb8&t=718s) | Give Jev text passages prepared by transcription and candidate-selection tools. Judge whether each passage makes sense by itself and has a useful opening, then let editing software cut the clips. |
+| [Vogel, clips, 24:02](https://www.youtube.com/watch?v=4mTLpuQpB80&t=1442s), and [Herk, 11:58](https://www.youtube.com/watch?v=ymgH8jS6Wb8&t=718s) | Transcribe the recording and select passages for Jev to judge. Test whether a viewer can follow each passage without hearing the preceding conversation, then let editing software cut the clips. |
 | [Berman, simulated town, 6:24](https://www.youtube.com/watch?v=2z-7pIj57f8&t=384s) | His coding model builds the world; Jev selects character reactions. A short response time lets decisions happen during interaction, while application code moves the characters. |
 
 Herk's browser extension labels posts as they enter view. Berman also discusses routing a prompt to another model. Both put a small decision before a larger action. [Four shapes an AI workflow can take](/guides/four-shapes-an-ai-workflow-can-take/) explains how those branches fit alongside steps that run in parallel.
 
 ## <span class="sec-no">05</span>Supply enough context to judge
 
-Choose questions the supplied evidence can answer. Developer creator Theo's [Jev is incredible](https://www.youtube.com/watch?v=F3YXg7AaKWE) adds a useful limit: a quick classifier may lack the context needed to judge a whole implementation or decide which conversation history an agent can afford to lose.
+Choose questions the supplied evidence can answer. In [Jev is incredible](https://www.youtube.com/watch?v=F3YXg7AaKWE), Theo questions whether Jev has enough information to judge an entire implementation or decide which messages an agent can discard.
 
 **Keep evaluation narrow.** Checking whether a reply contains a required disclosure is a focused judgment. Choosing the best of several code implementations may require reading dependencies and running tests. Theo challenges that use at [12:40](https://www.youtube.com/watch?v=F3YXg7AaKWE&t=760s). Our recommendation is to validate each judging task separately, using [Score your agent on known good answers](/guides/score-your-agent-on-known-good-answers/). TypeSafe's own [question guidance](https://docs.typesafe.ai/primitives) favors focused judgments and splitting complex ones into smaller questions.
 
 **Carry prior actions forward.** Theo observes repeated left-right turns in a game demo and attributes them to decisions made without the previous action. For a repeated decision, our recommendation is to include the current goal, recent action, and its result in the next state. Jev currently takes text or JSON state, not screenshots; the surrounding program must supply those facts. [State documentation](https://docs.typesafe.ai/concepts/state).
 
-**Treat history deletion as a separate experiment.** Theo's [compaction critique](https://www.youtube.com/watch?v=F3YXg7AaKWE&t=1383s) concerns removing messages without enough evidence about what later work needs. Anthropic's [compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) instead summarizes older context for continuing the task. A keep-or-drop classifier alone does not produce that summary. Keep the agent's supported context management unless your replacement passes tests of whether work resumes correctly.
+**Treat history deletion as a separate experiment.** Theo's [compaction critique](https://www.youtube.com/watch?v=F3YXg7AaKWE&t=1383s) concerns removing messages without enough evidence about what later work needs. Anthropic's [compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) instead summarizes older context for continuing the task. A keep-or-drop classifier alone does not produce that summary. Keep the agent’s supported context management unless you can show that it still follows earlier constraints and resumes unfinished work after old messages are removed.
 
-History edits can also change the bill. Anthropic's [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) reuses matching prefixes: changing an early message prevents reuse of cached prefixes that include it. Measure cache misses and recovery work alongside tokens removed. [Stop hitting your token limit](/guides/stop-hitting-your-token-limit/) covers the broader budget choices.
+History edits can also change the bill. Anthropic's [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) reuses matching prefixes: changing an early message prevents reuse of cached prefixes that include it. Measure cache misses and recovery work alongside tokens removed. [Make your Claude Code allowance last](/guides/stop-hitting-your-token-limit/) covers the broader budget choices.
 
 ## <span class="sec-no">06</span>Keep probabilities for later use
 
 Store the probabilities with the original record, question definitions, and model version. Theo's [chat-history analysis](https://www.youtube.com/watch?v=F3YXg7AaKWE&t=1609s) classifies past coding conversations, then changes category thresholds in a dashboard. With the same questions and saved results, changing a threshold needs no new model call.
 
-The threshold changes what gets counted. Report it beside any category total, and inspect examples that cross the boundary. A stricter threshold can shrink a category without changing the underlying conversations.
+Report the threshold beside each category total and inspect examples near the cutoff. A stricter threshold can shrink a category even when the underlying conversations stay the same.
 
 Broad judgments still need checking. Theo reports that attempts to identify conversations worth making into videos kept selecting roughly half his threads despite prompt revisions. That limits how much to infer from the earlier clip-scoring demos: a passage can be self-contained without being worth publishing.
 
 ## <span class="sec-no">07</span>Check speed and accuracy
 
-Herk reports that grouping more work into requests and running requests in parallel cut one email run from about 70 seconds to 6 seconds. That change is part of the application. Compare models with the same inputs, questions, parallel request count, and retry settings before attributing the whole difference to Jev.
+Herk reports that grouping more work into requests and running requests in parallel cut one email run from about 70 seconds to 6 seconds. Compare models with the same inputs, questions, batch size, parallel request count, and retry settings before attributing the whole difference to Jev.
 
-TypeSafe's launch post lists $0.042 per million input tokens and free output. The service still charges for input. Its largest speed and cost ratios come from its own workflow evaluations, and the company says those gains are toward the high end. [Launch evidence and caveats](https://typesafe.ai/blog/introducing-system-one-models-and-jev).
+TypeSafe's launch post lists $0.042 per million input tokens and free output. Its largest speed and cost ratios come from its own workflow evaluations, and the company says those gains are toward the high end. [Launch evidence and caveats](https://typesafe.ai/blog/introducing-system-one-models-and-jev).
 
-The same post explains that its zero-hallucination figure means the output always matches the defined structure. **A valid category can still be the wrong category.** Berman's broader reliability language should be read with that limit. Theo also distinguishes a fixed output shape from fixed content: the format guarantee does not promise identical judgments on repeated calls.
+The same post explains that its zero-hallucination figure means the output always matches the defined structure. **A valid category can still be the wrong category.** Theo also distinguishes a fixed output shape from fixed content: the format guarantee does not promise identical judgments on repeated calls.
 
 The demonstrations also expose limits. Vogel says his Bitcoin experiment performs poorly; Herk calls his trading demo unvetted paper trading. Berman describes a chess win caused by the opponent running out of time despite stronger play. These examples support testing speed under a deadline, not assuming that quick decisions are good decisions.
 
@@ -215,14 +215,9 @@ The demonstrations also expose limits. Vogel says his Bitcoin experiment perform
 
 Use the method in [Score your agent on known good answers](/guides/score-your-agent-on-known-good-answers/). Track wrong routes, missed urgent items, and review volume separately. A system that sends everything to review may avoid automatic mistakes while saving no work. Include review and fallback costs in the comparison.
 
-This original exercise turns the four videos into a testable workflow:
-
 <Exercise>
-1. Pick one queue, such as support messages. Collect 100 representative examples with human-approved categories, including ambiguous and out-of-scope cases. Reserve part of the set for a final check after tuning.
-2. Define one Choice, one Score, and one Noul question. Write each category and score level plainly. Decide where uncertain answers will go.
-3. Run Jev and your current method on the same inputs under matched settings. Record wrong routes, missed urgent cases, review volume, total cost, and elapsed time.
-4. Save probabilities with the inputs, questions, and model version. Compare thresholds on the tuning examples without calling the model again; changed questions require a new run. Evaluate the reserved examples once the rules are fixed. Inspect confident mistakes as well as uncertain answers.
-5. Process new items alongside the existing workflow without changing their routes. Enable automatic routing only for categories whose measured errors meet your team's agreed limits.
+1. Write one Choice question for a sample support queue. Try it on a clear request and an ambiguous one. Decide the correct route for each in advance.
+2. Check the answers and probabilities. Would the uncertain case reach a person? Keep routing manual until you’ve tested on representative examples and measured the errors.
 </Exercise>
 
 Repeat the comparison after changing criteria or models. [Recheck your model choices each release](/guides/recheck-your-model-choices-each-release/) makes that maintenance routine.

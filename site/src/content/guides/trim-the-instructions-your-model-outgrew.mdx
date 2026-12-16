@@ -4,10 +4,10 @@ description: 'Audit Claude Code instructions, preserve project requirements, and
 track: prompting
 level: practitioner
 number: 30
-minutes: 6
+minutes: 5
 tags: ['instruction files', 'claude code', 'verification']
 objectives:
-  - Separate fixed project requirements from habits worth testing without.
+  - Identify project requirements to keep and old workarounds to test.
   - Move task-specific instructions into files loaded when needed.
   - Compare an existing setup with a smaller version using the same task and checks.
 prerequisites:
@@ -42,25 +42,25 @@ selfCheck:
   - q: Why is a safe-mode run an imperfect test of shorter instructions?
     a: Safe mode also disables custom tools, skills, hooks, and memory. A changed result may come from losing those capabilities. Compare the old and revised instructions with the same tools to test the edit itself.
 status: published
-lastUpdated: 2026-09-15
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">Keep the instructions that describe your project and test whether the rest still help. Austin Marchese's response to Boris Cherny's advice to delete old customizations adds a useful limit: preserve intentional boundaries. Back up the setup, change one part, and compare the results before keeping the edit.</p>
+<p class="lede">Keep project requirements and approval rules. Before deleting an old instruction, back it up and test the same task with and without it.</p>
 
 ## <span class="sec-no">01</span>Keep the fixed requirements
 
-Anthropic [reported removing more than 80 percent of Claude Code's system prompt](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models) for Claude 5 models without measurable loss on its coding evaluations. That result concerns Anthropic's tasks. Your approval rules and client requirements need their own assessment.
+Anthropic [reported removing more than 80 percent of Claude Code's system prompt](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models) for Claude 5 models without measurable loss on its coding evaluations. That result concerns Anthropic's tasks. Keep your approval rules and client requirements in place.
 
-Duncan Rogoff's walkthrough introduced this guide's pruning method. Marchese's later video supplies the distinction to apply before removing a line:
+Duncan Rogoff suggests reviewing old instructions. Austin Marchese recommends preserving intentional limits. Use this checklist to decide what to test:
 
 | Instruction describes | What to do |
 | --- | --- |
 | A fixed requirement, such as approval before sending a report | Keep it; preserve the permission controls that enforce it |
 | A project fact the model cannot infer, such as why a dependency stays pinned | Keep it near the work that needs it |
-| A style preference expressed as an absolute, such as never using lists | State the reader's need and when the preference applies |
+| A style preference expressed as an absolute, such as never using lists | Narrow it to the situation, for example, “Use paragraphs for customer apologies” |
 | A workaround for an old model error | Test the task without that workaround |
 | Two conflicting directions | Resolve which applies, then remove or narrow the other |
 
@@ -72,7 +72,7 @@ Duncan Rogoff's walkthrough introduced this guide's pruning method. Marchese's l
   timestamp="10:44"
 />
 
-[Stop shouting at the model](/guides/stop-shouting-at-the-model/) covers overly forceful wording. Keep instructions backed by recurring failures, as described in [Turn repeated fixes into rules](/guides/turn-repeated-fixes-into-rules/). For actions with consequences, [Assume your agent uses every tool it has](/guides/assume-your-agent-uses-every-tool-it-has/) explains why written limits need tool restrictions too.
+[Update Claude prompts and API settings](/guides/stop-shouting-at-the-model/) covers overly forceful wording. Keep instructions backed by recurring failures, as described in [Turn repeated fixes into rules](/guides/turn-repeated-fixes-into-rules/). For actions with consequences, [Limit what an agent’s tools can do](/guides/assume-your-agent-uses-every-tool-it-has/) explains why written limits need tool restrictions too.
 
 ## <span class="sec-no">02</span>Keep examples with a purpose
 
@@ -80,7 +80,7 @@ At 7:09, Marchese suggests replacing rigid examples with a description of the re
 
 For an open-ended report, state the decision it should support, the source data, and how claims should be checked. For a fixed report, include its approved template. Label which parts of an example are required and which the model may change.
 
-The following is an original prompt for reviewing instructions, not a prompt transcribed from the video:
+Try this review prompt:
 
 ```text
 Review this report-writing skill without editing it. Separate fixed requirements, project facts, preferences, repeated instructions, and possible outdated workarounds. Cite the file and line for each finding. Preserve required fields and approval boundaries. For each proposed change, name a task and a check that would reveal whether the change made the result worse. Return a proposed diff for review.
@@ -94,21 +94,21 @@ Keep frequently needed project facts in `CLAUDE.md`. Put occasional procedures i
 
 For example, the standing file can say: "Before writing customer-facing copy, read `docs/writing-style.md`." Test a writing request afterward to confirm the agent opens the file.
 
-An `@path` import behaves differently: [Claude Code expands imports at startup](https://code.claude.com/docs/en/memory). Splitting one large instruction file into several imported files organizes the text but still loads it. [Stop hitting your token limit](/guides/stop-hitting-your-token-limit/) covers budgeting that context.
+An `@path` import behaves differently: [Claude Code expands imports at startup](https://code.claude.com/docs/en/memory). Splitting one large instruction file into several imported files organizes the text but still loads it. [Make your Claude Code allowance last](/guides/stop-hitting-your-token-limit/) covers budgeting that context.
 
-Auto memory is another source of context. Use `/memory` to inspect its settings and saved notes. Keep deliberate project instructions under review even when automatic note-taking is enabled; [Audit what your agent saved to memory](/guides/audit-what-your-agent-saved-to-memory/) covers duplicate and stale notes.
+Auto memory is another source of context. Use `/memory` to inspect its settings and saved notes. Check whether saved notes duplicate or contradict `CLAUDE.md`. [Audit what your agent saved to memory](/guides/audit-what-your-agent-saved-to-memory/) covers duplicate and stale notes.
 
-## <span class="sec-no">04</span>Name the check that proves done
+## <span class="sec-no">04</span>Specify how to check the result
 
-At 9:45, Marchese argues that a generic instruction to verify may repeat behavior the model already attempts. His practical recommendation is to specify how this particular output should be verified.
+At 9:45, Marchese argues that a generic instruction to verify may repeat behavior the model already attempts.
 
 For a report, name the source totals that must match. For code, name the relevant test command and expected result. Anthropic's [best practices](https://code.claude.com/docs/en/best-practices) still recommend giving Claude runnable checks and asking for evidence. An agent saying it verified something leaves the result unproven until you can inspect that evidence.
 
-Keep a check that catches an observed failure. Remove repeated checking only after establishing that both checks cover the same requirement. [Make skills improve after each run](/guides/make-skills-improve-after-each-run/) covers testing those edits against earlier failures.
+Before removing a check, confirm that the remaining check catches the failure the old one caught. [Improve a skill after a failed run](/guides/make-skills-improve-after-each-run/) covers testing those edits against earlier failures.
 
 ## <span class="sec-no">05</span>Compare before keeping the edit
 
-Marchese proposes comparing an old setup, a revised setup, and a run without customizations. He later says he usually skips measurement. Our recommendation is to keep a small comparison: a shorter file alone cannot show that the work improved.
+Marchese proposes comparing an old setup, a revised setup, and a run without customizations. He later says he usually skips measurement. We recommend comparing both versions on the same task: a shorter file alone cannot show that the work improved.
 
 Use fresh sessions, the same model, identical input files, and the same completion checks. Record correctness, manual repairs, elapsed time, and cost when available. Repeat a close or inconsistent result before drawing a conclusion. [Compare AI agents on your own work](/guides/compare-ai-agents-on-your-own-work/) develops this method.
 
@@ -123,9 +123,7 @@ claude --safe-mode
 For the old-versus-revised comparison, keep tools and permission controls unchanged. Anthropic also [recommends `/doctor` for instruction and skill cleanup](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models). Read its findings as candidates to test; the report cannot decide which client requirements still apply.
 
 <Exercise>
-1. Save a local backup of the instruction files, skills, and relevant settings, including personal files outside the repository. Check that you can find and restore the originals.
-2. Choose one repeated task and write its pass criteria before editing. Run the existing setup and save the output and check results.
-3. Propose one narrow change using the review prompt above. Preserve fixed requirements, verification criteria, and permission controls.
-4. Run the same task in a fresh session with the revised instructions. Confirm any moved reference file was loaded when needed.
-5. Compare both outputs against the original criteria. Keep the edit only if the result still passes and the change has a concrete benefit. Restore it if a required behavior was lost.
+1. Pick one task and write down what must pass. Save the current result and back up the instructions. Remove one redundant line, leaving requirements and permissions intact.
+2. Rerun the task in a fresh session. Keep the edit only if the result still passes and you spend less time or money, make fewer repairs or load less context at startup. Otherwise restore the original.
+
 </Exercise>

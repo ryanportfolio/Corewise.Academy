@@ -1,55 +1,45 @@
 ---
 title: Move design work into Claude Design
-description: 'Claude Design asks the questions a designer would, keeps your colors and fonts in a design system your whole team reuses, and fixes whatever a teammate circles in a comment. When it beats a plain chat, and the path from brand system to finished asset.'
+description: 'Use Claude Design when the audience, format, or brand affects the layout. Save brand rules, compare versions, and check changes made from team comments.'
 track: building
 level: broad
 number: 49
-minutes: 7
+minutes: 4
 tags: ['design', 'teams']
 objectives:
-  - "Decide when an asset belongs in Claude Design instead of a plain chat, by whether it deserves a designer's questions."
+  - "Choose Claude Design when the audience, paper size, or brand affects the layout."
   - 'Build a design system from an existing website and reuse it to rebuild old documents, decks, and proposals.'
-  - 'Iterate a design by fanning out variations and converging on the ones you pick, instead of describing changes in words.'
-  - 'Collect teammate feedback as comments and drawings on the design itself, and have the AI resolve them.'
+  - 'Compare several versions, mark what needs changing, and inspect the revision.'
+  - 'Collect teammate feedback as comments and drawings on the design itself, and check how Claude applies them.'
 sources:
   - url: https://www.youtube.com/watch?v=7rRVwjzVQsc
     creator: Austin Marchese
     video: "17 Things You Didn't Know Claude Design Could Do"
     timestamps: ['0:21', '1:02', '1:06', '1:53', '2:09', '2:41', '3:20', '4:18', '4:49', '7:20', '7:50', '8:53', '9:17', '10:07', '10:44', '11:01', '11:39', '12:18', '12:40', '13:34', '14:25', '15:07', '16:15', '16:40']
 selfCheck:
-  - q: 'You ask for a party flyer in a plain Claude chat and again in Claude Design. What happens differently, and why?'
-    a: 'The plain chat generates an image right away. Claude Design first asks questions a designer would ask, like who is hosting and what paper the flyer will print on, because it is trained specifically for design work. The extra questions are the sign that you are in the right tool for a visual asset.'
-  - q: 'What will Claude Design refuse to do, and what is the workaround?'
-    a: 'It will not generate photos or images. It creates the layout with placeholders where images belong; you generate or source the image elsewhere and drop it in. Treat it as the tool that decides the design and the layout, not the pixels inside the picture frames.'
+  - q: 'What did Claude Design ask about the party flyer in Marchese''s demo?'
+    a: 'It asked who was hosting and what paper he would print on. In his comparison, plain chat generated an image without asking.'
+  - q: 'How do you add images to a Claude Design layout?'
+    a: 'In the walkthrough, Claude Design leaves placeholders. Supply your own photos or generate images elsewhere and add them to the layout.'
   - q: 'What is doom prompting, and how does editing in place avoid it?'
-    a: 'Doom prompting is going back and forth with a chat, never quite getting the words right, giving up, and exporting the near-miss anyway. Claude Design lets you click into the design and rewrite the text directly on the page, so the last pass over the words is yours and the thing you send reads like you wrote it.'
+    a: 'You keep asking for rewrites, give up, and send wording you still dislike. Instead, click the text and rewrite it yourself.'
 status: published
-lastUpdated: 2026-08-28
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 import Chalk from '../../components/Chalk.astro';
 
-<Chalk>it asks what paper the flyer prints on</Chalk>
+<Chalk>check the layout in the format people will use</Chalk>
 
-<p class="lede">
-Claude Design is Anthropic's design tool, at claude.ai/design. Where a plain
-chat answers a design request instantly, this one interviews you first, keeps
-your brand's colors and fonts on file, and lets anyone on the team fix a draft
-by circling the problem. Austin Marchese, a creator who uses Claude Code daily,
-walked through seventeen uses of it in a video. This guide
-distills them into one workflow.
-</p>
+<p class="lede">Give Claude Design your colors, fonts and one draft. Compare a few variations before refining the layout. The examples come from Austin Marchese’s walkthrough.</p>
 
-## <span class="sec-no">01</span>Trained to ask design questions
+## <span class="sec-no">01</span>Questions that shape the layout
 
-Claude comes in several general-purpose products (the chat, Claude Code for
-coding, Cowork for office work) and this specialized one. The difference shows
-the moment you ask for something visual.
-Marchese asks for a party flyer, and instead of producing one, Claude Design
-asks who is hosting and what paper the flyer will print on. The same prompt in
-a plain chat generates an image immediately and never asks.
+Use Claude Design when the layout depends on questions a general chat might skip.
+For Marchese's party flyer, it asks who is hosting and what paper he plans to print on.
+In his comparison, plain chat generates an image without asking.
 
 <PullQuote
   quote="It'll ask you questions that normal Claude just would never think to ask."
@@ -59,112 +49,65 @@ a plain chat generates an image immediately and never asks.
   timestamp="1:06"
 />
 
-If an asset deserves a designer's questions, it belongs here; for a quick
-answer or working code, stay in a plain chat or Claude Code.
+For a quick answer or working code, use a plain chat or Claude Code.
 
-One limit to know going in: it is a layout tool, in the same category as Canva
-or Figma, and it will not generate photos or images. Where a picture belongs,
-it leaves a labeled empty box, a placeholder, for you to fill. Generate the
-image elsewhere and drop it in; the design and the layout are what this tool
-decides.
+In the walkthrough, Claude Design leaves placeholders for pictures. Supply photos or generate images elsewhere.
 
 ## <span class="sec-no">02</span>Start with a design system
 
-The usual failure with AI-made assets is that every one starts from scratch:
-you argue a report into the right look, and the next report forgets everything.
-The fix is a design system, the written record of your brand's colors, fonts,
-and layout rules that every later asset inherits.
+Save your brand's colors, fonts, and layout rules in a design system so the next
+report can use the look you approved for the last one.
 
-In Claude Design that record is a built-in feature. Open the design system
-tab, attach your website so it can read your existing branding, answer its
-questions (or click "decide for me"), and it produces a system the whole
-organization can use. It is the same move <a
-href="/guides/one-skills-library-for-your-whole-team/">One skills library for
-your whole team</a> makes with written procedures: build the standard once,
-and everyone's output inherits it.
-
-Once the system exists, it feeds four kinds of work:
+Open the design system tab, attach your website so Claude can read your branding, and answer its questions or click "decide for me." The team can reuse the resulting system.
 
 - **Rebuild old documents.** Marchese uploads a client proposal made in Canva
   under his old branding and has it rebuilt in the new system, then tweaks it
   directly on the page. Any stale deck, one-pager, or PDF gets the same
   treatment.
-- **Rebuild in the client's branding.** The same trick reversed: hand a prospect a
-  proposal that looks like their own company made it. Give the tool your
-  proposal and the client's site, and ask for the remake in their style.
+- **Rebuild in the client's branding.** To match a client's branding, supply your proposal and the client's website.
 - **Templates for the rest of the team.** A designer saves an Instagram
   graphic, weekly report, or proposal as a template inside the design system,
   and non-designers fill it in without breaking the brand.
-- **Working email templates.** He shows it a plain login email, asks how to move
-  the redesign into Supabase (the service that sends his login emails), and it
-  rewrites the email with the per-user parts, like the login link, marked the
-  way Supabase expects, ready to paste in.
+- **Working email templates.** Marchese asks Claude Design to adapt a login email for Supabase, the service that sends it. The revised template marks where Supabase should insert each user’s login link.
 
 ## <span class="sec-no">03</span>Fan out variations, then pick
 
-Describing a design change in words is slow and imprecise. Marchese's habit is
-to make the tool show him options instead: ask for five variations of a landing
-page, or of one piece of it like a header or a chart, pick the two he likes,
-ask for five more in that direction, and converge over a few rounds. Five is
-a starting point, not a rule.
+Ask to see variations on a page, header, or chart instead of describing each visual
+change. Marchese starts with five, picks two to explore, then asks for five more in
+that direction.
 
 Color gets the same treatment. Ask it to explore color and type pairings for
 your channel or product, and it renders them on your actual design; a built-in
-switcher lets you click between pairings and watch the page change. Seeing
-options beats reasoning about them in the abstract, and clicking between
-rendered versions beats editing code and reloading.
+switcher lets you click between pairings and watch the page change.
 
-The tool can also decide how an asset gets used. He has it model a 3D version
-of his logo, likes it, and has no idea what to do with it, so he asks the tool
-to put it on his website in a few realistic ways. It returns three options and
-he picks the slowly rotating version. When you have an asset and no plan, ask
-the tool how it would use it. What makes an option good rather than merely
-different is its own craft; <a
-href="/guides/the-design-concept-does-the-work/">The design concept does the
-work</a> covers where design quality comes from.
+Marchese asks for three ways to use his 3D logo on his website. He chooses the slowly rotating version. For advice on choosing a direction, see <a href="/guides/the-design-concept-does-the-work/">The design concept does the work</a>.
 
 ## <span class="sec-no">04</span>Wireframe before you build
 
-A wireframe is a clickable mock-up: it looks and feels like the product, but
-nothing behind the buttons is real. At Marchese's last startup, pitches to
-artists like Ed Sheeran were wireframes, because clicking through a fake
-product persuades better than pictures of one, at a fraction of the
-engineering cost.
+Marchese's team pitched artists with clickable mock-ups. They could show how the product would work before building it.
 
 Claude Design makes them from a prompt. He describes a workout-plan product,
 lets the tool decide the open questions, and gets screens he can click through
 to feel how the app would work. Coding agents have made real products cheaper
 to build, but building one is still the expensive way to test an idea; a
 wireframe is often enough. When a design settles, connect your code base and
-have the tool port it over as the starting point for the real build.
+ask Claude to implement the approved screens in the project.
 
 ## <span class="sec-no">05</span>Comments the AI acts on
 
-Feedback on a design usually degrades into words about pictures: screenshots,
-arrows, "a bit higher". Claude Design keeps the feedback on the design itself.
-Marchese reviews a website draft, adds a comment telling the header to span two
-lines, draws a circle around a graphic where he wants it moved, then clicks
-"send to Claude", and the tool works through the comments and fixes them.
+Mark up the draft itself, then click "send to Claude" to apply the comments. On a
+website draft, Marchese asks for a two-line header and circles a graphic to show what
+he wants moved.
 
-The same mechanism carries a team. Share the design and teammates comment
-directly on it; nobody installs anything, pulls the latest code, or trades
-screenshots. A reviewer with no technical background can mark up the draft the
-way they would mark up paper, and the AI applies the changes.
+Share the design so teammates can mark up the draft. Check the revised page against their comments before sharing it again.
 
 ## <span class="sec-no">06</span>Edit it until it reads like you
 
-Everyone has a backlog of assets that never get made because they are nobody's
-job: the how-to video you wish existed, the onboarding explainer for a new
-teammate, the one-page PDF version of something you published, the resume
-untouched for eight years. Marchese makes several on camera: an animated
-explainer of his product, a branded PDF companion to a video, a resume
-rebuilt from his LinkedIn. His rule of thumb: use the generated version where
-the stakes are low and the asset would otherwise not exist; a product launch
-still deserves exact, by-hand control.
+Generate a draft when the stakes are low and you would otherwise skip the asset.
+Marchese makes an animated product explainer, a branded companion PDF for a video, and
+a resume from LinkedIn. He keeps precise, hands-on control for a product launch.
 
-The reason generated assets are often embarrassing to send has a name in his
-telling: doom prompting. You go back and forth with a chat, it never quite
-lands, you give up and export the near-miss anyway.
+Marchese calls it doom prompting when you keep asking for rewrites, give up, and send wording you still dislike.
 
 <PullQuote
   quote="AI slop is destroying what people think about what you produce."
@@ -174,29 +117,18 @@ lands, you give up and export the near-miss anyway.
   timestamp="16:15"
 />
 
-Claude Design's answer is editing in place: click into the draft and rewrite
-the text directly on the page until it sounds like you, no more prompting
-round-trips. The design carries your brand because of the system; the words
-carry your voice because the final pass over them was yours. For why generated
+Click the text and rewrite it yourself. For why generated
 output drifts into slop in the first place, and how to catch it in text too,
-see <a href="/guides/why-ai-makes-slop-and-how-to-catch-it/">Why AI makes slop
-and how to catch it</a>.
+see <a href="/guides/why-ai-makes-slop-and-how-to-catch-it/">Why AI-generated pages look alike</a>.
 
 <Exercise>
-1. Go to claude.ai/design, open the design system tab, and build your design
-   system: attach your existing website for the branding, answer the questions
-   you care about, and click "decide for me" for the rest.
-2. Pick one stale document (an old proposal, deck, or one-pager), upload it,
-   and have it rebuilt in the new system. Fix the details by editing directly
-   on the page.
-3. Take one piece of the result and ask for five variations. Pick the two
-   you like, ask for five more like those, and notice how fast you converge.
-4. Share the finished draft with one teammate and have them leave a comment
-   and a drawn markup. Click "send to Claude" and check what it fixed.
+1. Open a slide you can share in Claude Design. Ask for two versions of one section.
+2. Pick the version that makes the main point easier to find. Edit one detail directly.
 </Exercise>
 
 ## Further reading
 
+- [One skills library for your whole team](/guides/one-skills-library-for-your-whole-team/)
 - [Austin Marchese · 17 Things You Didn't Know Claude Design Could Do](https://www.youtube.com/watch?v=7rRVwjzVQsc), the video this guide distills
 - [Anthropic · Claude Design](https://claude.ai/design), the tool itself
 - [Anthropic · Claude product page](https://claude.com/product/overview), where Design sits among the Claude surfaces

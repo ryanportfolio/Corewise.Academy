@@ -1,16 +1,16 @@
 ---
 title: Set up an AI that knows your business
-description: 'An AI operating system is a folder of files your agent reads before every message. The four parts it needs, in build order, and the habits that fill it from your head.'
+description: 'Use a short instruction file to tell your agent where to find your business facts, priorities, and working procedures.'
 track: agents
 level: broad
 number: 51
-minutes: 6
+minutes: 5
 tags: ['knowledge bases', 'instruction files', 'codex']
 objectives:
   - 'Sort any fact about your work into one of four parts (context, connections, capabilities, cadence) by how often it changes and what it does.'
-  - 'Diagnose why a skill or automation gives generic output: the two parts that should feed it are still empty.'
+  - 'Identify what information a skill or automation might need when its output is generic.'
   - 'Build the starting folder: one instruction file that is mostly a map of where things live, plus a context folder of slow-changing facts.'
-  - 'Run the audit, level-up, build loop and read the stored scores to see whether the system is improving.'
+  - 'Compare the agent’s answers before and after a change against the same source files.'
   - 'Choose the cheaper model for everyday questions against the folder and reserve the top model for building.'
 prerequisites: []
 sources:
@@ -19,14 +19,14 @@ sources:
     video: I Turned GPT-6 Astra Into the Ultimate AI Second Brain
     timestamps: ['2:15', '2:45', '2:53', '3:44', '3:56', '4:12', '4:36', '5:41', '6:16', '7:21', '8:09', '9:26', '10:40', '11:46', '12:10', '13:02', '13:41', '14:04', '14:19', '15:47', '16:47', '17:37', '18:35', '18:58']
 selfCheck:
-  - q: 'You ask your agent to draft a launch email and get something any company could have sent. Which part of the folder is missing, and why does adding a better skill not fix it?'
-    a: 'Context is missing: the slow-changing facts about who you are, what you sell, who buys it, and what you are working toward this quarter. A skill only encodes how to do a task; it still fills in the specifics from whatever the agent knows about you. With an empty context folder, that is nothing, so the output stays generic no matter how good the skill is.'
+  - q: 'You ask your agent to draft a launch email and get something any company could have sent. What information might it be missing?'
+    a: 'Check whether it has the audience, product details, and goals for the launch. A better drafting procedure can change how the agent writes, but it cannot supply those facts.'
   - q: 'Why does Nate keep the rules in his instruction file to a few lines and spend the rest on where things live?'
-    a: 'The agent reads the instruction file before every message, so it is the one thing guaranteed to be in front of the model. In a folder with hundreds of files, the question the agent most often gets wrong is where to look, not how to behave. A map answers that question every time; a long list of rules crowds the map out and gets ignored.'
+    a: 'Codex reads the instruction file at session start. Herk uses most of it to tell the agent where to look among hundreds of files.'
   - q: 'The folder has an about-me file, a priorities file, and a voice file, but your agent still cannot answer what a customer said in last month''s meeting. What do you build next?'
     a: 'A connection. Meeting transcripts, email, and chat are data that changes daily, so they belong in the connections part, pulled in on a schedule or reached live through an API or MCP server, rather than pasted into the context folder. Then the agent finds the answer in the meeting file instead of guessing from your standing description of the business.'
 status: published
-lastUpdated: 2026-09-07
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
@@ -34,22 +34,13 @@ import Exercise from '../../components/Exercise.astro';
 import Chalk from '../../components/Chalk.astro';
 import FirmwareCta from '../../components/FirmwareCta.astro';
 
-<Chalk>an AI that knows your business is a folder it reads first</Chalk>
+<Chalk>show your agent where to find the facts</Chalk>
 
-<p class="lede">
-Nate Herk, who runs the AI Automation channel and an AI education community, runs his
-company from one folder on his computer. His business wiki, his meetings, every video he
-has made, his skills and his agents all live in it as files, and Codex reads the folder
-before it answers anything. Ask it for a promo video and it already knows what the
-community is, what it looks like, and where to grab screenshots. This guide distills how
-he builds that folder from nothing, the order the parts go in, and the habits that keep it
-growing.
-</p>
+<p class="lede">Give the agent a folder with a short map and a few files about your business. In Nate Herk’s example, Codex uses the map to find branding and screenshots for a video.</p>
 
 ## <span class="sec-no">01</span>Four parts, built in order
 
-Nate sorts everything the folder holds into four parts. The first two make the agent know
-you. The last two make it do things.
+Nate sorts everything the folder holds into four parts.
 
 | Part | What goes in | How often it changes | Example |
 | --- | --- | --- | --- |
@@ -58,43 +49,23 @@ you. The last two make it do things.
 | Capabilities | Skills: written procedures the agent can run | When you learn a better way | How to draft a newsletter in your voice |
 | Cadence | Agents and automations that run on a schedule | When a routine changes | A Monday summary of the week's meetings |
 
-The order matters. A skill or a scheduled agent built before the first two parts exist
-produces generic work, because the agent has nothing specific to fill it with. Context
-tells it who you are; connections let it reach for today's data at the moment a question
-needs it. Only then does a skill know whose newsletter it is writing.
+Give a skill the context it needs and connect other tools when the task needs current data. For a newsletter, the agent needs your audience and writing style. If the issue covers this week’s news, it also needs access to recent updates.
 
-The split between the first two parts is the one <a
-href="/guides/keep-a-growing-knowledge-base-accurate/">Keep a growing knowledge base
-accurate</a> calls expertise context and situational context: facts that rarely change stay loaded,
-daily data is looked up when a question needs it.
+Keep standing instructions available for every issue. Fetch current information only when the task needs it. See [Keep a growing knowledge base accurate](/guides/keep-a-growing-knowledge-base-accurate/).
 
-## <span class="sec-no">02</span>Three tests that it is working
+## <span class="sec-no">02</span>Test a question you can answer
 
-Nate uses three checks to tell whether the folder has reached the point where it changes
-how he works:
-
-- **A teammate asks you a question, and you realize the agent would answer it better and
-  faster, with the sources.** The folder holds more than you can remember on the spot.
-- **You stop opening other tabs.** After the setup, force yourself to do everything from
-  the one chat: reply to messages, check the calendar, look up a contract. Each task you
-  do there is one fewer app to switch into.
-- **Knowledge leaves your head.** You no longer rehearse what you decided last quarter or
-  what a customer said in a meeting, because you trust the agent to find it in the chat
-  thread, the email, or the transcript.
+Pick a question you can answer from the project files. Ask the agent to answer and name the file it used. Open that file and check the answer. If the agent looked in the wrong place, update the instruction file’s map and run the check again.
 
 ## <span class="sec-no">03</span>Start with a folder and a map
 
-The whole setup begins with an empty folder on the desktop, opened as a project in the
-Codex desktop app. Nate's own starter pack, a set of skills he gives away in his free
-community, then interviews you with seven questions (your name, what the business does,
-what you are working on) and writes the answers into a `context/` folder as three files:
-about the business, about you, and priorities. It also creates the one file that matters
-most.
+Open an empty folder as a project in the Codex desktop app. Nate's starter pack, which
+he shares in his free community, asks seven questions about you, the business, and your
+work. It saves the answers in three `context/` files: business, personal, and priorities.
 
-That file is `AGENTS.md`, the instruction file Codex reads at the start of every session.
-Claude Code reads the same kind of file under the name `CLAUDE.md`, and the two hold
-identical content, so the pack writes both. Moving between the tools is a copy and a
-rename.
+The pack also writes `AGENTS.md`, which Codex reads at the start of every session, and
+`CLAUDE.md`, the equivalent in Claude Code. Both files hold the same instructions, so
+you can move between tools by copying and renaming the file.
 
 <PullQuote
   quote="Before it even will read your message, it reads this first."
@@ -109,25 +80,20 @@ system, here is your job) and a few rules: be concise, use bullet points, no em 
 Oxford comma. Everything after that is routing:
 
 - Business advice or team questions: the wiki
-- Corporate structure and entities: this section of the wiki
 - Nate's voice and style: the voice file
 - Course knowledge: the course folder
 
-His folder holds hundreds of files, and the map is what
-lets an agent find the right one on the first try. <a
+His map tells the agent where to look among hundreds of files. <a
 href="/guides/keep-a-growing-knowledge-base-accurate/">Keep a growing knowledge base
 accurate</a> shows how to write the map and test it; <a
 href="/guides/turn-repeated-fixes-into-rules/">Turn repeated fixes into rules</a> covers
 the few behavior rules worth keeping above it.
 
-Connections come next, and the agent can plan them for you. List the apps you open every
-week (Nate's checklist: revenue, customers, calendar, messages, tasks, meetings,
-knowledge), then ask the agent how to connect each one. It will name the API key, the
-MCP server, or the browser automation that reaches it.
+List the apps you open every week, such as your calendar, inbox, or customer tracker. Ask which apps the agent can connect to and what access each connection requires. Choose one read-only task, authorize only the access it needs, and check what it retrieves against the app.
 
-## <span class="sec-no">04</span>Interview what is in your head
+## <span class="sec-no">04</span>Have the agent interview you
 
-Once the structure exists, the hard part changes.
+Turn what you know about one topic, such as current priorities, into a file the agent can read later.
 
 <PullQuote
   quote="The real issue is getting everything from your head into the system."
@@ -137,28 +103,20 @@ Once the structure exists, the hard part changes.
   timestamp="14:04"
 />
 
-Automating the small tasks is now easy for the model. What it cannot do is know what you
-have never written down. Nate's fix is a skill he calls grill me, adapted from Matt
-Pocock's skill of the same name (Pocock's version interrogates a coding plan before any
-code is written). Pick a topic, say current priorities, and the skill asks question after
-question until the topic is exhausted. Every interview writes a new file into the folder,
-so each session of 20 or 30 minutes leaves a document the agent can read later.
-
-Run it whenever a topic lives only in your head. The interview is faster than writing
-the document yourself, and the questions surface things you would not have thought to
-include.
+Nate uses a skill called grill me, adapted from Matt Pocock's version for questioning
+coding plans before work begins. The skill interviews you about the topic and saves the
+answers in a new file. Each of Nate's 20- or 30-minute interviews produces a document
+without making him start from a blank page; the questions help him remember details he might otherwise leave out.
 
 ## <span class="sec-no">05</span>Let the agent find the links
 
-A pile of interview files and pulled-in transcripts is still a pile. Nate's wiki shows
-how each fact relates to the rest of the business, and which entries have gone stale. He
-gets there with Andrej Karpathy's LLM wiki, a short public note that describes a pattern.
-The agent reads your source documents and writes a linked set of pages, one per person,
-project, or topic. As new sources arrive, it updates the pages instead of starting over.
+When related facts are scattered across interviews and transcripts, ask the agent to
+build a linked wiki. Nate uses Andrej Karpathy's LLM wiki pattern: one page per person,
+project, or topic, with links between facts and flags for stale entries. The agent updates
+pages from new sources rather than starting over.
 
-Using it takes one paste. Start a new chat, say you want a wiki built from everything the agent
-already knows about your business contacts, and paste the note in. The agent reads the
-pattern and applies it to your folder.
+To try it, open a new chat, ask for a wiki of your business contacts from the source
+files, and paste Karpathy's note so the agent can follow the pattern.
 
 Nate keeps one wiki per kind of source: one for his videos, one for business knowledge,
 one for meeting transcripts. A single wiki was enough to start; he split it once each
@@ -168,11 +126,10 @@ team can ask</a> covers the same move for a whole team.
 
 ## <span class="sec-no">06</span>Audit, level up, build
 
-Nate keeps the folder improving with a loop of three skills:
+Herk uses three skills to maintain his folder:
 
 1. **Audit.** Scores the folder out of 100 across the four parts, checks that the two
-   instruction files still match, and writes the report into an `audits/` folder. A
-   folder built five minutes ago scored 30.
+   instruction files still match, and writes the report into an `audits/` folder.
 2. **Level up.** Reads the latest audit and proposes the next thing to build, tied to the
    bottleneck you named in the seven setup questions. His demo folder got two candidates: a team action
    list built from status updates, and a backlog of improvements for his certification
@@ -180,13 +137,7 @@ Nate keeps the folder improving with a loop of three skills:
 3. **Build.** Set up the connection or automation the level-up proposed. Then audit
    again.
 
-Because every audit is stored with its date, the scores form a record. Run it every
-Monday or every 2 weeks and you can see whether the system is improving month over
-month, rather than feeling that it is. The audit writes a report and waits for you, the same
-shape <a href="/guides/keep-a-growing-knowledge-base-accurate/">Keep a growing
-knowledge base accurate</a> describes; running it on a schedule is a job for <a
-href="/guides/automate-a-workflow-as-a-claude-routine/">Automate a workflow as a Claude
-routine</a>.
+Herk dates his audit reports so he can revisit earlier findings. To see whether a change actually helped, ask the same question before and after the change and check both answers against the source files. Use <a href="/guides/keep-a-growing-knowledge-base-accurate/">Keep a growing knowledge base accurate</a> for checks to run regularly. <a href="/guides/automate-a-workflow-as-a-claude-routine/">Automate a workflow as a Claude routine</a> explains how to schedule them.
 
 ## <span class="sec-no">07</span>The files are the asset
 
@@ -198,35 +149,15 @@ routine</a>.
   timestamp="18:35"
 />
 
-Nothing in the folder belongs to one vendor. Nate built his on Codex, opens the same
-folder in Claude Code, and can point a new agent at it the day that agent ships. When a
-better model arrives, the knowledge moves with him; the tool is the part he swaps. <a
-href="/guides/firmware-not-folklore/">Every new repo starts with your lessons</a> makes
-the same argument for a codebase.
+Herk built the folder in Codex and opens the same files in Claude Code. Check connections and automations separately before relying on them in another tool. <a href="/guides/firmware-not-folklore/">Every new repo starts with your lessons</a> applies the same idea to a codebase.
 
-The same logic picks the model for daily use. Nate built his folder with GPT-6 Astra,
-recorded 4 days after OpenAI announced it, and calls it the most capable model he has
-used. He also says that for most of what the folder is for (find this document, make
-this spreadsheet) it is overkill and eats the weekly usage limit faster than GPT-5.6
-Sol, which OpenAI prices at $5 per 1 million input tokens. His advice: build with the top model to learn what it can do, then switch
-everyday questions to GPT-5.6 Sol at a lower effort setting (how hard the model thinks
-per answer), and turn the top model
-back on for the hard builds. <a
-href="/guides/recheck-your-model-choices-each-release/">Recheck your model choices each
-release</a> covers how to make that call each time the lineup changes.
+Herk used GPT-6 Astra to build the folder. For finding documents and making spreadsheets, he recommends GPT-5.6 Sol at a lower effort setting to conserve his weekly allowance. He switches back to Astra for harder builds.
+
+See <a href="/guides/recheck-your-model-choices-each-release/">Recheck your model choices each release</a> to test whether that split works for you.
 
 <Exercise>
-1. Make an empty folder and open it in Codex or Claude Code. Write an `AGENTS.md` (or
-   `CLAUDE.md`) with two lines of identity, three rules at most, and a routing section
-   that names where each kind of information will live, even before the folders exist.
-2. Write three files into `context/`: about the business, about you, and this quarter's
-   priorities. Ask the agent "who am I?" in a fresh chat and check that it answers from
-   the files.
-3. List the seven apps you open most in a week. Ask the agent how to connect each one and
-   set up the first connection today.
-4. Have the agent interview you for 20 minutes on one topic that lives only in your head,
-   saving every answer to a new file. Then ask it a question only that interview could
-   answer.
+1. Put one current priority in a file under `context/`. Point to it from `AGENTS.md` or `CLAUDE.md`.
+2. In a fresh chat, ask the agent what to work on next. Check that it cites the file and follows the priority you wrote.
 </Exercise>
 
 <FirmwareCta />

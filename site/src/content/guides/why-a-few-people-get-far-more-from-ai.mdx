@@ -4,10 +4,10 @@ description: 'Andrej Karpathy names three causes for the gap between casual and 
 track: practice
 level: broad
 number: 69
-minutes: 7
+minutes: 8
 tags: ['planning', 'skills', 'cost control']
 objectives:
-  - Identify which of the four groups of AI users describes your own use.
+  - Compare your own AI use with Karpathy's four groups.
   - Choose one large problem from the tasks you postpone or spend hours on without noticing.
   - Sort the parts of that problem by whether they happen on a computer and have a result you can check.
   - Build one small tool or saved skill for a task you repeat.
@@ -29,21 +29,21 @@ sources:
     video: How employment is changing at Anthropic
 selfCheck:
   - q: You mostly ask AI questions that one paragraph can answer. Which of the three causes is that, and what do you change?
-    a: Problem size. Karpathy writes that a question with a paragraph answer barely stresses the system. Pick one large problem you care about, from the tasks you postpone or spend hours on without noticing, and ask for a bigger version of the result.
+    a: Problem size. Karpathy writes that a question with a paragraph answer barely stresses the system. Pick a task you know well. Ask for four posts where you normally request one, and check whether the quality holds.
   - q: Your job is mostly meetings and calls. Where can AI still do strong work for you?
     a: In the parts of the job that happen on a computer and have a result you can check. Ask Claude to build a small tool or a saved skill for one of those parts, such as the report you assemble after the calls.
   - q: How do you tell whether your plan is limiting your work?
     a: Count how often you wait for a usage limit to reset and how often you change a request because of one. If either happens, first stay on the default model and turn repeated steps into a program. If a limit still gets in your way after that, consider a larger plan.
 status: published
-lastUpdated: 2026-11-11
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">Most people who use AI get a better search engine. A much smaller group gets weeks of work finished from one request. Andrej Karpathy names three causes for the difference, and you can act on each.</p>
+<p class="lede">Pick one bigger problem you know well, and give AI the parts that happen on a computer and have results you can check. Consider paying for a larger plan only if usage limits keep changing how you work.</p>
 
-Karpathy is an AI researcher who led AI at Tesla and helped found OpenAI. In [a post on October 11, 2026](https://x.com/karpathy/status/2109361546505966046) he sorted the world into four groups by how they use AI. The numbers are his own rough estimates.
+Karpathy is an AI researcher who led AI at Tesla and helped found OpenAI. In [a post on October 11, 2026](https://x.com/karpathy/status/2109361546505966046) he gave four examples of how people use AI. The groups are not an exhaustive list, and the numbers are his own rough estimates.
 
 | Group | Karpathy's estimate | What AI looks like from there |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ Karpathy is an AI researcher who led AI at Tesla and helped found OpenAI. In [a 
 
 An agent is AI software that carries out a task over many steps without a person directing each one.
 
-Austin Marchese, who makes videos about building with Claude, turns the three causes into steps in [How To Prompt Claude Like The Top 1% (Karpathy's Method)](https://www.youtube.com/watch?v=_cSM8Xe0sd8).
+Austin Marchese, who makes videos about building with Claude, turns Karpathy’s three causes (problem size, kind of work and access) into steps in [How To Prompt Claude Like The Top 1% (Karpathy's Method)](https://www.youtube.com/watch?v=_cSM8Xe0sd8).
 
 The video calls the third group 2% of the population; Karpathy's figure is 0.2%.
 
@@ -70,26 +70,26 @@ Here are the three causes in Karpathy's words, with what you can change about ea
 
 ## <span class="sec-no">02</span>Bring a bigger problem
 
-Small questions use almost none of what the models can do. Karpathy's line: "A question with a paragraph answer barely stresses the system." His advice is to keep a supply of big, hard problems you care about.
+Bring a problem you care about enough to try twice. In Karpathy’s words, “A question with a paragraph answer barely stresses the system.”
 
-The first attempt at a big problem often fails. Marchese says a person with [no stake in the problem](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=123s) quits at that point and decides AI cannot do the job.
+Expect to revise the first attempt. Marchese says people with [no stake in the problem](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=123s) often quit there.
 
 To find a problem you have a stake in, he asks [two questions](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=95s):
 
-**What do you keep putting off?** A task you avoid is one to hand to AI completely.
+**What do you keep putting off?** Identify what AI could do and how you’d check the result.
 
-**What takes hours without your noticing?** That is work you like. Keep doing it, and use AI to do more of it or do it better.
+**What takes hours without your noticing?** If you lose track of time because you enjoy the task, ask which parts you’d like to do more often.
 
 [Five questions before you build with AI](/guides/five-questions-before-you-build-with-ai/) covers choosing the first thing to build from your answers.
 
-Pick a problem in a field you know. Anthropic [studied sessions in Claude Code](https://www.anthropic.com/research/claude-code-expertise), its tool that lets Claude work on your files and run programs. It had Claude rate each person's expertise at the task in front of them, based on how precisely the person gave directions, what they asked Claude to check, and who corrected whom. Job title played no part. Sessions rated expert got more from each prompt:
+Pick a problem in a field you know. Anthropic [studied sessions in Claude Code](https://www.anthropic.com/research/claude-code-expertise), its tool that lets Claude work on your files and run programs. It had Claude rate each person's expertise at the task in front of them, based on how precisely the person gave directions, what they asked Claude to check, and who corrected whom. Job title played no part. Claude took more actions and wrote more words per prompt in sessions rated expert:
 
 | For each prompt | Novice-rated session | Expert-rated session |
 | --- | --- | --- |
 | Actions Claude takes | About 5 | 12 |
 | Words Claude writes | About 600 | 3,200 |
 
-The study found that knowing the problem counted for more than knowing how to code. It observed sessions and ran no experiment, so it shows that expertise and output rise together and leaves open which causes which.
+These are measures of activity, not of how useful the work was. The study observed sessions; it did not test whether expertise caused the difference.
 
 Then ask for more than you normally would. Marchese says the heaviest users [assume AI can do more](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=153s) than seems possible, and that the limit is what you think to ask for.
 
@@ -104,14 +104,14 @@ Then ask for more than you normally would. Marchese says the heaviest users [ass
 He gives [three ways to ask for more](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=189s):
 
 - After working through a task with Claude, ask how the result could be 10 times more useful, and build that version.
-- Raise the volume: five features where you planned one, four posts where you planned one. Stop when the quality drops.
+- Ask for four posts instead of one. Stop increasing the quantity when quality drops.
 - Take on work next to yours. In marketing, ask what you could now do in sales. In engineering, ask what you could do in design.
 
 [Take a problem apart before AI solves it](/guides/take-a-problem-apart-before-ai-solves-it/) and [Split big AI tasks into steps and checks](/guides/split-big-ai-tasks-into-steps-and-checks/) cover working on a big problem once you have chosen it.
 
 ## <span class="sec-no">03</span>Use AI where it is strongest
 
-The models are strongest at work that happens on a computer, has a result that can be checked, and earns money. Karpathy explains that the models learn by practicing tasks where a program can check the answer, and the labs pick the tasks that can bring revenue. Code and math fit best.
+Start with a task you do on a computer and can check. Karpathy points to code and math: labs have an incentive to train on valuable work, and a program can check the answers.
 
 Much office work is conversation. Karpathy notes that executives and many other professionals spend their days talking to people, so what AI can do stays "second-hand and a bit abstract" for them.
 
@@ -131,31 +131,29 @@ Marchese gives [three ways to start](https://www.youtube.com/watch?v=_cSM8Xe0sd8
 | Task completion | A whole job, built from utility skills | Draft a reply to an email |
 | Orchestration | Runs several skills in order | Review the inbox |
 
-Write a first skill as one piece. Marchese says the three types [help later](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=681s), once you have several skills.
+For your first skill, save the instructions for deciding whether an email is spam. Marchese says the three types [help later](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=681s), once you have several skills you can combine to review the inbox.
 
-When a skill gets something wrong, tell Claude what was wrong and why, and [ask it to update the skill](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=693s). [Write smaller Claude skills that work](/guides/write-smaller-claude-skills-that-work/) covers writing a skill. [Make skills improve after each run](/guides/make-skills-improve-after-each-run/) covers repairing one.
+When a skill gets something wrong, tell Claude what was wrong and why, and [ask it to update the skill](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=693s). [Write smaller Claude skills that work](/guides/write-smaller-claude-skills-that-work/) covers writing a skill. [Improve a skill after a failed run](/guides/make-skills-improve-after-each-run/) covers repairing one.
 
 Expect your first tool to take longer than doing the task by hand. Marchese says [many people quit there](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=517s). [Choose AI changes worth your time](/guides/choose-ai-changes-worth-your-time/) covers counting that cost before you commit.
 
 ## <span class="sec-no">04</span>Check if your plan is too small
 
-Karpathy's third cause is access, in three tiers: free, paid, and internal. The internal tier belongs to people who work at the labs. Your choice is between a free plan and a paid plan, which comes in several sizes.
+Compare free and paid plans by what the limits cost you. Karpathy’s third tier, internal access, is for people who work at AI labs.
 
-Every plan has a usage limit: a cap on how much you can use the AI before you have to wait for it to reset. Marchese's rule is to upgrade when [a usage limit changes what you do](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=778s). He [asks two questions](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=813s):
+If your plan caps usage, track how often you wait for the limit to reset or shorten a request to stay under it. Marchese's rule is to upgrade when [a usage limit changes what you do](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=778s). He [asks two questions](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=813s):
 
 - How often do you wait for a limit to reset?
 - How often do you change a request because of a limit?
 
-A small plan costs less money, but Marchese [also counts](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=807s) the time spent waiting and the work he cuts down to fit the limit. He budgets for the subscription the way he budgets for his laptop and internet connection.
-
-His work is building software and videos with these tools. Your answers to the two questions tell you whether a larger plan is worth it for your work.
+Marchese [also counts](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=807s) time spent waiting and work cut down to fit the limit. Use those costs for your own work, rather than taking his spending as a benchmark.
 
 Before you pay more, get more from the plan you have:
 
-- [Stay on the model](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=902s) your app recommends by default. Larger models use up the limit sooner.
-- When a skill runs the same steps every time, ask Claude to [turn those steps into a program](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=913s). A program gives the same output for the same input, and running it uses little or none of your limit.
+- Marchese recommends [staying on the model](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=902s) your app recommends by default. Larger models use up the limit sooner.
+- When a skill runs the same steps every time, ask Claude to [turn those steps into a program](https://www.youtube.com/watch?v=_cSM8Xe0sd8&t=913s). Have it write a program that can run without another model call.
 
-[Stop hitting your token limit](/guides/stop-hitting-your-token-limit/) covers finding where a session's usage goes.
+[Make your Claude Code allowance last](/guides/stop-hitting-your-token-limit/) covers finding where a session's usage goes.
 
 ## <span class="sec-no">05</span>Try it on one problem
 
@@ -176,9 +174,6 @@ Finish with a one-page plan: the problem, the bigger version, the first thing to
 ```
 
 <Exercise>
-1. Find your row in the table of four groups.
-2. Run the prompt on one problem. Answer from your last two weeks of work, and say so when you are guessing.
-3. Build the first tool or skill from the plan this week, and use it once on a task you would have done anyway.
-4. Check its output against one case where you already know the right answer.
-5. For one week, keep a tally of each time a usage limit makes you wait or change a request. If the tally is zero, keep your plan. If it is higher, try the two fixes in section 04 before you pay for a larger one.
+1. Run the prompt on one problem from your last two weeks of work. Ask Claude to build the first tool or write the first skill from your plan.
+2. Try the first tool or skill on one case with a known answer. If a usage limit made you wait or cut the request, try the two fixes in section 04 before paying for more.
 </Exercise>

@@ -1,10 +1,10 @@
 ---
 title: Review a visual plan before you build
-description: Use a visual brief to compare options, settle missing decisions, and check what Claude needs before it starts a larger build.
+description: Use a visual brief to compare options, make decisions before implementation, and check what Claude needs before it starts a larger build.
 track: prompting
 level: practitioner
 number: 65
-minutes: 7
+minutes: 6
 tags: ['planning', 'claude code', 'writing prompts', 'verification']
 objectives:
   - Turn a prescribed solution into a goal with constraints and a success check.
@@ -40,21 +40,21 @@ selfCheck:
   - q: Does an HTML plan with input fields prove Claude will receive your answers?
     a: No. The page needs a working connection to the agent or a way to copy the answers back into chat. Confirm the saved decisions before implementation.
   - q: A diagram shows three reviewers and one combined report. What evidence shows all three reviewers ran?
-    a: A run record with a result or explicit failure for each assigned review, plus a final report that accounts for each one. The diagram only describes the intended workflow.
+    a: Look for a result in the run record for each completed review. Record failed or missing reviews separately. The diagram shows only what was planned.
 status: published
-lastUpdated: 2026-10-21
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">A long chat plan can hide the choices that will change a build. Ask Claude for a page you can inspect: show the alternatives, put questions beside the relevant mockup, and record your decisions before implementation. Use a diagram when the uncertainty is how work passes between steps.</p>
+<p class="lede">Ask Claude to show alternatives side by side before it builds anything. Use mockups for layout choices and diagrams for decisions about how work moves between steps.</p>
 
-Austin Marchese's [The ONLY 4 Things You Need To Prompt Like An Anthropic Engineer](https://www.youtube.com/watch?v=_NzakzRXzLI) combines clips of the Claude Code team with his own examples. He connects goals, visual planning, access and feedback, and custom agent workflows. The useful test is whether those changes make your own work easier to review; the video's tenfold speed claim is not established here.
+Austin Marchese's [The ONLY 4 Things You Need To Prompt Like An Anthropic Engineer](https://www.youtube.com/watch?v=_NzakzRXzLI) combines clips of the Claude Code team with his own examples. The useful test is whether those changes make your own work easier to review; the video's tenfold speed claim is not established here.
 
 ## <span class="sec-no">01</span>Leave room for another solution
 
-State the outcome before choosing the implementation. "Improve newsletter signups" leaves several approaches open. Add the current page, available evidence about where readers stop, and constraints such as required consent text. Your proposed button change can remain one candidate.
+Give Claude the outcome, the current page, evidence about where readers stop, and fixed requirements like consent text. For "improve newsletter signups," a button change is one option, not the brief.
 
 Marchese's [goal-setting example](https://www.youtube.com/watch?v=_NzakzRXzLI&t=53s) gives Claude room to suggest an approach the user had not considered. He also [keeps exact tasks](https://www.youtube.com/watch?v=_NzakzRXzLI&t=173s) for decisions already made. A required brand color does not need another brainstorming session.
 
@@ -62,7 +62,7 @@ For an open choice, ask for alternatives and the evidence needed to choose. For 
 
 ## <span class="sec-no">02</span>Choose the review format
 
-Use a visual brief when seeing the proposed result helps you decide. A simple question can stay in chat.
+Keep simple questions in chat. Ask for a visual brief when seeing the result would help you decide.
 
 | Unresolved choice | Useful review format |
 | --- | --- |
@@ -93,7 +93,7 @@ Put missing access and missing decisions in the plan. Marchese's [three-part rev
 | Context | Who uses the result, what constraints apply, and how to choose between competing priorities |
 | Feedback | Which checks catch defects and whose experience will show whether the result is useful |
 
-Give Claude decision rules as well as facts. For an internal tool with one user, you might prefer a simpler implementation over capacity for thousands of users. For a client proposal, you might put clear pricing above decorative presentation. State when the priority changes.
+Give Claude decision rules as well as facts. For an internal tool with one user, you might prefer a simpler implementation over capacity for thousands of users. For a client proposal, you might put clear pricing above decorative presentation. Tell Claude which constraint would make you choose the other option.
 
 Anthropic's [project-memory documentation](https://code.claude.com/docs/en/memory) describes how written instructions carry project context. Its [permission controls](https://code.claude.com/docs/en/permissions) govern tool use separately. Grant access for the chosen task and keep approval boundaries explicit. [Build an AI setup for one work task](/guides/build-an-ai-setup-for-one-work-task/) covers assembling and checking that setup.
 
@@ -113,7 +113,7 @@ Writing the HTML file requires file-write permission. If Claude Code is in read-
 
 ## <span class="sec-no">04</span>Plan for feedback after release
 
-A working form can still confuse readers. Separate checks that the form submits from evidence that people understand and use it. Marchese's [feedback discussion](https://www.youtube.com/watch?v=_NzakzRXzLI&t=764s) includes product metrics, messages, and issue reports alongside code review.
+Check separately whether the form submits and whether people understand and use it. Marchese's [feedback discussion](https://www.youtube.com/watch?v=_NzakzRXzLI&t=764s) includes product metrics, messages, and issue reports alongside code review.
 
 Choose the feedback source before building. For the signup page, that could be observed form errors and comments from people trying it. Record the problem, its source, and the proposed response; review the response before changing the product.
 
@@ -123,17 +123,15 @@ For a workflow with several agents, show each assignment, its input, and where i
 
 Anthropic documents [subagents with separate contexts and tool permissions](https://code.claude.com/docs/en/sub-agents). Each also uses the account's usage allowance. Compare the workflow with and without the extra worker. Count its usage and the time spent checking its findings.
 
-A diagram shows intended coverage. Check the run record for a result or explicit failure from every assigned worker. Check each finding against the work, and make sure the final report accounts for every worker's result or failure. A missing review must stay visible. [Choose AI changes worth your time](/guides/choose-ai-changes-worth-your-time/) covers measuring correction, review, and maintenance effort.
+Check the run record for each completed review. Mark failures and missing reviews separately. Verify findings against the work and make sure the final report shows any missing review. [Choose AI changes worth your time](/guides/choose-ai-changes-worth-your-time/) covers measuring correction, review, and maintenance effort.
 
 ## <span class="sec-no">06</span>Revise the plan after a trial
 
-After a trial, return to the review page. Put each failed check or user complaint beside the decision it challenges. Ask Claude which choices need revisiting, and review the proposed changes before another build.
+After a trial, put each failed check or user complaint beside the decision it challenges. Review proposed changes before another build.
 
 Marchese [warns against keeping old work solely because it took effort](https://www.youtube.com/watch?v=_NzakzRXzLI&t=1048s). Keep the earlier plan so you can compare decisions, but change a choice when the trial shows it failed. If a recurring instruction caused the failure, [Trim the instructions your model outgrew](/guides/trim-the-instructions-your-model-outgrew/) covers testing its removal while preserving project requirements.
 
 <Exercise>
-1. Take one previous request where you prescribed an implementation. Write the intended outcome, fixed constraints, and what would count as success.
-2. Choose one unresolved decision that affects the result. Use the prompt above to request a review page with a mockup or diagram that helps you make that decision.
-3. Inspect the page, answer its questions, and send the decision record back to Claude. Check that the revised plan reflects your answers and names missing inputs.
-4. Approve one small implementation step. Compare its result with the plan and its check output. Record any mismatch or unanswered question before expanding the work.
+1. Choose one decision you need to see before you can make it. Ask Claude to show two options side by side using the prompt above.
+2. Choose one and explain why. Check that Claude updates the plan to match your choice before you approve any work.
 </Exercise>

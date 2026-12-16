@@ -1,10 +1,10 @@
 ---
 title: Give your agent a memory
-description: A memory store is a workspace-scoped directory your agent reads and writes with normal file tools, carrying preferences and prior mistakes across sessions.
+description: "Give Claude Managed Agents a place to save useful facts between sessions. Decide which agents can read or change them."
 track: agents
 level: deep
 number: 17
-minutes: 6
+minutes: 3
 tags: ['memory']
 objectives:
   - 'Explain why Managed Agents sessions start with fresh context, and how a mounted memory store carries state across them.'
@@ -17,33 +17,21 @@ prerequisites:
 sources: []
 selfCheck:
   - q: Why is the read_write default a dangerous one, and when should you override it to read_only?
-    a: 'Because a prompt injection from untrusted input during one session can write malicious content that a later session reads back as trusted memory. The write happens under untrusted conditions, the read happens under trusted ones. The docs warn about exactly this. Override to read_only for reference material and any store the agent has no reason to modify, so the mount rejects writes at the filesystem level.'
-  - q: A store has 1,999 memories and the agent tries to write a new file to an unmapped path. What happens, and what still works?
-    a: 'The write fails once the store is at its 2,000-memory cap, blocking both direct memories.create calls and the agent''s own file writes to new paths. Existing memories stay readable and editable; only new memories are blocked. The fix is pruning stale memories with memories.delete, or moving to a fresh store, since each store carries its own 2,000-memory limit.'
+    a: 'Untrusted input can lead one session to save instructions that a later session reads as trusted memory. Mount reference stores read-only so the filesystem rejects writes.'
+  - q: A store has 1,999 memories. What happens on the next two writes to new paths under the mount, assuming both files meet the size limit?
+    a: 'The first write fills the store. The second fails: the 2,000-memory cap blocks both direct memories.create calls and new files under the mount. Existing memories stay readable and editable; only new memories are blocked. The fix is pruning stale memories with memories.delete, or moving to a fresh store, since each store carries its own 2,000-memory limit.'
   - q: You need to roll a memory back to last week''s content, and you leaked a secret into an old version. What are the two mechanisms?
-    a: 'There is no restore endpoint. To roll back, retrieve the desired memory version (memver_) and write its content back with memories.update, or memories.create if the parent was deleted. To scrub the secret, use the redact endpoint, which removes content from a historical version while keeping the who-did-what-when metadata. You cannot redact a version that is the current version, so write a new version or delete the memory first.'
+    a: 'Retrieve the earlier memver_ and copy its contents with memories.update, or use memories.create if the memory was deleted. To remove sensitive historical content, use the redact endpoint. It retains metadata about which session made the change and when. To redact the current version, first write a new version or delete the memory.'
 status: published
-lastUpdated: 2026-07-17
+lastUpdated: 2026-12-15
 ---
 
 import Exercise from '../../components/Exercise.astro';
 import Chalk from '../../components/Chalk.astro';
 
-<Chalk>a session ends and the agent forgets everything, unless you give it somewhere to write</Chalk>
+<Chalk>save only what the next session needs</Chalk>
 
-<p class="lede">
-A Managed Agents session starts fresh. Whatever the agent learned last time (that you prefer
-two-space indent, that the deploy step needs a manual approval, that it botched the same migration
-last week) is gone the moment the session ends. That is the default, and for a one-shot task it is
-the right one. But an agent you come back to 5 days a week should not relearn you every morning.
-
-The fix
-is a <a href="https://platform.claude.com/docs/en/managed-agents/memory">memory
-store</a>: a workspace-scoped collection of text documents that mounts as a directory the agent
-reads and writes with its ordinary file tools. Preferences, conventions, prior mistakes, domain
-context. They go in the directory, and the next session finds them there. For the repo-level
-counterpart, where committed memory travels with the codebase itself, see <a href="/guides/firmware-not-folklore/">Every new repo starts with your lessons</a>.
-</p>
+<p class="lede">Attach a <a href="https://platform.claude.com/docs/en/managed-agents/memory">memory store</a> when a Managed Agents session needs lessons from earlier runs. For rules that belong in your codebase, <a href="/guides/firmware-not-folklore/">save them with the project</a>.</p>
 
 ## <span class="sec-no">01</span>A directory, versioned
 
@@ -54,18 +42,11 @@ memory-store resource rather than constructing it yourself. The agent needs its 
 at agent creation to touch the mount at all. A description of every mount lands in the system prompt
 automatically, so the agent knows what each store holds.
 
-Two details make this safe to run in production. Every change creates an immutable memory version
-(id prefix `memver_`), which is your audit trail and your way to restore an earlier version. Versions belong
-to the store and survive after a memory is deleted, so the history stays complete. And writes only
-persist if they land under the real mount path; a write anywhere else under `/mnt/memory/` goes to
-temporary local storage and vanishes when the session ends. The store stays in sync across every
-session that shares it.
+Every change creates an immutable version (`memver_`), which you can audit or copy back into the store. Versions stay in the store after a memory is deleted. Write under the actual mount path: writes elsewhere under `/mnt/memory/` vanish when the session ends. Sessions sharing a store stay in sync.
 
-## <span class="sec-no">02</span>read_only is the big decision
+## <span class="sec-no">02</span>Choose which sessions can write
 
-The `access` field defaults to `read_write`, and that default is risky. The docs say
-why: a prompt injection from untrusted input can make one session write
-malicious content, and a later session reads that content back as trusted memory.
+Use `read_only` unless a session needs to write. The `access` field defaults to `read_write`: untrusted input can induce one session to save instructions that another session then reads as trusted memory.
 
 It is the same threat model that <a href="/guides/expertise-you-can-install/">Expertise you can install</a> applies to a downloaded skill file: untrusted input you cannot afford to trust blindly. Access is enforced at the filesystem
 level, so `read_only` genuinely rejects writes. Use it for reference material and any store the
@@ -73,52 +54,27 @@ agent has no business modifying. Reserve `read_write` for the sessions that actu
 Every write to a `read_write` mount is attributed to its session in the version history, so you can
 always see who wrote what.
 
-## <span class="sec-no">03</span>Know the caps before you hit them
+## <span class="sec-no">03</span>Check the storage limits
 
-The limits are hard, and each one fails in a specific way. A single memory caps at 100 kB, roughly
-25 thousand tokens, which is why the docs push many small focused files over a few large ones. A
-store holds at most 2,000 memories; at the cap, new writes fail (both `memories.create` and the
-agent's own writes to new paths) while existing memories stay readable and editable. A session
-attaches at most 8 stores, and only in the `resources[]` array at creation time. You cannot add or
-drop a store mid-session. Plan the attach list up front.
+List mounts in `resources[]` when you create the session. You cannot add or drop stores mid-session, even below the eight-store limit.
 
 | Cap | Limit | What fails at it |
 | --- | --- | --- |
-| Memory size | 100 kB, about 25 thousand tokens | Writing that memory at all |
-| Memories per store | 2,000 | New writes; existing entries stay readable |
-| Stores per session | 8, fixed in `resources[]` at creation | Attaching more, or swapping mid-session |
+| Memory size | 100 kB, about 25 thousand tokens | A write that would take one memory over 100 kB fails |
+| Memories per store | 2,000 | `memories.create` and file writes to new paths; existing entries remain readable and editable |
+| Stores per session | 8 | Adding a ninth store at session creation |
 
-Because each store carries its own 2,000-memory budget, a healthy setup uses several
-focused stores: a store per end user, a shared domain-knowledge store, a store
-per project. A common pattern is one `read_only` shared reference store shared across many
-sessions, plus a `read_write` store scoped to whoever is actually writing.
+The 2,000-memory cap applies per store. Split stores by user, project, or subject. For example, attach shared reference material as `read_only` and give each writer a scoped `read_write` store.
 
 ## <span class="sec-no">04</span>Keeping it healthy over time
 
-Stores rot the way any pile of notes rots. Three tools keep them clean. Prune stale entries with
-`memories.delete`, cheap and direct, every 2 weeks or so: 10 minutes of pruning is better than letting a store sit at
-90% of its cap, where it quietly confuses the agent. When a store fragments, a
-<a href="https://platform.claude.com/docs/en/managed-agents/dreams">dreaming session</a>
-consolidates its content into a separate new output store without touching the original; you then
-switch sessions to the output store and archive the old one. And when a store outgrows its scope,
-attach a fresh store for new content while reattaching the original as `read_only`, so the agent
-reads both but writes only to the new one.
+Use `memories.delete` for superseded instructions or unsupported claims. To consolidate fragmented notes, run a <a href="https://platform.claude.com/docs/en/managed-agents/dreams">dreaming session</a> into a separate output store, include the output store in the mount list for new sessions, and archive the untouched original. If a store outgrows its scope, start new sessions with a fresh writable store and mount the old one as `read_only` reference.
 
-Two more endpoints matter for compliance. Rolling back has no dedicated restore call. Retrieve the
-`memver_` version you want and write it back with `memories.update`. And the redact endpoint scrubs
-content from a historical version while preserving its metadata, for leaked secrets, personal data, or a user
-deletion request. You cannot redact a live memory's current version, so write a new version or delete
-the memory first, then redact the old one.
+There is no dedicated restore call. To roll back, retrieve the desired `memver_` and write its contents back with `memories.update`, or with `memories.create` if the memory was deleted. For leaked secrets, personal data, or deletion requests, use the redact endpoint to scrub historical content without removing its metadata. You cannot redact the current version: write a new version or delete the memory first.
 
 <Exercise>
-1. Create a store, attach it `read_write` to a session, and have the agent write one small file
-   under the mount path. Then read its `memory_versions` and confirm the `memver_` entry and its
-   session attribution appear.
-2. Sketch the store layout for one real agent you run: which stores are per-user, which is shared
-   reference, and which of those should be `read_only`. Write one sentence per store on why that
-   access mode.
-3. Pick a store that has drifted and prune it with `memories.delete`, or run a dreaming session to
-   consolidate it into a fresh output store. Note how many memories you removed against the 2,000 cap.
+1. Attach a new test store to a session with `read_write` access. Have the agent save a sample preference under the mount path.
+2. Read the file’s `memory_versions`. Check that a new `memver_` entry identifies the session that wrote it.
 </Exercise>
 
 ## Further reading

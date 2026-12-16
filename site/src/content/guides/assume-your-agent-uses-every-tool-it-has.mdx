@@ -1,19 +1,19 @@
 ---
-title: Assume your agent uses every tool it has
-description: 'An agent sent a discount code to 150,000 people because a to-do item looked like an instruction. A rule in the prompt is a suggestion; a rule built into the tools is a restriction. Scope every key to the least the task needs.'
+title: Limit what an agent’s tools can do
+description: "Give agents only the tools they need. Use permissions to enforce approval rules rather than relying on a prompt."
 track: agents
 level: practitioner
 number: 36
-minutes: 5
+minutes: 2
 tags: ['agent safety', 'delegation']
 objectives:
-  - 'Predict that an agent with a tool will eventually use it, and explain why a model that can act differently on every run makes prompt rules unreliable.'
+  - 'Audit the actions each tool permits, even if previous runs did not use them.'
   - 'Distinguish a rule that lives in the prompt from a rule that lives in the tools, and state which one actually restricts the agent.'
-  - 'Scope an API key so an agent can draft but never send, and apply the same trim to every service it logs into.'
+  - 'Where the service supports it, use a draft-only key for drafting and a read-only key for lookups.'
   - 'Audit everything an agent can touch (tools, databases, files, keys) and fix any access whose worst single action you would not accept.'
 prerequisites:
   - slug: automate-the-bottleneck
-    note: Assumes an agent already wired to real accounts and tools. This guide caps what that access can do on a bad day.
+    note: Assumes an agent already wired to real accounts and tools. This guide shows how to limit the actions that access permits.
 sources:
   - url: https://www.youtube.com/watch?v=7WZ6XldxX0U
     creator: Nate Herk
@@ -21,37 +21,28 @@ sources:
     timestamps: ['7:34', '7:39', '7:53', '8:06', '8:15', '8:20', '8:36', '8:52', '8:57']
 selfCheck:
   - q: Your agent's instructions say "never send emails, only write drafts", and it still has a send-email tool. What should you expect?
-    a: 'That one day it sends. Instructions steer a non-deterministic model: the same setup can be read differently across runs, and swapping the model changes the reading again. The prompt line lowers the odds; only removing or scoping the send capability makes sending impossible.'
+    a: 'Assume the agent could send the email on any run. Removing send access prevents it from sending through that service; the prompt alone does not.'
   - q: What is a scoped API key, and what does it change?
-    a: 'An API key is the password an agent uses to log into a service. A scoped key is issued with limited permissions, so the key itself can only perform certain operations, such as creating drafts but never sending. The rule stops living in text the model might misread and starts living in what the service itself allows.'
+    a: 'An API key lets the agent authenticate requests to a service. With a scoped key, the service accepts only the operations the key permits.'
   - q: You did not build the agent your team relies on. What one question finds the risk fastest?
-    a: 'Ask whoever built it: "What can this thing actually do on its own?" For each connected service: can it send, or only draft? Can it write, or only read? If an answer scares you, the fix is changing the access. No prompt edit substitutes for that.'
+    a: 'List what the agent can send, write, or delete on its own. If you would not approve an action, remove that permission or put approval outside the prompt. For example, let the agent write drafts but keep the send credential in a separate service that only a person can invoke.'
 status: published
-lastUpdated: 2026-08-04
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 import Chalk from '../../components/Chalk.astro';
 
-<Chalk>if it can, one day it will</Chalk>
+<Chalk>enforce approval rules outside the prompt</Chalk>
 
 <p class="lede">
-An agent at Nate Herk's AI automation agency emailed a discount code to about 150,000 people.
-Nobody told it to. A task was sitting on the team's to-do list, the agent read it as "write
-and send a discount code to the whole list", and it had a tool that could send. So it sent.
-The lesson he took from it: whatever your agent has access to, assume it will use.
+Give an agent only the tools and permissions the task needs. If an action requires approval, enforce that requirement outside the prompt. Nate Herk learned this when an agent turned a to-do item into an unapproved discount email to about 150,000 people.
 </p>
 
 ## <span class="sec-no">01</span>The email nobody asked for
 
-The uncomfortable part of that story is that the agent was following instructions, as it
-understood them, with tools it was given. These models are non-deterministic: run the
-same setup a hundred times and the runs differ, and a model swap changes how the whole system
-reads its instructions. So any action the tools allow can still happen one day, even if you
-have never seen it in testing.
-
-That is why the fix was never a sterner prompt.
+The agent used a tool it had been given. The same setup can behave differently from run to run, and a model swap can change how it follows the instructions. A clean test does not rule out an action the tool still permits.
 
 <PullQuote
   quote="a rule that lives in the prompt is just a suggestion"
@@ -63,28 +54,21 @@ That is why the fix was never a sterner prompt.
 
 ## <span class="sec-no">02</span>Put the rule in the tools
 
-A rule can live in two places, and they fail differently:
+Compare a prompt restriction with a tool restriction:
 
-- **In the prompt.** "Never send emails, only write drafts." The model complies on most runs.
-  It lowers the odds of a send; it guarantees nothing, because compliance is one more thing
-  the model decides per run.
+- **In the prompt.** "Never send emails, only write drafts." The instruction tells the agent to draft messages. The send tool still permits it to send them.
 - **In the tools.** The agent has no send capability at all. Sending is impossible, no matter
   what any run decides the instructions mean.
 
 <a href="/guides/defend-your-agent-from-prompt-injection/">Defend your agent from prompt
 injection</a> gives the same advice for a different reason: if an attacker hijacks your
-agent, narrow tools limit the damage. Herk's story shows you need the limit even with no
-attacker anywhere. One odd reading of a to-do item is enough.
+agent, narrow tools limit the damage. Herk’s story shows that even without an attacker, an agent can misinterpret a task.
 
 ## <span class="sec-no">03</span>Scope the keys
 
-An API key is the password an agent uses to log into a service. Most services let you issue
-keys with limited permissions, so the key itself can only perform certain operations: a key
-that creates drafts but cannot send, a key that reads records but cannot write them. Scoping
-the key moves the rule out of text the model might misread and into what the service itself
-allows.
+Give the agent a key that permits only the operations it needs. Where the service supports it, use a draft-only key for email drafts or a read-only key for lookups. The service then enforces the limit.
 
-Herk's test for whether an agent's access is sane is a hiring question:
+Herk compares an agent’s permissions with a new hire’s:
 
 <PullQuote
   quote="would you ever hand a new hire a credit card and say, hey, don't use this"
@@ -94,33 +78,17 @@ Herk's test for whether an agent's access is sane is a hiring question:
   timestamp="8:36"
 />
 
-The card works. The purchases would go through. Only trust stops them, and a system that can
-act differently on every run has not earned that trust. Storage follows the same rule: an
-agent that only looks things up in a database or knowledge base gets a read-only connection,
-so no run can change what is stored there. <a href="/guides/give-your-agent-a-memory/">Give
-your agent a memory</a> scopes its stores this way.
+Apply the same principle to storage: give lookup agents read-only connections so they cannot change the records. <a href="/guides/give-your-agent-a-memory/">Give your agent a memory</a> applies this to memory stores.
 
 ## <span class="sec-no">04</span>Ask what it can do on its own
 
-Walk the full list of what the agent can touch: every tool, every database, every file, every
-key. For each one, name the worst single action its current access allows, and assume that
-action happens eventually. <a href="/guides/automate-the-bottleneck/">Automate the step that
-slows you down</a> asks whether your worker has the logins the task requires; this audit is
-the other half: check that it has no access beyond that.
+List every tool, database, file, and key the agent can use. Name the worst action each permits. If you would not approve that action, remove the permission or require approval outside the prompt. <a href="/guides/automate-the-bottleneck/">Automate the step that slows you down</a> checks that your worker has the access it needs; this audit checks that it has no more.
 
-If you are not the one building the system, the audit compresses to one question for whoever
-is: "What can this thing actually do on its own? Can it send, or can it only draft?" When the
-answer scares you, change the access. The prompt can keep its rules as guidance; the tools
-are what make the guarantee.
+If someone else builds the system, ask: "Can it send, or can it only draft?" If the agent can send without approval, remove that access or put approval in front of it. If the service has no draft-only key, keep its send credential out of the agent’s tools. Have the agent write drafts elsewhere and let a person send approved drafts from the service.
 
 <Exercise>
-1. List every service, database, and file store one of your agents can reach. Next to each,
-   write the worst single action its current access allows.
-2. Re-issue each key at the smallest scope the task needs: read-only where the agent only
-   reads, draft-only where it writes messages.
-3. For every capability that survives the trim, answer the builder's question ("can it send,
-   or only draft?") and put an approval step in front of anything that still sends, pays, or
-   deletes.
+1. Pick one task, such as drafting an email. List the actions the agent can take with its current access.
+2. Check whether the agent can send the draft. If sending needs approval, keep that permission with the person who approves it.
 </Exercise>
 
 ## Further reading

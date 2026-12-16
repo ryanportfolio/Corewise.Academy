@@ -1,17 +1,17 @@
 ---
 title: Build a knowledge base your team can ask
-description: 'Retrieval augmented generation in plain terms: put the relevant facts in front of the question. How to feed the chat, docs, and code your team already uses into a knowledge base anyone can ask, and why weighting beats volume.'
+description: "Start with a source your team trusts. Check whether the system retrieves the right records and uses them to answer real questions."
 track: building
 level: broad
 number: 23
-minutes: 7
+minutes: 2
 tags: ['knowledge bases', 'teams']
 objectives:
-  - 'Restate what retrieval adds in one plain sentence: the relevant facts, placed in front of the question.'
-  - Identify which of your team's tools to feed a knowledge base first.
-  - Explain why weighting recent and trusted sources beats raw document count.
-  - Explain why matching on exact words and on meaning together beats either alone.
-  - Build a working pipeline for one source with a coding agent.
+  - 'Explain what retrieval gives the answering model.'
+  - 'Choose a source that contains answers you can check.'
+  - 'Rank records by which sources your team trusts and which dates matter to the question.'
+  - 'Explain when exact wording and matching by meaning find different records.'
+  - 'Build and test a retrieval pipeline for one source with a coding agent.'
 prerequisites: []
 sources:
   - url: https://www.youtube.com/watch?v=eCx3SSCcISo
@@ -20,63 +20,46 @@ sources:
     timestamps: ['2:07', '4:37', '7:55', '9:55', '12:00', '14:51', '20:03', '22:05']
 selfCheck:
   - q: In one sentence, what does retrieval add to a model's answer?
-    a: It places the relevant facts directly in front of the question, so the model answers from those facts instead of guessing across everything it half remembers.
-  - q: Why weight recent, trusted items above the rest?
-    a: A knowledge base that skips this treats every document the same, so a three year old note can outrank a founder's message from a minute ago. Weighting by recency and source pushes the answer toward what is current and trustworthy.
-  - q: What matters more than the number of documents you store?
-    a: How well the knowledge base retrieves the few most relevant ones. Nick kept about 640 documents and a large company keeps hundreds of thousands, yet the better system is the one that pulls the highest quality match, not the biggest pile.
+    a: 'The knowledge base finds records relevant to the question and gives them to the model before it answers.'
+  - q: 'How should a knowledge base decide which seminar notes to rank first?'
+    a: 'For a question about last week’s seminar, rank records from that week above older seminar notes. If they disagree, use the source your team identifies as authoritative for that question.'
+  - q: 'How would you tell whether retrieval helped?'
+    a: 'Compare the same questions with and without retrieval. Count correct answers and answers whose citations actually support them. Check each count independently.'
 status: published
-lastUpdated: 2026-07-19
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 import Chalk from '../../components/Chalk.astro';
 
-<Chalk>the whole company's answers, one question away</Chalk>
+<Chalk>check the records behind the answer</Chalk>
 
-<p class="lede">
-The hype version of a company knowledge base is a glowing 3D brain floating on
-screen. The useful version has no picture at all. It is a system that reads
-everywhere your team already writes, the chat threads, the wiki, the code, and lets
-anyone ask a plain question and get an answer drawn from all of it. Nick Saraev
-walked through one that a chip company, Cerebras, runs internally and <a
-href="https://www.cerebras.ai/blog/how-we-built-our-knowledge-base">wrote up in
-detail</a>, fielding about 15,000 questions a day.
-</p>
+<p class="lede">Start with one source your team uses and a few questions you can check. In the <a href="https://www.cerebras.ai/blog/how-we-built-our-knowledge-base">Cerebras example</a> Nick Saraev describes, the system finds relevant records before the model answers.</p>
 
-## <span class="sec-no">01</span>Put the answer up front
+## <span class="sec-no">01</span>Find the relevant records
 
-Retrieval augmented generation is just fetching the facts, and the whole game is
-finding the right facts to put there, and a knowledge base is the machine that finds
-them. This is the automatic version of what you do by hand when you <a
-href="/guides/brief-the-model/">Brief the model like a brilliant new hire</a>.
+The knowledge base finds records relevant to the question and gives them to the model before it answers. This is retrieval-augmented generation. It automates what you do by hand when you <a href="/guides/brief-the-model/">Brief the model like a brilliant new hire</a>.
 
-## <span class="sec-no">02</span>Gather what your team knows
+## <span class="sec-no">02</span>Choose one source
 
-A knowledge base is only as good as what you feed it, so feed it where the knowledge
-already lives. Slack messages, the wiki of checklists and onboarding pages, the code
-and its history, and any database of numbers you track.
+Start with one source that contains answers to several questions you can check. A shared channel or team wiki is a reasonable first choice if all the intended users can already read it.
+
+Preserve the source’s access rules for every record. Filter out records the person asking cannot access before sending anything to the model, including snippets and citations. If you cannot reliably enforce those limits, do not index the restricted source.
 
 ## <span class="sec-no">03</span>Store more than the raw text
 
 Label each item. A chat thread does not go in as a wall of text: a model reads it
-first and attaches who spoke, when, what they were asking, and how it resolved, etc.
+first and attaches who spoke, when, what they were asking, and how the discussion ended.
 
-Those labels let the knowledge base weight what it finds. A founder's message from a
-minute ago should count for more than a junior's note from three years back, and a
-question about last week's seminar should surface last week's, not all of them
-equally. Weighting by recency and source is the difference.
+For a question about last week’s seminar, rank records from that week above older seminar notes. Ask the team which source takes precedence when records disagree. For example, use the approved schedule rather than an earlier planning thread to answer what was scheduled.
 
 ## <span class="sec-no">04</span>Match on words and on meaning
 
-When a question comes in, the knowledge base has to find the right saved item, and
-matching on meaning alone is not enough. Cerebras tried that first and it fell short,
-so it now runs two kinds of match together.
+Search for exact words and for similar meaning. Cerebras tried meaning alone first
+and found it insufficient, so it now runs both kinds of search together.
 
-Exact word matching catches an error string, a host name, or a flag someone pasted
-in, where the precise characters are the whole point. Let the newer answer win a tie,
-and each one covers the other's blind spot.
+Exact matching finds a pasted error string. Matching by meaning can find a discussion that describes the same problem in different words. Rank the results after searching, using the source and date rules for the question.
 
 <PullQuote
   quote="how effectively can you retrieve the highest quality ones, the most relevant ones"
@@ -88,11 +71,7 @@ and each one covers the other's blind spot.
 
 ## <span class="sec-no">05</span>Build it with a coding agent
 
-Coding agents can build the ingestion pipelines, the plumbing that pulls data in, for
-Slack, email, GitHub, etc.
-
-You supply the understanding of how the data should flow; the agent supplies the
-wiring.
+Ask the coding agent to read one source and label each discussion with who spoke, when, what they asked, and how it ended. Have it search by wording and meaning, filter by the asker’s access, and rank the remaining records by relevance, source, and date. Pass the highest-ranked records to the answering model with links back to the originals.
 
 A knowledge base is the team-sized version of what one agent gets when you <strong><a
 href="/guides/give-your-agent-a-memory/">Give your agent a memory</a></strong>.
@@ -106,15 +85,8 @@ href="/guides/give-your-agent-a-memory/">Give your agent a memory</a></strong>.
 />
 
 <Exercise>
-1. Pick one source your team already uses: a Slack or Discord channel, an email
-   inbox, or a single GitHub repo.
-2. Open a coding agent and describe the source and what you want: pull each item,
-   label it with who, when, and why, and store it so you can search it both by
-   meaning and by exact words.
-3. Ask the agent how to connect that source (the API and the one-time login), then
-   let it build the pipeline.
-4. Run the same handful of real questions with and without the knowledge base, and
-   count how many it answers with evidence.
+1. Pick one document you can share and a question it answers. Mark the passage that supports the answer.
+2. Ask the same question with and without that passage. Check which claims each answer gets right and which it invents.
 </Exercise>
 
 ## Further reading

@@ -1,16 +1,16 @@
 ---
 title: Rehearse the interview with an AI coach
-description: 'Nearly everyone gets anxious before a job interview, and practicing out loud is what lowers it. Give an agent the real documents, a skeptical interviewer to play, and your voice, then have it break character and coach you.'
+description: "Practice a job interview out loud. Give the agent the job description and your résumé, then ask for follow-up questions."
 track: practice
 level: broad
 number: 39
-minutes: 5
+minutes: 2
 tags: ['career']
 objectives:
-  - 'Set up a rehearsal agent by loading the real materials (job description, company background, resume) and assigning it a persona to play.'
-  - 'Run the rehearsal out loud in voice mode, one question at a time, with push-back on weak answers.'
-  - 'Switch the agent from interviewer to coach after the session and collect specific feedback: where you rambled, what you should have said, three better answers.'
-  - 'Escalate the persona across rounds and finish with a one-page prep card you review before the real conversation.'
+  - 'Set up the rehearsal with the job description, company background, resume, and a role for the agent to play.'
+  - 'Run the rehearsal in voice mode, one question at a time, and ask the interviewer to challenge long or vague answers.'
+  - 'Switch the agent from interviewer to coach and ask for three better answers to the hardest question.'
+  - 'Escalate the difficulty each round and make a one-page prep card for the real conversation.'
 prerequisites: []
 sources:
   - url: https://www.youtube.com/watch?v=TL8V41Ea6oM
@@ -19,57 +19,38 @@ sources:
     timestamps: ['14:45', '15:37', '15:50', '16:03', '16:07', '16:30', '16:42', '17:11', '17:34', '17:57', '18:31', '18:38']
 selfCheck:
   - q: Why rehearse with an agent out loud instead of writing answers in a document?
-    a: 'Because the anxiety and the fumbles live in speech, not on paper. The survey Swadia cites found 93 percent of people get anxious about job interviews, and practicing the interview out loud is one of the best-supported ways to lower that. Voice mode makes it a real conversation, with interruptions and follow-ups, which is what the actual room will be.'
+    a: 'Because voice mode lets you practice pauses, follow-ups, and getting back on track when you lose your place. Written notes help you plan what to say but do not let you practice responding in the moment.'
   - q: What does the agent get before it asks its first question?
-    a: 'Two things. The real materials: company background, job description, your resume, cover letter, anything you would want a real interviewer to have read. And a persona brief: who it plays, its temperament (sharp, a little skeptical), one question at a time, push back on weak answers, and keep a record of the whole session for review.'
+    a: 'Two things. Share the job description, company background, resume, and cover letter. Ask the agent to play a skeptical hiring manager who has read your resume, ask one question at a time, and keep a session record.'
   - q: The rehearsal ends. What do you ask for next?
-    a: 'First, that the agent break character and become your coach: where you were weak, where you rambled, what you should have said, three better ways to answer each hard question. Then a harder round with a tougher persona. Last, a one-page prep card distilling what you learned, to review before the real conversation.'
+    a: 'First, ask it to switch to coaching and use the record to suggest three better answers to the hardest question. Retry it, then try a tougher interviewer. Ask for a one-page card with your main points and your revised answer.'
 status: published
-lastUpdated: 2026-08-04
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 import Chalk from '../../components/Chalk.astro';
 
-<Chalk>say it out loud before it counts</Chalk>
+<Chalk>practice your answers out loud</Chalk>
 
-<p class="lede">
-Some conversations give you one shot: the job interview, the raise, the pitch. Sandeep
-Swadia's fix is to rehearse them with an agent that plays the other person, out loud,
-before the day arrives. The first time you say the thing that matters most should not
-be in the room where it counts.
-</p>
+<p class="lede">Give an AI voice assistant the job description and your résumé. Ask it to interview you one question at a time, then coach you on the answers you struggled with.</p>
 
 ## <span class="sec-no">01</span>Say it out loud first
 
-Interview nerves are close to universal. Swadia cites a survey by JDP in which 93
-percent of people said they get anxious about job interviews, and the same survey's
-useful finding: practicing the interview out loud is one of the best ways to bring
-that anxiety down.
+Sandeep Swadia cites a JDP survey in which 93 percent of respondents reported feeling anxious about job interviews. He recommends practicing aloud.
 
-Out loud is the part most preparation skips. Notes and written answers polish what you
-plan to say; they do nothing for the live experience of being asked, pausing, and
-answering while someone waits. A rehearsal agent gives you that experience on demand,
-as many times as you want, with nobody watching. The stakes stay at zero until the day
-they are real.
+Use voice to practice pausing, answering follow-ups, and recovering when you lose your place. Written notes help with what to say, but they do not give you practice responding in the moment.
 
-## <span class="sec-no">02</span>Load the context, cast the role
+## <span class="sec-no">02</span>Give the coach context
 
-The rehearsal is only as real as what the agent knows, so the setup starts with the
-real materials: the company background, the job description, your resume, your cover
-letter, anything you would want an actual interviewer to have read.
-<a href="/guides/brief-the-model/">Brief the model like a brilliant new hire</a> is the
-general form of this rule; here the new hire is playing your interviewer.
+Share the materials an interviewer would have: the job description, company background, resume, and cover letter. See <a href="/guides/brief-the-model/">Brief the model like a brilliant new hire</a> for the same setup on other tasks.
 
-Then you cast the role. Swadia's brief: you are the hiring manager for a senior product
-role, you are sharp, you are a little skeptical, and you have read my resume. Go ahead
-and interview me. The brief also sets the rules of play:
+Swadia is rehearsing for a senior product role. He asks the agent to play a sharp, slightly skeptical hiring manager who has read his resume. Add three instructions:
 
 - **One question at a time**, so it feels like a conversation instead of a
   questionnaire.
-- **Push back on weak answers** the way a real interviewer would, instead of accepting
-  everything politely.
+- **Ask me to give a shorter answer** if I ramble. If I make a vague claim, ask for one specific example.
 - **Keep a record of the whole session**, so there is something concrete to review
   when it ends.
 
@@ -83,52 +64,23 @@ and interview me. The brief also sets the rules of play:
   timestamp="17:11"
 />
 
-Voice is what carries the practice into the real room. The major chat apps, Claude, ChatGPT, and
-Gemini, all hold a spoken conversation on your phone: you can be interrupted, ask
-clarifying questions, and hear yourself hesitate. Swadia runs his rehearsals on walks.
+Use voice mode in Claude, ChatGPT, or Gemini for spoken follow-ups and clarifying questions. Swadia rehearses on walks.
 
-When the session ends, the agent changes jobs. Tell it: we are done with the interview,
-now you are my interview coach. Then ask for the specifics a polite human would soften:
+Tell the agent the interview is over. Ask it to coach you using the session record:
 
-- Where was I weak, and where did I ramble?
+- Which answer ran long or needed a concrete example?
 - What should I have said?
 - Give me three better ways to answer the hardest question.
 
-The record it kept during the session is what makes this review concrete instead of
-general encouragement.
+## <span class="sec-no">04</span>Rehearse and make a prep card
 
-## <span class="sec-no">04</span>Raise the stakes, keep the card
+For a harder round, cast the agent as the startup CEO in a final interview: 45 minutes of questions, then 15 minutes for yours.
 
-Once the friendly round goes well, make the next one harder. Give the agent a tougher
-persona: the startup's CEO conducting your final round, interviewing you for
-forty-five minutes and then giving you fifteen to ask your own questions, because that
-part will happen in real life too. The technique scales as far as the stakes do.
-
-<PullQuote
-  quote="I know CEOs who rehearse their entire board meeting with six or seven agents"
-  creator="Sandeep Swadia"
-  video="4 AI Agents To Automate 99% Of Your Life"
-  href="https://www.youtube.com/watch?v=TL8V41Ea6oM"
-  timestamp="16:07"
-/>
-
-Each of those agents is cast as one board member. Yours can be cast as anyone whose
-questions you fear.
-
-When the reps are done, ask for one last output: a one-page prep card of what you
-learned, to read before the real conversation. The point of the card, and of every
-round before it, is capacity: the ability to give a good answer to whatever gets
-asked, the way a musician rehearses to be able to improvise on stage. A script breaks
-the first time a question you never practiced arrives; the capacity survives.
+Ask for one page with the points you want to make and the revised answer to your hardest question. Use it to remember the points you want to make, not to memorize a script that falls apart at the first unexpected question.
 
 <Exercise>
-1. Pick a conversation in the next month where you get one shot: an interview, a
-   review, a pitch. Gather the real documents the other side would have.
-2. Write the persona brief: who the agent plays, its temperament, one question at a
-   time, push back on weak answers, keep a record. Run fifteen minutes in voice mode
-   on your phone.
-3. Have it break character and coach you: weak spots, rambles, three better answers
-   to the hardest question. Run one harder round, then ask for the one-page prep card.
+1. Tell the agent which job you’re applying for. Ask it to interview you in voice mode and stop after one question.
+2. Answer aloud, then ask which part of your answer was unclear. Try answering again.
 </Exercise>
 
 ## Further reading

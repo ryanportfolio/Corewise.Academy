@@ -4,7 +4,7 @@ description: Compare a proposed AI workflow change with your current process, in
 track: practice
 level: practitioner
 number: 62
-minutes: 7
+minutes: 6
 tags: ['automation', 'cost control', 'planning', 'verification']
 objectives:
   - Compare two AI setups using completion checks, elapsed time, manual corrections, and visible cost.
@@ -33,27 +33,27 @@ sources:
     timestamps: []
 selfCheck:
   - q: A free model takes longer but passes all your checks. How do you decide whether to use it?
-    a: Compare the complete task, including waiting, setup, correction, review, and any operating costs. Choose the setup that meets your quality requirements within your budget and time constraints. A free price alone does not settle the choice.
+    a: Compare the complete task, including waiting, setup, correction, review, and any operating costs. Choose the setup that meets your quality requirements within your budget and time constraints.
   - q: What should happen before you automate a recurring report?
-    a: Confirm who uses it and what decision it supports, review which steps are required, remove approved unnecessary steps, and simplify the remaining process. Check that the revised report still meets its requirements, then automate the repeated step that still slows the work.
+    a: Confirm who uses it and what decision it supports, and review which steps are required. Ask the owners before removing unnecessary steps. Simplify the remaining process. Check that the revised report still meets its requirements, then automate the repeated step that still slows the work.
   - q: Why does an agent's successful structure check leave work for you to verify?
     a: A document can have every required heading while its facts or conclusions are wrong. Check claims against original sources or known results, inspect evidence from the agent's checks, and manually review the parts those checks cannot establish.
 status: published
-lastUpdated: 2026-10-03
+lastUpdated: 2026-12-15
 ---
 
 import PullQuote from '../../components/PullQuote.astro';
 import Exercise from '../../components/Exercise.astro';
 
-<p class="lede">Test a proposed AI workflow change on a job you already do. A cheaper model, a custom app, or another agent can add setup and review work even when it produces an answer faster. Compare the finished result and the work it took to get there before changing your routine.</p>
+<p class="lede">Before switching models, building an app, or adding an agent, test the change on a job you already do. Compare the finished result and include setup, corrections, and maintenance in the cost.</p>
 
-Austin Marchese's [The BEST & WORST Advice to Build 10x Faster with Claude](https://www.youtube.com/watch?v=hsbr0IoFZJ8) ranks ten common recommendations. His examples show why a comparison needs to include setup, corrections, and maintenance. Test proposed changes on your own tasks; a tenfold speed gain is unproven.
+Austin Marchese's [The BEST & WORST Advice to Build 10x Faster with Claude](https://www.youtube.com/watch?v=hsbr0IoFZJ8) ranks ten common recommendations. Treat them as candidates to test, not a promise of tenfold speed.
 
 ## <span class="sec-no">01</span>Count the whole cost
 
-Choose a model after checking whether it can finish the job at an acceptable cost. Free, local, and paid setups can each fit a task. Marchese's [cost discussion](https://www.youtube.com/watch?v=hsbr0IoFZJ8&t=33s) warns that a lower bill can come with more waiting or correction. Whether that happens in your work needs a comparison.
+Compare what it costs each setup to finish the job, not just what the model costs. Marchese's [cost discussion](https://www.youtube.com/watch?v=hsbr0IoFZJ8&t=33s) warns that a lower bill can come with more waiting or correction.
 
-Record the same measures for the current setup and the proposed change:
+Before the trial, set limits on elapsed time, corrections, and cost. Record the same measures for the current setup and the proposed change:
 
 | Measure | What to record |
 | --- | --- |
@@ -69,27 +69,26 @@ Keep one-time setup separate from each run. A large setup cost may be reasonable
 
 List the required functions before replacing software you already use. Check whether its settings or an existing simpler tool can meet the need. A custom replacement creates work after the first working version: fixing faults, handling exceptions, and updating it when the surrounding systems change.
 
-Marchese [reports spending about ten hours rebuilding his CRM](https://www.youtube.com/watch?v=hsbr0IoFZJ8&t=477s), a customer relationship management tool. He says he never used the replacement, which lacked the features he needed, and chose Google Sheets. That is one person's outcome. Test whether your proposed replacement solves a specific unmet need.
+Marchese [reports spending about ten hours rebuilding his CRM](https://www.youtube.com/watch?v=hsbr0IoFZJ8&t=477s), a customer relationship management tool. The replacement lacked features he needed, so he used Google Sheets instead.
 
-For an uncertain build, ask for a plan that names required behavior, existing alternatives, unresolved questions, and a way to check the result. Read the plan and settle decisions that could change the approach. Try the smallest version that can answer the main uncertainty before expanding the scope.
+Before rebuilding a CRM, pick a function you cannot lose. For example, if your team needs a reminder for every overdue follow-up, try one overdue customer in the proposed replacement. If the reminder never reaches the person responsible, stop before rebuilding the rest.
 
-Anthropic's [Claude Code best practices](https://code.claude.com/docs/en/best-practices) recommend planning when the approach is uncertain or the change is substantial. Small, clearly specified edits can go directly to execution. Decide what evidence you need from a trial so planning ends with something you can test.
+Anthropic's [Claude Code best practices](https://code.claude.com/docs/en/best-practices) recommend planning when the approach is uncertain or the change is substantial. Small, clearly specified edits can go directly to execution.
 
 ## <span class="sec-no">03</span>Simplify before automating
 
-Review what a workflow is for before encoding its steps. Marchese's [sequence for automation](https://www.youtube.com/watch?v=hsbr0IoFZJ8&t=609s) starts with questioning requirements and simplifying the work. Apply that sequence with the people who depend on the result:
+Marchese's [sequence for automation](https://www.youtube.com/watch?v=hsbr0IoFZJ8&t=609s) starts with questioning requirements and simplifying the work. Save the current procedure and any files you will change so you can restore them. Apply the sequence with the people who depend on the result:
 
 1. Name the output, who uses it, and the decision it supports.
 2. Confirm which steps are required. Remove unnecessary steps after checking with their owners.
 3. Simplify the remaining process and verify that the output still meets its requirements.
-4. Speed up the repeated step that still holds up the work.
-5. Automate the repeated step once its inputs, steps, and checks are clear.
+4. Automate the repeated step once its inputs, steps, and checks are clear.
 
-[Automate the step that slows you down](/guides/automate-the-bottleneck/) covers finding that constraint and checking an automation's results. Save the current procedure and any files you will change so you can restore them. Check that the revised process meets its requirements even if nobody complains.
+[Automate the step that slows you down](/guides/automate-the-bottleneck/) covers finding that constraint and checking an automation's results.
 
-When repeated corrections concern how the task is done, save the working procedure as a skill: instructions and supporting files the agent can reuse. Do the task, capture the approved approach, run the skill, and revise it from observed failures. [Build a skill from an approved example](/guides/build-a-skill-from-an-approved-example/) and [Make skills improve after each run](/guides/make-skills-improve-after-each-run/) cover those steps.
+When repeated corrections concern how the task is done, save the working procedure as a skill: instructions and supporting files the agent can reuse. Do the task, capture the approved approach, run the skill, and revise it from observed failures. [Build a skill from an approved example](/guides/build-a-skill-from-an-approved-example/) and [Improve a skill after a failed run](/guides/make-skills-improve-after-each-run/) cover those steps.
 
-The [Agent Skills specification](https://agentskills.io/specification) gives compatible tools a shared file format. After moving a skill, check that the new tool can find the skill and has the required tools, files, and permissions, then run a known example. Identical files can behave differently in different setups.
+The [Agent Skills specification](https://agentskills.io/specification) gives compatible tools a shared file format. If you’re moving a skill to another tool, check that the new tool can find the skill and has the required tools, files, and permissions, then run a known example. Identical files can behave differently in different setups.
 
 ## <span class="sec-no">04</span>Link summaries to their sources
 
@@ -103,23 +102,23 @@ Marchese's [knowledge-base layout](https://www.youtube.com/watch?v=hsbr0IoFZJ8&t
 | `wiki/` | Summaries and reusable findings, linked to their original files |
 | Index | Where topics live and which files to consult |
 
-Ask the agent to use the summary to locate the source, then open the original when a claim needs checking. Date summaries and refresh them when their sources change. [Keep a growing knowledge base accurate](/guides/keep-a-growing-knowledge-base-accurate/) covers checking whether an index and its summaries still match the files.
+If the new setup uses summaries, check both setups against the same original files. Ask the agent to use the summary to locate the source, then open the original when a claim needs checking. Date summaries and refresh them when their sources change. [Keep a growing knowledge base accurate](/guides/keep-a-growing-knowledge-base-accurate/) covers checking whether an index and its summaries still match the files.
 
 ## <span class="sec-no">05</span>Budget your attention
 
 Separate agent work only when the tasks can proceed independently. Several chats can still leave you switching between questions, reconciling decisions, and reviewing overlapping edits. Include that coordination in the comparison.
 
-For research, one coordinating agent can assign distinct questions and combine the findings. Anthropic's [subagent documentation](https://code.claude.com/docs/en/sub-agents) describes workers with separate context and their own tool access. For implementation, specify each worker's files or feature, how their parts must work together, and completion checks. Someone must check the combined result.
+For research, one coordinating agent can assign distinct questions and combine the findings. Anthropic's [subagent documentation](https://code.claude.com/docs/en/sub-agents) describes workers with separate context and their own tool access. For implementation, specify each worker's files or feature, how their parts must work together, and completion checks. Run the completion checks on the combined result.
 
-Work that depends on your judgment may benefit from finishing one task before opening another. [Improve your Claude Code workflow](/guides/improve-your-claude-code-workflow/) covers task ownership and measured comparisons when splitting work.
+If several agents keep waiting for your decisions, try finishing one task at a time. [Improve your Claude Code workflow](/guides/improve-your-claude-code-workflow/) covers task ownership and measured comparisons when splitting work.
 
-Apply the same attention budget to new tools. Name the recurring problem a candidate tool could solve, then test it against your current setup. Include configuration, moving files or instructions, relearning controls, and support after the switch. Keep your working setup available until the candidate has passed the trial.
+Name the recurring problem a candidate tool could solve, then test it against your current setup. Include configuration, moving files or instructions, relearning controls, and support after the switch. Keep your working setup available until the candidate has passed the trial.
 
 ## <span class="sec-no">06</span>Define checks before the trial
 
 Write the completion checks before either setup runs. Give the agent checks it can perform and ask for the observed results. Anthropic's [verification guidance](https://code.claude.com/docs/en/best-practices) recommends runnable checks and evidence of what happened. [Give your coding agent a finish line](/guides/give-your-coding-agent-a-finish-line/) covers specifying when a task is complete.
 
-For a document, required headings and length can be checked automatically. Facts and conclusions need checks against sources or known answers. For software, successful compilation still leaves the requested behavior to verify. Match each check to the claim it can establish.
+For a document, required headings and length can be checked automatically. Facts and conclusions need checks against sources or known answers. For software, successful compilation still leaves the requested behavior to verify.
 
 Ask the agent to help with your own review as well. Marchese uses this question after a substantial change:
 
@@ -131,7 +130,7 @@ Ask the agent to help with your own review as well. Marchese uses this question 
   timestamp="16:34"
 />
 
-A manual check plan should say what to open or run, what result to expect, and which failures to look for. Inspect that evidence yourself. A plausible plan and a confident completion message cannot establish that the output passed.
+Ask what to open or run, what to expect, and which failures to look for. Then inspect the result yourself.
 
 Use this original prompt to design a trial. Replace the brackets with a task and a proposed change:
 
@@ -146,9 +145,6 @@ List the checks you can run and the evidence you will report. Give me a manual v
 ```
 
 <Exercise>
-1. Choose one recurring job and one proposed change. Save a representative set of inputs and record the required output.
-2. Write completion checks and decide what amount of time, correction, and cost you can accept. Include a manual check for any result the agent cannot establish.
-3. Run your current process and the candidate on separate copies of the same inputs. Record the measures in section 01 and inspect each output yourself.
-4. Repeat with another representative input. Record whether the improvement holds and which failures recur. Keep setup work separate from each run's cost.
-5. Decide whether to keep, revise, or reject the change. Save the inputs, results, unresolved limitations, and reason for your decision so you can retest after the task or tool changes.
+1. Choose a task and write down what a good result must include. Set a limit for time and cost.
+2. Try both setups on copies of the same input. Compare the results, including time spent fixing mistakes. Repeat on another input before switching.
 </Exercise>
