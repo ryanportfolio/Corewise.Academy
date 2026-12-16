@@ -186,6 +186,19 @@ carries the argument while a table, a list, or a visual carries the part that tr
 is a table, a list, or a picture. When a guide is mostly unbroken paragraphs, that is
 the signal to restructure, not to add ornaments.
 
+### Choose examples readers recognize (editor ruling, 2026-12-16)
+
+For a general audience, start with an everyday decision. Be specific about
+what someone wants, not who the reader supposedly is. Choosing between a
+packed day of sightseeing and a slow morning at a café needs little setup.
+Telling readers they host a podcast for support managers asks them to learn
+the job before they can follow the lesson. Use specialist examples when the
+guide is for those specialists.
+
+When writing and reviewing, check the opening, prompts, exercise and self-checks.
+Can readers follow the choice without imagining themselves in an unfamiliar
+role? If not, change the example throughout.
+
 ### Keep the exercise in proportion to the guide (editor ruling, 2026-12-16)
 
 In a short guide, give the reader one small task they can try right away and
