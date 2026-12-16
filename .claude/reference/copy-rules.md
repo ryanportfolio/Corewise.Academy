@@ -154,9 +154,18 @@ Clear, to the point, plain words. Fewer words beat more words everywhere on the 
   function words, never instead of them. "Upon leaving this room, you can" loses
   to "After this guide, you can".
 
+## Get to the point (editor ruling, 2026-12-16)
+
+Lead with the decision or action. Use examples to explain it. Cut scene-setting,
+punchlines and rhetorical questions that make readers wait for the advice.
+
+When reviewing the opening and each section, find the first sentence readers
+can act on. Move it up unless they need the preceding detail to understand it
+or act safely. Keep details that change what they should do or check.
+
 ## Choose examples readers recognize (editor ruling, 2026-12-16)
 
-For a general audience, start with an everyday decision. Be specific about
+For a general audience, illustrate the advice with an everyday decision. Be specific about
 what someone wants, not who the reader supposedly is. Choosing between a
 packed day of sightseeing and a slow morning at a café needs little setup.
 Telling readers they host a podcast for support managers asks them to learn
