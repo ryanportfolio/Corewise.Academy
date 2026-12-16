@@ -156,8 +156,16 @@ Clear, to the point, plain words. Fewer words beat more words everywhere on the 
 
 ## Get to the point (editor ruling, 2026-12-16)
 
+For every ingest, check the new or updated guide before sending it for editorial
+review. Use [When to step in with an AI agent](../../site/src/content/guides/when-to-step-in-with-an-ai-agent.mdx)
+as the model for how quickly to reach the advice, not as a word limit.
+
 Lead with the decision or action. Use examples to explain it. Cut scene-setting,
 punchlines and rhetorical questions that make readers wait for the advice.
+
+Read the headings on their own. Each should name what readers will learn,
+decide or do. After cutting text, check that the examples, exercise and
+self-check answers still match what the guide teaches.
 
 When reviewing the opening and each section, find the first sentence readers
 can act on. Move it up unless they need the preceding detail to understand it
@@ -211,9 +219,11 @@ the signal to restructure, not to add ornaments.
 ### Keep the exercise in proportion to the guide (editor ruling, 2026-12-16)
 
 In a short guide, give the reader one small task they can try right away and
-one way to tell whether it helped. Prefer a familiar task and a few short steps.
+one way to tell whether it helped. Use one or two short steps by default.
+If a step hides several tasks, narrow the exercise rather than packing them
+into one instruction. Keep extra steps when readers need them for safety.
 If a four-minute read ends with several trials, a scoring sheet and a decision
-table, cut it back. Keep any precautions the reader needs to try it safely.
+table, cut it back.
 
 During review, ask: could a reader start after one read and know what to look
 for without referring back to the instructions? If not, simplify the exercise.
