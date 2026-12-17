@@ -1,0 +1,96 @@
+---
+title: Let your coding agent catch you up
+description: Ask your coding agent to check what changed while you were away and recommend whether to resume the work, wait or drop it.
+track: agents
+level: practitioner
+number: 75
+minutes: 3
+tags: ['verification', 'delegation', 'skills']
+objectives:
+  - Check whether a newer fix solves the original problem.
+  - Identify what would justify resuming a paused task.
+  - Verify an agent's recommendation before closing a thread.
+prerequisites:
+  - slug: give-your-coding-agent-a-finish-line
+    note: Define how to tell whether a fix worked.
+sources:
+  - url: https://www.youtube.com/watch?v=oOSVfJ3PUIs
+    creator: Theo - t3.gg
+    video: My New Favorite Skill Is Effortless
+    timestamps: ['7:10', '10:13', '11:00', '11:24', '13:57', '14:41', '18:22']
+  - url: https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/closing-a-pull-request
+    creator: GitHub
+    video: Closing a pull request
+selfCheck:
+  - q: Your pull request closed while you were away. Can you drop the task?
+    a: Check why it closed and whether the original bug still occurs on the default branch. Someone may have closed the request without merging a fix.
+  - q: A teammate has a more complete fix in an open pull request. Who will finish it?
+    a: Ask the teammate to confirm they'll finish it. Keep your task open until you know who's taking it on.
+  - q: Two fixes have merged, but the build you're measuring contains neither. When should you measure again?
+    a: Wait for a build that includes both fixes. Measure that build before deciding whether you need another change.
+status: published
+lastUpdated: 2026-12-17
+---
+
+import Exercise from '../../components/Exercise.astro';
+import PullQuote from '../../components/PullQuote.astro';
+
+<p class="lede">Before you ask a coding agent to finish an old fix, have it check whether the bug still exists. A teammate may have fixed it while you were away.</p>
+
+Developer Theo shows how he uses a skill called `catchup` to [check what changed outside the conversation](https://www.youtube.com/watch?v=oOSVfJ3PUIs&t=430s) in [My New Favorite Skill Is Effortless](https://www.youtube.com/watch?v=oOSVfJ3PUIs).
+
+## <span class="sec-no">01</span>Check the current code
+
+Give the agent read-only access to the repository and its issues and pull requests. A prompt alone can't enforce that limit. See [Limit what an agent’s tools can do](/guides/assume-your-agent-uses-every-tool-it-has/).
+
+```text
+Catch me up on this thread. Read only. What problem were we trying to solve? Why did we stop?
+
+Check the latest default branch, the issue and any related pull requests. Does the problem still exist? Link the evidence. Flag anything you couldn't verify.
+
+Recommend one next step. Keep it brief. Include only the remaining work, failed checks or review comments that affect the decision.
+```
+
+If you often repeat this request, save it as a skill you run when you return to a thread. [Write smaller Claude skills that work](/guides/write-smaller-claude-skills-that-work/) explains how to choose when a skill runs.
+
+## <span class="sec-no">02</span>Resume, wait or drop the task
+
+GitHub lets you [close a pull request without merging it](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/closing-a-pull-request). Check the current code against the original bug report before you decide.
+
+| What you find | What to do |
+| --- | --- |
+| A newer fix covers only part of the problem. | Resume with the smallest change that covers the remaining case. |
+| You paused work until you could measure an earlier fix. | Wait for a build that includes the fix, then measure again. |
+| The current code already passes the check that exposed the bug. | Drop the duplicate fix and record which change solved the problem. |
+| The agent couldn't check the current code. | Keep the task open. Ask someone with access to repeat the original bug check on the latest default branch and share the result. |
+
+<PullQuote
+  quote="Drop should be chosen only when the evidence is clear."
+  creator="Theo"
+  video="My New Favorite Skill Is Effortless"
+  href="https://www.youtube.com/watch?v=oOSVfJ3PUIs&t=613s"
+  timestamp="10:13"
+/>
+
+A teammate's open pull request can look like a replacement for yours. Theo [closed his own request](https://www.youtube.com/watch?v=oOSVfJ3PUIs&t=660s) only to learn that his teammate had no plans to finish the work. Confirm who's taking over before you close yours.
+
+If you resume, check which parts of your fix still help. In Theo's [mobile app example](https://www.youtube.com/watch?v=oOSVfJ3PUIs&t=837s), the agent recommended limiting the change to direct connections, where the team had measured faster startup. For checks before merging, see [Keep long Claude Code tasks on track](/guides/keep-long-claude-code-tasks-on-track/).
+
+If you drop the task, check for [scheduled updates](https://www.youtube.com/watch?v=oOSVfJ3PUIs&t=1102s) that could reopen the thread. Approve cleanup separately. Stop only jobs you can [trace to this task](https://www.youtube.com/watch?v=oOSVfJ3PUIs&t=684s) by their recorded IDs. Leave shared resources and uncommitted edits alone. Keep the thread open if cleanup fails.
+
+## <span class="sec-no">03</span>Recover the reason you paused
+
+If you paused to see whether another fix worked, ask which build includes it and what to measure.
+
+In Theo's [SQLite example](https://www.youtube.com/watch?v=oOSVfJ3PUIs&t=881s), a proposed change would cut disk writes but risk losing data during a power failure. He'd put it on hold.
+
+The team had already merged two other fixes. The latest nightly build contained neither. The agent recommended waiting for a build with both fixes, then measuring disk writes on a Mac. If those fixes reduced writes enough, Theo could drop the riskier change.
+
+## <span class="sec-no">04</span>Check one old thread
+
+<Exercise>
+
+1. Run the prompt in an old thread with read-only access.
+2. Open the evidence the agent cites. Check whether the change covers the exact case in the original bug report. If you can't tell, keep the task open.
+
+</Exercise>
