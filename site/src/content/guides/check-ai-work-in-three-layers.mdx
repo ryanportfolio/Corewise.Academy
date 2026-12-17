@@ -1,0 +1,96 @@
+---
+title: Check AI work in three layers
+description: Run yes-or-no checks on an AI draft first, then have a new chat grade it against examples you liked. Read only the drafts that pass both.
+track: practice
+level: broad
+number: 76
+minutes: 3
+tags: ['verification', 'writing prompts']
+objectives:
+  - List yes-or-no checks a draft must pass before anyone reads it.
+  - Write a grading prompt that compares a draft with two examples you chose.
+  - Add a yes-or-no check when your own reading catches a mistake a rule could have caught.
+prerequisites:
+  - slug: four-steps-from-chatting-to-hands-off-ai
+    note: Separate checks that follow rules from checks that need taste.
+sources:
+  - url: https://www.youtube.com/watch?v=PI9w5yc3oxc
+    creator: Austin Marchese
+    video: Anthropic's NEW Rules for Prompting Claude in 2027
+    timestamps: ['8:58', '9:03', '9:51', '10:15', '10:34', '10:52']
+  - url: https://support.claude.com/en/articles/12260368-use-incognito-chats
+    creator: Anthropic
+    video: Use incognito chats
+selfCheck:
+  - q: The draft quotes Ana. How do you check the quote with a yes-or-no test?
+    a: Search your meeting notes for the exact words and check that Ana said them. If you can't find her exact words, ask the AI to fix the quote before the draft goes to the grader.
+  - q: Why ask a new chat to grade the draft?
+    a: A new chat starts without the instructions and earlier attempts from the chat that wrote the draft. If your app can bring in saved memory, turn it off for that chat.
+  - q: You keep finding the book's title misspelled. What should you change?
+    a: Add a check that compares the title with the cover. Drafts with a misspelled title then fail before you read them closely.
+status: published
+lastUpdated: 2026-12-17
+---
+
+import Exercise from '../../components/Exercise.astro';
+import PullQuote from '../../components/PullQuote.astro';
+
+<p class="lede">Before you read an AI draft closely, run checks that have a yes-or-no answer. Then have a new chat grade the drafts that pass. Read only what passes both.</p>
+
+Austin Marchese calls this a [verification funnel](https://www.youtube.com/watch?v=PI9w5yc3oxc&t=538s). It works for an email or a newsletter as well as for code (see [Let Claude Code run without you watching](/guides/let-claude-code-run-without-you-watching/)). The example here is a monthly email to your book club summarizing the last meeting.
+
+| Layer | Who checks | What it checks |
+| --- | --- | --- |
+| 1 | A tool or a quick search | Anything with a yes-or-no answer |
+| 2 | A new AI chat | Quality, scored against examples you chose |
+| 3 | You | Whatever the first two can't judge |
+
+<PullQuote
+  quote="each layer catches what the one above it couldn't"
+  creator="Austin Marchese"
+  video="Anthropic's NEW Rules for Prompting Claude in 2027"
+  href="https://www.youtube.com/watch?v=PI9w5yc3oxc&t=543s"
+  timestamp="9:03"
+/>
+
+## <span class="sec-no">01</span>Start with yes-or-no checks
+
+Each check passes or fails without anyone's opinion. For the book club email:
+
+- It's under 200 words.
+- Everyone the email says came is on your attendance list.
+- Every quote appears word for word in your meeting notes, said by the person the email names.
+- The date of the next meeting matches your calendar.
+
+Your word processor counts words, and a search of your notes finds each quote.
+
+Marchese says to [put as many checks here as you can](https://www.youtube.com/watch?v=PI9w5yc3oxc&t=591s). Each check catches a kind of mistake you then won't have to find by reading.
+
+## <span class="sec-no">02</span>Grade the draft in a new chat
+
+Grade in a new chat so the grader [reads the draft fresh](https://www.youtube.com/watch?v=PI9w5yc3oxc&t=615s), without the instructions and earlier attempts that shaped it. Some apps carry saved memory, notes from your past chats, into new ones. Turn it off for the grading chat. In Claude, use an [incognito chat](https://support.claude.com/en/articles/12260368-use-incognito-chats), which doesn't use memory.
+
+Paste the prompt below, then two emails you liked, then the draft.
+
+Choose examples that match the task. Marchese's [example is customer support](https://www.youtube.com/watch?v=PI9w5yc3oxc&t=634s): to grade replies to customers, give the grader past replies to customers. For the book club, use earlier book club emails. For another support-email example, see [Delegate to your agent in stages](/guides/delegate-to-your-agent-in-stages/).
+
+```text
+Here are two emails I sent to my book club, then a new draft. List what makes the two examples clear to a member who missed the meeting, such as what we decided and when we meet next. Score the draft from 1 to 5 against that list. Quote each sentence that lowers the score and name anything missing. End with PASS if it scores 4 or 5, otherwise FAIL.
+```
+
+To check whether the grader agrees with you over many drafts, see [Score your agent on known good answers](/guides/score-your-agent-on-known-good-answers/).
+
+## <span class="sec-no">03</span>Read last, and add a check
+
+Read only drafts that pass both layers. Look for what only you can judge, such as whether a joke about last month's book will land.
+
+When you find a mistake, ask whether a yes-or-no check could have caught it. If it could, add that check to layer one. Marchese's goal is to leave [as little as possible for a person to catch](https://www.youtube.com/watch?v=PI9w5yc3oxc&t=652s).
+
+## <span class="sec-no">04</span>Check your next draft
+
+<Exercise>
+
+1. Pick something you ask AI to write often. Write three yes-or-no checks for it and run them on the next draft.
+2. If the draft passes, open a new chat with saved memory off. Paste the grading prompt with the book club details changed to fit your task, then two examples you liked and the draft. Read the draft closely only if the grader says PASS.
+
+</Exercise>
