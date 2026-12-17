@@ -17,7 +17,7 @@ sources:
   - url: https://www.youtube.com/watch?v=oOSVfJ3PUIs
     creator: Theo - t3.gg
     video: My New Favorite Skill Is Effortless
-    timestamps: ['7:10', '9:28', '10:13', '11:00', '11:24', '13:08', '13:57', '14:41', '16:06', '18:22']
+    timestamps: ['7:10', '10:13', '11:00', '11:24', '13:57', '14:41', '18:22']
   - url: https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/closing-a-pull-request
     creator: GitHub
     video: Closing a pull request
@@ -76,6 +76,8 @@ A teammate's open pull request can look like a replacement for yours. Theo [clos
 
 If you resume, check which parts of your fix still help. In Theo's [mobile app example](https://www.youtube.com/watch?v=oOSVfJ3PUIs&t=837s), the agent recommended limiting the change to direct connections, where the team had measured faster startup. For checks before merging, see [Keep long Claude Code tasks on track](/guides/keep-long-claude-code-tasks-on-track/).
 
+If you drop the task, check for [scheduled updates](https://www.youtube.com/watch?v=oOSVfJ3PUIs&t=1102s) that could reopen the thread. Approve cleanup separately. Stop only jobs you can [trace to this task](https://www.youtube.com/watch?v=oOSVfJ3PUIs&t=684s) by their recorded IDs. Leave shared resources and uncommitted edits alone. Keep the thread open if cleanup fails.
+
 ## <span class="sec-no">03</span>Recover the reason you paused
 
 If you paused to see whether another fix worked, ask which build includes it and what to measure.
@@ -92,5 +94,3 @@ The team had already merged two other fixes. The latest nightly build contained 
 2. Open the evidence the agent cites. Check whether the change covers the exact case in the original bug report. If you can't tell, keep the task open.
 
 </Exercise>
-
-If you drop the task, check for [scheduled updates](https://www.youtube.com/watch?v=oOSVfJ3PUIs&t=1102s) that could reopen the thread. Approve cleanup separately. Stop only jobs you can [trace to this task](https://www.youtube.com/watch?v=oOSVfJ3PUIs&t=684s) by their recorded IDs. Leave shared resources and uncommitted edits alone. Keep the thread open if cleanup fails.
