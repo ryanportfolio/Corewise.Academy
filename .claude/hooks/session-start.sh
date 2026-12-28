@@ -42,29 +42,15 @@ fetch_with_retry() {
   return 1
 }
 
-# Print the caveman-ultra session default to STDOUT.
-#
-# CRITICAL: this goes to stdout, NOT stderr. SessionStart injects context only
-# via stdout/additionalContext. stderr is user-visible diagnostic noise that
-# Claude never sees. The caveman default lives in CLAUDE.md, but project memory
-# is easy to miss at session start, so we re-assert it here as injected context
-# to make it the first thing Claude acts on. Keep it on stdout or it does nothing.
+# Name the default reply style on STDOUT (stderr never reaches Claude). The rules
+# themselves live in the caveman output style and in the caveman skill. Do not
+# restate them here: a second wording drifts.
 print_caveman_directive() {
   cat <<'CAVEMAN'
-[SessionStart] ACTIVE SESSION DEFAULT: caveman ultra (per CLAUDE.md).
-BEFORE your first reply, invoke the `caveman` skill at ultra intensity (Skill tool,
-args: "ultra") and apply that style to ALL prose replies for the entire session:
-terse, abbreviated, arrows for causality, full technical accuracy preserved. This
-persists across this and every future session until the user says "stop caveman" /
-"normal mode".
-  - Prose only. Code, commits, PRs, file contents, and symbol/function/API/error
-    strings stay normal and are never abbreviated.
-  - Extended thinking too: telegraphic reasoning — fragments, arrows, no restating
-    the request, no narrating tool output already in context, no drafting the reply
-    inside thinking. Compress the wording of each reasoning step, never the number
-    of steps; depth stays whatever the problem needs.
-  - Auto-clarity carve-outs: security warnings, irreversible-action confirmations,
-    and ambiguous multi-step sequences drop to plain prose, then resume caveman.
+[SessionStart] Default reply style: caveman. If its rules (headed "When work stops",
+among others) are not already in your context as the output style, invoke the
+`caveman` skill before your first reply. "stop caveman" or "normal mode" turns it
+off for the current session only.
 CAVEMAN
 }
 
@@ -75,7 +61,7 @@ CAVEMAN
 print_skill_reminders() {
   cat >&2 <<'SKILLS'
 [SessionStart] Universal skills. Invoke proactively when the trigger fires:
-  - caveman                       → FIRST, at session start: /caveman ultra (default prose mode)
+  - caveman                       → default reply style; invoke at session start if its rules are not in context
   - applying-best-practices       → BEFORE non-trivial edits (features, refactors, perf, bug fixes)
   - recall                        → BEFORE work in unfamiliar areas; /recall save <text> after gotchas
   - verification-before-completion → BEFORE claiming work is done / committing / opening a PR
@@ -169,7 +155,7 @@ check_plugin_overlap() {
   fi
 }
 
-# Inject the caveman-ultra default into context FIRST (stdout), before any git
+# Inject the caveman default into context FIRST (stdout), before any git
 # work or branch-specific exit. Independent of git state, so it runs every path.
 print_caveman_directive
 
